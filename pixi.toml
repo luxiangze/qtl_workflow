@@ -1,0 +1,27 @@
+[project]
+name = "qtl_workflow"
+description = "Reproducible eQTL analysis workflow"
+version = "0.1.0"
+channels = ['conda-forge']
+platforms = ['linux-64', 'osx-64', 'osx-arm64', 'win-64']
+
+[dependencies]
+python = "~=3.11.0"
+ipython = "*"
+jupyterlab = "*"
+loguru = "*"
+matplotlib = "*"
+notebook = "*"
+numpy = "*"
+pandas = "*"
+pytest = "*"
+ruff = "*"
+scikit-learn = "*"
+tqdm = "*"
+typer = "*"
+pip = "*"
+
+[pypi-dependencies]
+mkdocs = "*"
+python-dotenv = "*"
+qtl_workflow = { path = ".", editable = true }

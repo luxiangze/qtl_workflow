@@ -1,0 +1,32 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "qtl_workflow"
+version = "0.0.1"
+description = "Reproducible eQTL analysis workflow"
+authors = [
+  { name = "Guo Yongkang" },
+]
+
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    
+]
+requires-python = "~=3.11.0"
+
+
+[tool.ruff]
+line-length = 99
+src = ["qtl_workflow"]
+include = ["pyproject.toml", "qtl_workflow/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["qtl_workflow"]
+force-sort-within-sections = true
+
