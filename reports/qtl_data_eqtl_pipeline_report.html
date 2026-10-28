@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qtl_data eQTL 分析流程盘点报告</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffcf6;
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --line: #ddd4c4;
+    --accent: #0f6e56;
+    --accent-2: #b45309;
+    --accent-3: #1d4e89;
+    --chip: #e8f3ee;
+    --warn: #fef3c7;
+    --warn-ink: #92400e;
+    --bad: #fee2e2;
+    --bad-ink: #991b1b;
+    --code-bg: #1f2933;
+    --sidebar: #171411;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+  nav {
+    background: var(--sidebar);
+    color: #efe7d8;
+    padding: 28px 20px 48px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: auto;
+  }
+  nav h1 {
+    font-size: 15px;
+    letter-spacing: .04em;
+    margin: 0 0 6px;
+    color: #fff;
+  }
+  nav .meta { font-size: 12px; color: #b8aea0; margin-bottom: 22px; }
+  nav a {
+    display: block;
+    color: #d7cdc0;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+  nav a:hover { background: #2a241e; color: #fff; }
+  nav .sec { margin-top: 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #8a7f72; padding: 0 8px; }
+  main { padding: 36px 48px 80px; max-width: 1180px; }
+  header.hero {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.03);
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -.02em; }
+  header.hero p { margin: 0; color: var(--muted); }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .kpi {
+    background: #f7f3eb;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi b { display: block; font-size: 20px; color: var(--accent); }
+  .kpi span { font-size: 12px; color: var(--muted); }
+  h2 {
+    margin: 42px 0 12px;
+    font-size: 22px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 6px;
+  }
+  h3 { margin: 28px 0 10px; font-size: 17px; color: var(--accent-3); }
+  h4 { margin: 18px 0 8px; font-size: 15px; }
+  p { margin: 8px 0 12px; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 14px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th { background: #efe8da; font-weight: 650; }
+  tr:last-child td { border-bottom: 0; }
+  code, .path {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+  }
+  code {
+    background: #efe8da;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg);
+    color: #e8eef4;
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow: auto;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .chip {
+    display: inline-block;
+    background: var(--chip);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 12px;
+    margin-right: 4px;
+  }
+  .chip.warn { background: var(--warn); color: var(--warn-ink); }
+  .chip.bad { background: var(--bad); color: var(--bad-ink); }
+  .chip.blue { background: #e0ecf8; color: var(--accent-3); }
+  .note {
+    background: var(--warn);
+    color: var(--warn-ink);
+    border-left: 4px solid #d97706;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+  }
+  .danger {
+    background: var(--bad);
+    color: var(--bad-ink);
+    border-left: 4px solid #dc2626;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+  }
+  .ok {
+    background: #dcfce7;
+    color: #166534;
+    border-left: 4px solid #16a34a;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+  }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .mermaid { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid var(--line); white-space: pre-wrap; overflow: auto; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 48px; }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: relative; height: auto; }
+    main { padding: 20px; }
+    .kpis, .two { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>if (window.mermaid) mermaid.initialize({startOnLoad:true, theme:"neutral", flowchart:{curve:"basis"}});</script>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h1>eQTL 流程盘点</h1>
+  <div class="meta">qtl_data 历史归档<br>2026-09-02</div>
+  <div class="sec">概览</div>
+  <a href="#summary">1. 摘要</a>
+  <a href="#design">2. 生物学设计</a>
+  <a href="#layout">3. 目录与数据规模</a>
+  <a href="#logic">4. 总体分析逻辑</a>
+  <div class="sec">脚本与步骤</div>
+  <a href="#prep">5. 原始数据准备</a>
+  <a href="#ref">6. 参考基因组与索引</a>
+  <a href="#dna">7. 亲本 DNA-seq / SNP</a>
+  <a href="#rna">8. F3 RNA-seq / STAR</a>
+  <a href="#expr">9. 表达定量与标准化</a>
+  <a href="#geno">10. RNA 基因型与 block</a>
+  <a href="#eqtl">11. eQTL 关联</a>
+  <a href="#plot">12. 作图</a>
+  <a href="#cnv">13. CNV 与 GFF 更新</a>
+  <div class="sec">重构</div>
+  <a href="#catalog">14. 脚本总表</a>
+  <a href="#issues">15. 现状问题</a>
+  <a href="#snake">16. Snakemake 建议</a>
+</nav>
+<main>
+<header class="hero">
+  <div class="chip">盘点报告</div>
+  <div class="chip blue">Tetranychus urticae</div>
+  <div class="chip warn">历史 Shell / SLURM 流程</div>
+  <h1>qtl_data 中 eQTL 分析流程盘点</h1>
+  <p>
+    本报告记录 2026-09-02 对二斑叶螨历史归档 <code>qtl_data/</code> 的盘点结果，
+    涵盖 458 个 F3 家系的分析步骤、脚本、数据规模和产物位置，并提出 Snakemake 重构建议。
+    文中路径以归档目录为参照；<code>00.ref/</code> 至 <code>07.plot/</code> 位于
+    <code>copy-20250701/analysis/</code> 下。后续生产分析采用 496 个样本，本文统计对应历史队列。
+  </p>
+  <div class="kpis">
+    <div class="kpi"><b>5.1 T</b><span>整个 qtl_data 体积</span></div>
+    <div class="kpi"><b>458</b><span>F3 家系 RNA-seq 样本</span></div>
+    <div class="kpi"><b>724,333</b><span>R/S 亲本差异 SNP</span></div>
+    <div class="kpi"><b>18,518</b><span>解析后的 eQTL 记录</span></div>
+  </div>
+</header>
+
+<section id="summary">
+<h2>1. 摘要</h2>
+<div class="card">
+<p>
+这套流程基于 Clark 实验室（University of Utah）
+Meiyuan Ji 的公开仓库 <code>eQTL-10cc872</code> 进行本地适配
+（二斑叶螨 <i>Tetranychus urticae</i> eQTL mapping）。
+执行命令记录于 <code>copy-20250701/analysis/Tur_codes.sh</code>，
+实际作业通过 SLURM 脚本按样本批量提交。
+</p>
+<p><b>分析步骤：</b></p>
+<ol>
+  <li>用抗性亲本 <b>R（MR-VPi / MV-VPi）</b> 和敏感亲本 <b>S（ROS-ITi）</b> 的 DNA-seq 找出两亲本间固定差异 SNP；</li>
+  <li>把 458 个 F3 全同胞家系的 RNA-seq 比对到 London 三染色体参考基因组；</li>
+  <li>在 RNA BAM 上按这些 SNP 给每个家系做基因型，并连成重组 block，再压成遗传 bin；</li>
+  <li>对同一批 BAM 做基因表达定量（htseq-count → DESeq2 文库大小 → 分位数/逆正态）；</li>
+  <li>用 MatrixEQTL 做基因型与表达关联，再用 R/qtl 的连锁群去掉 LD 冗余，区分 cis / trans。</li>
+</ol>
+</div>
+<div class="ok">
+归档包含完整主分析产物：STAR BAM、过滤 SNP、标准化表达矩阵、基因型 block、MatrixEQTL 线性模型结果和解析后的 eQTL 表，位于
+<code>copy-20250701/analysis/</code>。CNV 部分保留了脚本，产物状态见第 13 节。
+</div>
+</section>
+
+<section id="design">
+<h2>2. 生物学设计</h2>
+<div class="two">
+  <div class="card">
+    <h4>杂交与作图群体</h4>
+    <ul>
+      <li>物种：二斑叶螨 <i>Tetranychus urticae</i></li>
+      <li>敏感亲本 S：ROS-ITi（二倍体母本）</li>
+      <li>抗性亲本 R：MR-VPi / 本地目录名 MV-VPi（单倍体父本）</li>
+      <li>作图群体：F3 全同胞等基因家系，<b>458</b> 个 RNA-seq 文库（<code>F3_1</code> … <code>F3_458</code>）</li>
+      <li>R/qtl 里按回交 <code>crosstype = 'bc'</code> 处理：标记编码 0 = AA，1 = AB</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>参考基因组</h4>
+    <ul>
+      <li>London 株三伪染色体组装（Wybouw, Kosterlitz et al., 2019）</li>
+      <li>文件：<code>Turticae.fa</code>，89 MB，<b>601</b> 条序列</li>
+      <li>总长 90,828,591 bp</li>
+      <li>pseudochromosome_1 / 2 / 3：32.65 / 29.22 / 23.88 Mb</li>
+      <li>其余为 scaffold + 线粒体 <code>London_mt_genome</code></li>
+      <li>注释：<code>Turticae.gtf</code> / <code>Turticae.gff3</code>，约 19,087 个基因</li>
+    </ul>
+  </div>
+</div>
+<p>
+额外还有 NIL / F1 的 RNA-seq（<code>03_other_rnaSeq</code>）和两套 GenBank 基因组（JAPRAR / JAPRAS），
+<b>不在当前 eQTL 主流程里</b>。
+</p>
+</section>
+
+<section id="layout">
+<h2>3. 目录与数据规模</h2>
+<p>
+归档根目录记为 <code>qtl_data/</code>，包含 NAS 元数据（<code>@eaDir</code>、<code>$RECYCLE.BIN</code>）和多份 SRA 备份。
+完整分析树位于 <code>copy-20250701/</code>（约 4.0 T）。
+</p>
+
+<h3>3.1 顶层</h3>
+<table>
+  <thead><tr><th>路径</th><th>体积</th><th>角色</th></tr></thead>
+  <tbody>
+    <tr><td><code>copy-20250701/</code></td><td>4.0 T</td><td>主拷贝：基因组、FASTQ、软件、完整 analysis</td></tr>
+    <tr><td><code>SRR1/</code></td><td>905 G</td><td>大量 SRA 原始 run（与 02 内 SRR1 重复）</td></tr>
+    <tr><td><code>fastQnm_beifen/</code></td><td>90 G</td><td>需 merge 的 FASTQ 备份</td></tr>
+    <tr><td><code>SRR/</code></td><td>54 G</td><td>另一批 SRA run</td></tr>
+    <tr><td><code>needmerge/</code></td><td>54 G</td><td>待合并 run + dump 脚本</td></tr>
+    <tr><td><code>ROS-ITiSRR17687253/</code></td><td>19 G</td><td>S 亲本 SRA</td></tr>
+    <tr><td><code>MV-VPiSRR17687251/</code></td><td>5.3 G</td><td>R 亲本 SRA</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 copy-20250701 内部</h3>
+<table>
+  <thead><tr><th>目录</th><th>体积</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>01_genome/</code></td><td>25 G</td><td>London 参考基因组；JAPRAR/JAPRAS；亲本 SRA 再备份</td></tr>
+    <tr><td><code>02_eQTL_rnaSeq/</code></td><td>3.0 T</td><td>458 个 F3 FASTQ（data 占 1.7 T）+ SRA dump 中间层</td></tr>
+    <tr><td><code>03_other_rnaSeq/</code></td><td>94 G</td><td>NIL 与 F1 RNA-seq，非 eQTL 主流程</td></tr>
+    <tr><td><code>04_DNAseq/</code></td><td>58 G</td><td>R/S 亲本 DNA FASTQ（R 约 8 G，S 约 27 G 压缩）</td></tr>
+    <tr><td><code>analysis/</code></td><td>872 G</td><td>从索引到 eQTL 的全部中间/终产物（STAR BAM 占 808 G）</td></tr>
+    <tr><td><code>mysoftware/</code></td><td>11 G</td><td>STAR 2.7.3a、bwa 0.7.17、GATK 4.2.0、samtools 1.9、sratoolkit、miniconda</td></tr>
+    <tr><td><code>analysis/eQTL-10cc872/</code></td><td>6.5 M</td><td>上游 Python/R/Perl 源码与示例 data</td></tr>
+  </tbody>
+</table>
+
+<h3>3.3 analysis 各步产物</h3>
+<table>
+  <thead><tr><th>步骤</th><th>体积</th><th>关键产物</th></tr></thead>
+  <tbody>
+    <tr><td><code>00.ref</code></td><td>3.8 G</td><td>FASTA/GTF、BWA 索引、STAR 索引、GATK dict</td></tr>
+    <tr><td><code>01.RNA_STAR</code></td><td>808 G</td><td>458 个 <code>F3_*.sort.bam</code>（示例 F3_1 唯一比对率 71.8%）</td></tr>
+    <tr><td><code>02.BWA</code></td><td>31 G</td><td>R/S <code>*.marked_dups.bam</code></td></tr>
+    <tr><td><code>03.SNP</code></td><td>2.1 G</td><td>GVCF、过滤 SNP VCF、<code>variant_RS.allele.txt</code></td></tr>
+    <tr><td><code>04.normalization</code></td><td>478 M</td><td>458 个 count、合并矩阵、DESeq、quantile 表达矩阵</td></tr>
+    <tr><td><code>05.genotype</code></td><td>27 G</td><td>等位基因计数、基因型、block、合并表</td></tr>
+    <tr><td><code>06.eQTL</code></td><td>874 M</td><td>bin、MatrixEQTL、连锁群、解析表</td></tr>
+    <tr><td><code>07.plot</code></td><td>4.7 M</td><td>cis/trans 表与 fig1b/fig1c/fig2 PDF</td></tr>
+  </tbody>
+</table>
+<div class="note">
+体积大的主因是：458 对 FASTQ（1.7 T）+ 同批 SRA 未清理拷贝 + 458 个 STAR BAM（808 G）。
+顶层 <code>SRR/</code>、<code>SRR1/</code>、<code>needmerge/</code> 与 <code>02_eQTL_rnaSeq</code> 内部几乎是同一批数据的重复。
+Snakemake 重构时应在样本表中指定一套经校验的 FASTQ，统一作为分析输入。
+</div>
+</section>
+
+<section id="logic">
+<h2>4. 总体分析逻辑</h2>
+<p>两条上游支路（亲本 DNA、子代 RNA）在“SNP 位点 + 表达矩阵”汇合，再做关联。</p>
+<div class="mermaid">
+flowchart TB
+  subgraph raw["原始数据"]
+    R["R DNA-seq<br/>R_1/2.fastq.gz"]
+    S["S DNA-seq<br/>S_1/2.fastq.gz"]
+    F3["458 F3 RNA-seq<br/>F3_*_1/2.fastq.gz"]
+    REF["London 基因组<br/>Turticae.fa + gtf"]
+  end
+
+  subgraph idx["00.ref 索引"]
+    BWAIDX["bwa index + GATK dict"]
+    STARIDX["STAR genomeGenerate"]
+  end
+
+  subgraph dna["亲本变异"]
+    BWAMAP["BWA-MEM → sort"]
+    MARK["GATK MarkDuplicates"]
+    HC["HaplotypeCaller GVCF"]
+    GT["CombineGVCFs + GenotypeGVCFs"]
+    SEL["SelectVariants SNP"]
+    FILT["vcf_filter_2sample.py<br/>MQ≥40 SOR≤3 QD≥2<br/>两亲本纯合且不同"]
+    ALLELE["variant_retrieve.py<br/>variant_RS.allele.txt<br/>724,333 SNP"]
+  end
+
+  subgraph rna["F3 RNA"]
+    STAR["STAR 2-pass → BAM"]
+    SORT["samtools sort/index"]
+  end
+
+  subgraph expr["表达"]
+    HT["htseq-count -s reverse"]
+    MER["merge_count.pl"]
+    DES["DESeq2 size factor"]
+    QN["quantile / 逆正态"]
+  end
+
+  subgraph geno["RNA 基因型"]
+    AC["SNP_allele_count.py"]
+    A2G["allele2genotype.py<br/>0=S-like 1=het"]
+    BLK["genotype_block.py"]
+    ALL["all_genotype_block.txt"]
+    BIN["block2bin.R + bin_genotype.py<br/>~1,900 markers"]
+  end
+
+  subgraph assoc["关联与解析"]
+    MQTL["MatrixEQTL ANOVA + LINEAR"]
+    RQTL["R/qtl est.rf → 3 个连锁群"]
+    PARSE["eQTL_parse.py 去 LD"]
+    CIS["cis：同染色体且距离 &lt;800 kb"]
+  end
+
+  REF --> BWAIDX --> BWAMAP
+  REF --> STARIDX --> STAR
+  R --> BWAMAP
+  S --> BWAMAP
+  BWAMAP --> MARK --> HC --> GT --> SEL --> FILT --> ALLELE
+  F3 --> STAR --> SORT
+  SORT --> HT --> MER --> DES --> QN
+  SORT --> AC
+  ALLELE --> AC --> A2G --> BLK --> ALL --> BIN
+  BIN --> MQTL
+  QN --> MQTL
+  BIN --> RQTL
+  MQTL --> PARSE
+  RQTL --> PARSE --> CIS
+</div>
+<p>样本清单把 SRA 登录号映射到家系名，458 行，例如 <code>SRR22880891 → F3_1</code>。
+STAR / htseq / 基因型都按第二列 <code>F3_*</code> 命名。</p>
+</section>
+
+<section id="prep">
+<h2>5. 原始数据准备（SRA → FASTQ）</h2>
+<p>
+eQTL RNA 来自 NCBI SRA。脚本用 <code>fastq-dump --split-3 --gzip</code> 转 FASTQ。
+部分 run 需要两两 cat 合并（<code>needmerge</code> / <code>fastQnm</code>）。
+最终进入分析的是已经按家系改名的双端文件：
+<code>02_eQTL_rnaSeq/data/F3_{id}_1.fastq.gz</code> 与 <code>_2.fastq.gz</code>（458 对，1.7 T）。
+</p>
+<table>
+  <thead><tr><th>脚本</th><th>功能</th></tr></thead>
+  <tbody>
+    <tr><td><code>02_eQTL_rnaSeq/srr2fq.sh</code></td><td>把 <code>SRR/</code> 下每个 run dump 到 <code>fastQ/</code>（现为空）</td></tr>
+    <tr><td><code>02_eQTL_rnaSeq/srr2fq1.sh</code></td><td>同样处理 <code>SRR1/</code> → <code>fastQ1/</code></td></tr>
+    <tr><td><code>SRR1/shs_lists/srr2fastq_*.sh</code></td><td>按 accession 列表分 20 片并行 dump</td></tr>
+    <tr><td><code>needmerge/srr2fqnm.sh</code> 及 _2/_3/_4</td><td>需要合并的 run dump 到 <code>fastQnm/</code></td></tr>
+    <tr><td><code>fastQnm/fastQfile_merge_*.sh</code></td><td><code>cat</code> 成对 FASTQ 得到 <code>*_m_1/2.fastq.gz</code></td></tr>
+    <tr><td><code>04_DNAseq/.../srr2fq.sh</code></td><td>亲本 SRR17687251（R）与 SRR17687253（S）转 FASTQ</td></tr>
+  </tbody>
+</table>
+<div class="note">
+这些脚本是一次性数据工程，硬编码相对路径，并用 <code>nohup ... &amp;</code> 无限制并发。
+Snakemake 里应变成：accession 表 → 每样本一条 dump/merge 规则，输出规范命名的 FASTQ。
+亲本 DNA 最终文件是 <code>04_DNAseq/R_{1,2}.fastq.gz</code>、<code>S_{1,2}.fastq.gz</code>。
+</div>
+</section>
+
+<section id="ref">
+<h2>6. 参考基因组与索引（00.ref）</h2>
+<table>
+  <thead><tr><th>脚本</th><th>功能</th></tr></thead>
+  <tbody>
+    <tr><td><code>00.ref/index2.sh</code></td><td><code>bwa index -a is Turticae.fa</code>；<code>gatk CreateSequenceDictionary</code></td></tr>
+    <tr><td><code>00.ref/index.sh</code></td><td>STAR 索引，带 <code>--sjdbGTFfile Turticae.gtf --sjdbOverhang 99</code>，写在 <code>00.ref/</code> 根目录</td></tr>
+    <tr><td><code>00.ref/star_index.sh</code></td><td>另一套 STAR 索引，<b>不带 GTF</b>，写到 <code>00.ref/Turticae/</code></td></tr>
+  </tbody>
+</table>
+<div class="danger">
+索引建了两套，后续脚本引用不一致：<code>Tur_codes.sh</code> 用 <code>00.ref/Turticae</code>，
+而真正批量提交的 <code>01.RNA_STAR/shell/do_STAT.sh</code> 用 <code>00.ref</code>（带 GTF 的那套）。
+重构时必须只保留一套，并与 <code>--sjdbOverhang</code>（read length 100 → overhang 99）对齐。
+</div>
+<p>参考序列来源：<code>01_genome/Tur_genome_London/File_S16_*.fasta</code> 及配套 GFF/GTF。</p>
+</section>
+
+<section id="dna">
+<h2>7. 亲本 DNA-seq 与 SNP（02.BWA + 03.SNP）</h2>
+<h3>7.1 比对与去重</h3>
+<p>
+<code>s.R_strain.bwa.sh</code> / <code>s.S_strain.bwa.sh</code> 里，BWA-MEM + sort + <code>samtools rmdup</code> 已被注释掉，
+留下的有效步骤是 <code>gatk MarkDuplicates</code>。说明比对在更早的交互命令里完成（见 <code>Tur_codes.sh</code> Part1）。
+</p>
+<ul>
+  <li>BWA-MEM：<code>-t 20 -k 32 -M</code>，RG 为 <code>ID/LB/SM = R</code> 或 <code>S</code></li>
+  <li>产物：<code>R_strain.marked_dups.bam</code>（8.5 G）、<code>S_strain.marked_dups.bam</code>（4.2 G）</li>
+</ul>
+
+<h3>7.2 变异检测</h3>
+<table>
+  <thead><tr><th>脚本</th><th>功能</th></tr></thead>
+  <tbody>
+    <tr><td><code>s.R_strain.SNP.sh</code> / <code>s.S_strain.SNP.sh</code></td><td>GATK HaplotypeCaller，<code>-ERC GVCF</code>，输出 <code>*.g.vcf.gz</code></td></tr>
+    <tr><td><code>merge.sh</code></td><td><code>CombineGVCFs</code> → <code>GenotypeGVCFs</code> → <code>SelectVariants SNP</code> → 过滤与提取</td></tr>
+    <tr><td><code>merge2.sh</code></td><td>较早的 GenomicsDBImport 路线，大部分已注释；只保留过滤/提取</td></tr>
+    <tr><td><code>eQTL-10cc872/VCF/vcf_filter_2sample.py</code></td><td>硬过滤：MQ ≥ 40，SOR ≤ 3，QD ≥ 2；两样本都必须有基因型、各自纯合、且等位基因不同</td></tr>
+    <tr><td><code>eQTL-10cc872/VCF/variant_retrieve.py</code></td><td>从过滤 VCF 抽出表格，得到 <code>variant_RS.allele.txt</code>（CHROM, POS, R, S）</td></tr>
+  </tbody>
+</table>
+<p>
+过滤后 SNP：<b>724,333</b>。这是后续所有 RNA 基因型调用的位点集合。
+<code>vcf_filter_2sample.py</code> 内部把 <code>bcftools sort/index</code> 路径写死成原 HPC conda 环境，移植时必须改掉。
+</p>
+</section>
+
+<section id="rna">
+<h2>8. F3 RNA-seq 比对（01.RNA_STAR）</h2>
+<table>
+  <thead><tr><th>脚本</th><th>功能</th></tr></thead>
+  <tbody>
+    <tr><td><code>shell/do_STAT.sh</code></td><td>读 <code>sample.list</code>，为每个家系生成并 <code>sbatch</code> 一份 STAR 作业</td></tr>
+    <tr><td><code>shell/do_sort.sh</code></td><td>对 <code>*Aligned.out.bam</code> 做 <code>samtools sort/index</code>，得到 <code>F3_*.sort.bam</code></td></tr>
+  </tbody>
+</table>
+<p>STAR 关键参数（与 README 一致）：</p>
+<pre>STAR --twopassMode Basic --alignIntronMax 30000 --runThreadN 20 \
+     --readFilesCommand zcat --outSAMtype BAM Unsorted \
+     --outSAMattrRGline ID:${sample} SM:${sample} PL:ILLUMINA</pre>
+<p>
+<code>do_STAT.sh</code> 用 <code>tail -158</code>，<code>do_sort.sh</code> 用 <code>tail -58</code>：两者记录了当时部分样本的补跑范围。
+盘点时已收齐 458 个 <code>F3_*.sort.bam</code>；未排序的 <code>Aligned.out.bam</code> 已清理。
+</p>
+</section>
+
+<section id="expr">
+<h2>9. 表达定量与标准化（04.normalization）</h2>
+<table>
+  <thead><tr><th>脚本</th><th>功能</th></tr></thead>
+  <tbody>
+    <tr><td><code>shell/do_count.sh</code></td><td>按样本提交 htseq-count</td></tr>
+    <tr><td><code>shell/work.sh</code></td><td>单样本测试（F3_1）</td></tr>
+    <tr><td><code>eQTL-10cc872/normalization/merge_count.pl</code></td><td>合并目录内全部 <code>*.count.txt</code>，在 <code>no_feature</code> 处截断</td></tr>
+    <tr><td><code>DESeq_norm.R</code></td><td><code>DESeqDataSetFromMatrix(..., design = ~ 1)</code> + <code>estimateSizeFactors</code></td></tr>
+    <tr><td><code>quantile_norm.R</code></td><td>按基因做 rank，再 <code>qnorm(rank / (n+1))</code>，得到秩逆正态转换后的表达值</td></tr>
+    <tr><td><code>shell/step2_norm.sh</code></td><td>串起 merge → DESeq → quantile</td></tr>
+  </tbody>
+</table>
+<p>htseq-count：<code>-f bam -r pos -s reverse -t exon -i gene_id --nonunique none</code>（链特异文库，反链）。</p>
+<ul>
+  <li>基因 × 样本：<b>19,087 × 458</b></li>
+  <li>产物：<code>readcount.xls</code> → <code>all_normalizedbyDESeq.txt</code> → <code>all_quantile.txt.txt</code>（注意双重 <code>.txt</code> 后缀）</li>
+</ul>
+</section>
+
+<section id="geno">
+<h2>10. RNA 基因型与重组 block（05.genotype）</h2>
+<p>
+亲本 DNA 只提供“哪些位点在 R/S 之间是固定差异”。F3 家系的基因型是从 RNA-seq BAM 在这些位点上数等位基因得到的。
+</p>
+<table>
+  <thead><tr><th>脚本</th><th>功能</th></tr></thead>
+  <tbody>
+    <tr><td><code>SNP_allele_count.py</code></td><td>对每个 SNP pileup，统计 R 等位（count1）、S 等位（count2）和其他碱基；可用 mpi4py</td></tr>
+    <tr><td><code>shell/do_genotype.sh</code></td><td>按样本提交等位基因计数作业</td></tr>
+    <tr><td><code>shell/allele2genotype.py</code></td><td>过滤 informative SNP，并把计数转成 0/1 基因型</td></tr>
+    <tr><td><code>genotype_block.py</code></td><td>沿染色体把连续相同基因型连成 block，并估计重组断点</td></tr>
+    <tr><td><code>step3_block.sh</code></td><td>按样本提交 block 作业（<code>-dilute -dilute_step 100</code>）</td></tr>
+    <tr><td><code>step4.sh</code></td><td>把 458 个 block 文件追加合并为 <code>all_genotype_block.txt</code></td></tr>
+    <tr><td><code>block_vis.R</code></td><td>核型图可视化（脚本写的是 <code>chromosome_1/2/3</code>，与实际 <code>pseudochromosome_*</code> 不一致，直接跑会空图）</td></tr>
+  </tbody>
+</table>
+<p><b>本地基因型规则</b>（<code>05.genotype/shell/allele2genotype.py</code>）：</p>
+<ul>
+  <li>informative：<code>other ≤ 5</code> 或 <code>other/total &lt; 1%</code>，且 <code>count1 ≥ 5</code> 或 <code>count2 ≥ 5</code></li>
+  <li>genotype = 0：若 <code>count1 &lt; 8</code> 且 R 等位比例 &lt; 5% → S 纯合样</li>
+  <li>否则 genotype = 1 → 含 R 等位（杂合）</li>
+</ul>
+<div class="danger">
+上游仓库 <code>eQTL-10cc872/genotype/allele2genotype.py</code> 用的是 <code>count2</code>（S 等位）做同样阈值，
+0 表示 R 纯合样。本地拷贝改成了 <code>count1</code>。实际跑的是本地版（<code>step2_allele2genotype.sh</code>）。
+重构时必须明确编码约定，并与 R/qtl 的 <code>AA/AB</code>、<code>crosstype='bc'</code> 保持一致，否则效应方向会反。
+</div>
+<p>
+<code>genotype_block.py</code> 还支持覆盖度控制、断点两侧延伸（默认 10 个 SNP / 250 kb）、以及按 100 bp 稀释过密 SNP。
+合并表 52,518 行，458 个样本。
+</p>
+</section>
+
+<section id="eqtl">
+<h2>11. eQTL 关联（06.eQTL）</h2>
+<p>驱动脚本是 <code>06.eQTL/shell/work.sh</code>，把 bin 化、MatrixEQTL、连锁群和解析串在一起。</p>
+<table>
+  <thead><tr><th>步骤</th><th>脚本</th><th>做什么</th><th>产物</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>1. block → bin</td>
+      <td><code>block2bin.R</code></td>
+      <td>按各家系 block 重叠，把基因组切成共享基因型区间，减少检验次数</td>
+      <td><code>genotype_bin.txt</code>，1,900 行（含表头）</td>
+    </tr>
+    <tr>
+      <td>2. 填基因型</td>
+      <td><code>bin_genotype.py</code></td>
+      <td>每个 bin 中点，从该家系 block 取 0/1</td>
+      <td><code>bin_genotype.txt</code>（标记 × 458 样本）</td>
+    </tr>
+    <tr>
+      <td>3. 标记命名</td>
+      <td>awk 一行</td>
+      <td>给同染色体多个 bin 加后缀 <code>_1, _2, ...</code></td>
+      <td><code>bin_genotype.new.txt</code> + <code>bin_genotype.info</code></td>
+    </tr>
+    <tr>
+      <td>4. 关联</td>
+      <td><code>eQTL_identify.R</code></td>
+      <td>MatrixEQTL，ANOVA 与 LINEAR，默认 p&lt;0.01，不用 cis 窗口</td>
+      <td><code>all.anova.txt</code>（227 万行）、<code>all.linear.txt</code>（326 万行）</td>
+    </tr>
+    <tr>
+      <td>5. 连锁群</td>
+      <td><code>marker_association.R</code></td>
+      <td>R/qtl <code>read.cross</code>（bc）→ <code>est.rf</code> → <code>formLinkageGroups(max.rf=0.4, min.lod=3)</code></td>
+      <td><code>marker_asso.txt</code>（280 M）、<code>linkage_group.txt</code>（LG1=694, LG2=674, LG3=532，对应三条伪染色体）</td>
+    </tr>
+    <tr>
+      <td>6. 去 LD</td>
+      <td><code>eQTL_parse.py</code></td>
+      <td>对每个基因，同一连锁群只保留最显著标记（FDR 默认 0.01）</td>
+      <td><code>all.parsed.txt</code>：18,518 行，11,173 个基因，1,869 个标记</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+后续作图实际用的是 LINEAR 结果。MatrixEQTL 不区分 cis/trans；cis/trans 是在 07.plot 里按物理距离事后标注的。
+</p>
+</section>
+
+<section id="plot">
+<h2>12. 作图（07.plot）</h2>
+<p><code>run.sh</code> 是作图总控。</p>
+<table>
+  <thead><tr><th>脚本</th><th>图</th><th>功能</th></tr></thead>
+  <tbody>
+    <tr><td><code>preBLOCKdata.pl</code></td><td>fig1c 左轴</td><td>按 200 kb 窗口 / 100 kb 步长统计 bin 密度</td></tr>
+    <tr><td><code>preRSdata.pl</code></td><td>fig1c 右轴</td><td>50 kb 窗口统计杂合（genotype=1）比例</td></tr>
+    <tr><td><code>area.R</code></td><td><code>fig1c.pdf</code></td><td>chr1 上 bin 密度与杂合比例面积图（脚本里仍是占位轴标题）</td></tr>
+    <tr><td><code>run.sh</code> 中的 awk</td><td>fig1b 数据</td><td>每个样本每条伪染色体的重组 block 数</td></tr>
+    <tr><td><code>his.R</code></td><td><code>fig1b.pdf</code></td><td>每染色体重组事件数的频数条形图</td></tr>
+    <tr><td><code>run.sh</code> + <code>facet_grid.R</code></td><td><code>fig2.pdf</code></td><td>eQTL 位置 vs 靶基因位置；同染色体且距离 &lt; 800 kb 标 cis（红），否则 trans（蓝）</td></tr>
+  </tbody>
+</table>
+<p>
+<code>eQTL_gene.out</code>：18,052 条（cis 6,561，trans 11,491），覆盖 10,864 个基因。
+比 parsed 表略少，因为去掉了 scaffold、并按基因坐标做了注释连接。
+</p>
+</section>
+
+<section id="cnv">
+<h2>13. CNV 与 GFF 更新</h2>
+<div class="two">
+  <div class="card">
+    <h4>GFF_update</h4>
+    <p><code>GFF_record.py</code>：把 Orcae 2019 基因模型迁到三染色体基因组，路径写死为作者机器上的 FASTA/GFF。</p>
+    <p><code>gff2gtf.py</code>：GFF3 → GTF，同样硬编码文件名。</p>
+    <p>归档已有 <code>00.ref/Turticae.gtf</code>，以及 <code>00.ref/update_gff/</code> 下 643 个分 scaffold 的 gff3。后续分析可复用这些注释产物。</p>
+  </div>
+  <div class="card">
+    <h4>CNV</h4>
+    <p><code>gene_coverage.py</code>：DNA BAM 在 CDS 上按位点测深度（pysam + mpi4py）。</p>
+    <p><code>single_depth.R</code>：用深度直方图众数估计单拷贝覆盖度。</p>
+    <p><code>gene_CNV.py</code>：深度 / 单拷贝覆盖度 → 基因拷贝数。</p>
+    <p>盘点时在 analysis 下未发现对应 CNV 输出目录，执行状态待核实。</p>
+  </div>
+</div>
+</section>
+
+<section id="catalog">
+<h2>14. 脚本总表</h2>
+<p>只列分析相关的用户脚本，不包括 miniconda / STAR / GATK / samtools 自带文件。</p>
+<table>
+  <thead><tr><th>阶段</th><th>路径</th><th>语言</th><th>一句话</th></tr></thead>
+  <tbody>
+    <tr><td>总览</td><td><code>analysis/Tur_codes.sh</code></td><td>bash 注释</td><td>全流程命令与执行顺序备忘</td></tr>
+    <tr><td>数据</td><td><code>02_eQTL_rnaSeq/srr2fq.sh</code> 等</td><td>bash</td><td>SRA → FASTQ</td></tr>
+    <tr><td>数据</td><td><code>fastQnm/fastQfile_merge_*.sh</code></td><td>bash</td><td>合并成对 run</td></tr>
+    <tr><td>索引</td><td><code>00.ref/index.sh</code> / <code>index2.sh</code> / <code>star_index.sh</code></td><td>bash</td><td>STAR / BWA / GATK 索引</td></tr>
+    <tr><td>DNA</td><td><code>02.BWA/shell/s.*.bwa.sh</code></td><td>bash</td><td>MarkDuplicates（BWA 已注释）</td></tr>
+    <tr><td>SNP</td><td><code>03.SNP/shell/s.*.SNP.sh</code></td><td>bash</td><td>HaplotypeCaller GVCF</td></tr>
+    <tr><td>SNP</td><td><code>03.SNP/shell/merge.sh</code></td><td>bash</td><td>联合基因分型 + 过滤</td></tr>
+    <tr><td>SNP</td><td><code>eQTL-10cc872/VCF/vcf_filter_2sample.py</code></td><td>Python</td><td>两样本硬过滤</td></tr>
+    <tr><td>SNP</td><td><code>eQTL-10cc872/VCF/variant_retrieve.py</code></td><td>Python</td><td>VCF → 等位基因表</td></tr>
+    <tr><td>RNA</td><td><code>01.RNA_STAR/shell/do_STAT.sh</code></td><td>bash</td><td>批量 STAR</td></tr>
+    <tr><td>RNA</td><td><code>01.RNA_STAR/shell/do_sort.sh</code></td><td>bash</td><td>批量 sort/index</td></tr>
+    <tr><td>表达</td><td><code>04.normalization/shell/do_count.sh</code></td><td>bash</td><td>批量 htseq-count</td></tr>
+    <tr><td>表达</td><td><code>normalization/merge_count.pl</code></td><td>Perl</td><td>合并 count</td></tr>
+    <tr><td>表达</td><td><code>normalization/DESeq_norm.R</code></td><td>R</td><td>文库大小标准化</td></tr>
+    <tr><td>表达</td><td><code>normalization/quantile_norm.R</code></td><td>R</td><td>基因级逆正态</td></tr>
+    <tr><td>基因型</td><td><code>genotype/SNP_allele_count.py</code></td><td>Python</td><td>SNP 等位计数</td></tr>
+    <tr><td>基因型</td><td><code>05.genotype/shell/allele2genotype.py</code></td><td>Python</td><td>计数 → 0/1（本地版）</td></tr>
+    <tr><td>基因型</td><td><code>genotype/genotype_block.py</code></td><td>Python</td><td>重组 block</td></tr>
+    <tr><td>eQTL</td><td><code>eQTL/block2bin.R</code></td><td>R</td><td>block → 遗传 bin</td></tr>
+    <tr><td>eQTL</td><td><code>eQTL/bin_genotype.py</code></td><td>Python</td><td>bin 基因型矩阵</td></tr>
+    <tr><td>eQTL</td><td><code>eQTL/eQTL_identify.R</code></td><td>R</td><td>MatrixEQTL</td></tr>
+    <tr><td>eQTL</td><td><code>06.eQTL/shell/marker_association.R</code></td><td>R</td><td>R/qtl 连锁群（本地改过路径）</td></tr>
+    <tr><td>eQTL</td><td><code>eQTL/eQTL_parse.py</code></td><td>Python</td><td>按 LD 压缩显著位点</td></tr>
+    <tr><td>图</td><td><code>07.plot/run.sh</code> 及 R/Perl</td><td>bash/R/Perl</td><td>fig1b/1c/fig2</td></tr>
+    <tr><td>注释</td><td><code>GFF_update/*.py</code></td><td>Python</td><td>一次性 GFF/GTF</td></tr>
+    <tr><td>CNV</td><td><code>CNV/*.py,*.R</code></td><td>Python/R</td><td>基因拷贝数（本拷贝未见产物）</td></tr>
+  </tbody>
+</table>
+
+<h3>软件依赖（仓库 README + mysoftware）</h3>
+<p>
+Python 3 + pysam / biopython / pandas / numpy / mpi4py；
+BWA 0.7.17；STAR 2.7.3a；GATK 4.2；samtools 1.9；htseq-count 2.x；
+R 4.x + DESeq2、MatrixEQTL、R/qtl、ggplot2、argparse。
+miniconda 环境可见 <code>python_v38</code>、<code>bcftools</code>；htseq 当时用的是独立 env <code>htseq2</code>。
+</p>
+</section>
+
+<section id="issues">
+<h2>15. 历史流程的重构要点</h2>
+<ol>
+  <li><b>作业依赖与完整性校验。</b> 各 <code>do_*.sh</code> 生成 SLURM 脚本并通过 sbatch 提交，使用 <code>tail -N</code> 指定补跑范围。重构需补齐依赖关系和文件完整性检查。</li>
+  <li><b>路径参数化。</b> 脚本使用固定集群目录，包括 Python 中的 bcftools 调用和 <code>allele2genotype.py</code> 输入目录，移植时需统一配置。</li>
+  <li><b>数据重复极多。</b> 顶层 SRA 目录与 <code>copy-20250701/02_eQTL_rnaSeq</code> 重复；<code>fastQ/</code>、<code>fastQ1/</code>、<code>fastQmerge/</code> 已空但仍留着。</li>
+  <li><b>STAR 索引两套、引用不一致。</b></li>
+  <li><b>allele2genotype 的 count1/count2 与上游仓库相反。</b> 重构需固定脚本版本，并明确记录 0/1 与亲本等位基因的对应关系。</li>
+  <li><b>命名不稳。</b> <code>all_quantile.txt.txt</code>、BAM 有的文档写 <code>.sort.bam</code> 有的写 <code>_sorted.bam</code>。</li>
+  <li><b>样本级并行与群体级步骤混在同一 shell 里</b>，例如 <code>work.sh</code> 既做 bin 又做全基因组 MatrixEQTL。</li>
+  <li><b>03_other_rnaSeq 未进入 eQTL。</b> 若以后要做 NIL/F1 验证，应作为独立规则组。</li>
+  <li><b>部分脚本不可直接复用：</b> GFF_update 硬编码作者路径；<code>block_vis.R</code> 染色体名不匹配；<code>area.R</code> 轴标题未改。</li>
+</ol>
+</section>
+
+<section id="snake">
+<h2>16. 建议的 Snakemake 模块划分</h2>
+<p>
+以下为盘点时提出的规则与模块划分。建议使用的输入来源为：
+</p>
+<ul>
+  <li>参考：<code>copy-20250701/analysis/00.ref/Turticae.fa</code> + <code>Turticae.gtf</code></li>
+  <li>亲本 DNA FASTQ：<code>copy-20250701/04_DNAseq/{R,S}_{1,2}.fastq.gz</code></li>
+  <li>F3 RNA FASTQ：<code>copy-20250701/02_eQTL_rnaSeq/data/F3_{id}_{1,2}.fastq.gz</code></li>
+  <li>样本表：<code>analysis/01.RNA_STAR/shell/sample.list</code>（SRR ↔ F3）</li>
+</ul>
+
+<div class="mermaid">
+flowchart LR
+  subgraph m0["module 0 config"]
+    C["samples.tsv / config.yaml"]
+  end
+  subgraph m1["module 1 index"]
+    I["rule star_index / bwa_index / faidx / dict"]
+  end
+  subgraph m2["module 2 parental SNP"]
+    P1["rule bwa_mem"]
+    P2["rule markdup"]
+    P3["rule haplotypecaller"]
+    P4["rule joint_genotype"]
+    P5["rule filter_rs_snp"]
+  end
+  subgraph m3["module 3 F3 RNA"]
+    R1["rule star_align"]
+    R2["rule samtools_sort"]
+  end
+  subgraph m4["module 4 expression"]
+    E1["rule htseq_count"]
+    E2["rule merge_counts"]
+    E3["rule deseq_quantile"]
+  end
+  subgraph m5["module 5 genotype"]
+    G1["rule allele_count"]
+    G2["rule allele2geno"]
+    G3["rule geno_block"]
+    G4["rule merge_blocks"]
+  end
+  subgraph m6["module 6 eQTL"]
+    Q1["rule block2bin"]
+    Q2["rule matrixeqtl"]
+    Q3["rule rqtl_lg"]
+    Q4["rule parse_eqtl"]
+    Q5["rule cis_trans_plot"]
+  end
+  C --> I
+  I --> P1 --> P2 --> P3 --> P4 --> P5
+  I --> R1 --> R2
+  R2 --> E1 --> E2 --> E3
+  P5 --> G1
+  R2 --> G1 --> G2 --> G3 --> G4
+  G4 --> Q1
+  E3 --> Q2
+  Q1 --> Q2 --> Q4
+  Q1 --> Q3 --> Q4 --> Q5
+</div>
+
+<h3>并行粒度</h3>
+<table>
+  <thead><tr><th>规则</th><th>通配</th><th>作业数</th><th>备注</th></tr></thead>
+  <tbody>
+    <tr><td>star_align / sort</td><td><code>{sample}</code></td><td>458</td><td>最重；可考虑不保留未排序 BAM</td></tr>
+    <tr><td>htseq_count</td><td><code>{sample}</code></td><td>458</td><td>依赖 sort.bam + GTF</td></tr>
+    <tr><td>allele_count</td><td><code>{sample}</code></td><td>458</td><td>依赖 SNP 表 + BAM；原脚本还用 MPI</td></tr>
+    <tr><td>geno_block</td><td><code>{sample}</code></td><td>458</td><td>轻</td></tr>
+    <tr><td>bwa / HC</td><td><code>{parent}</code></td><td>2</td><td>R 与 S</td></tr>
+    <tr><td>joint_genotype 及之后</td><td>一次</td><td>1</td><td>全群体</td></tr>
+    <tr><td>DESeq / MatrixEQTL / parse</td><td>一次</td><td>1</td><td>内存大，尤其 parse</td></tr>
+  </tbody>
+</table>
+
+<h3>重构时建议固化的参数</h3>
+<table>
+  <thead><tr><th>环节</th><th>建议写入 config.yaml</th></tr></thead>
+  <tbody>
+    <tr><td>STAR</td><td>twopassMode Basic；alignIntronMax 30000；sjdbOverhang 99</td></tr>
+    <tr><td>htseq</td><td>stranded reverse；feature exon；id gene_id；nonunique none</td></tr>
+    <tr><td>SNP 过滤</td><td>MQ 40；SOR 3；QD 2；两亲本纯合且不同</td></tr>
+    <tr><td>基因型</td><td>informative 阈值；0/1 编码用 count1 还是 count2；dilute_step 100</td></tr>
+    <tr><td>MatrixEQTL</td><td>p=0.01；用 LINEAR；样本列必须与表达矩阵完全同序</td></tr>
+    <tr><td>R/qtl</td><td>crosstype bc；max.rf 0.4；min.lod 3</td></tr>
+    <tr><td>cis 定义</td><td>同染色体且距离 &lt; 800 kb</td></tr>
+  </tbody>
+</table>
+
+<div class="ok">
+建议实施顺序：先写 <b>config + 样本表 + 索引 + STAR + htseq</b>（可与现有 BAM/count 做 md5/行数对照），
+再接 SNP 与 RNA 基因型，最后接 MatrixEQTL。归档已有 458 个 STAR BAM，可先将通过校验的 BAM/VCF 声明为输入，
+验证下游 R/Python 步骤，再根据比对参数和质控结果确定重新比对的范围。
+</div>
+</section>
+
+<footer>
+  原始盘点日期：2026-09-02；分享版整理日期：2026-10-28。
+  历史归档：<code>qtl_data/</code>；主分析树：<code>copy-20250701/analysis/</code>；
+  上游方法学源码：<code>copy-20250701/analysis/eQTL-10cc872/</code>。
+  配套报告：<a href="nfcore_sarek_rnaseq_qtlight_feasibility.html">Sarek、rnaseq 与 QTLight 的适配评估</a>。
+</footer>
+</main>
+</div>
+</body>
+</html>

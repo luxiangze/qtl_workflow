@@ -1,6 +1,36 @@
 # Data
 /data/
 
+# Snakemake
+.snakemake/
+results/
+workflow/test/data/
+workflow/work/
+workflow/results/
+.devin/controller/.pixi/
+/tmp_eqtl_tiny/
+
+# Local automation and production inputs
+/.paseo/
+/.devin/config.local.json
+/.devin/config.tu-eqtl.yaml
+/.devin/profiles/slurm/config.yaml
+/workflow/config/samples.tsv
+/workflow/config/samples.tu-eqtl.tsv
+/workflow/config/samples.excluded.tsv
+
+# R session artifacts
+.Rhistory
+.RData
+.Ruserdata
+Rplots.pdf
+.Renviron
+
+# Local environment overrides
+.env.*
+!.env.example
+!.env.template
+
 # Mac OS-specific storage files
 .DS_Store
 

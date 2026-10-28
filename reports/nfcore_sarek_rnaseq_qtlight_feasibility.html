@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarek、rnaseq 与 QTLight 的 F3 eQTL 分析适配评估</title>
+<style>
+  :root {
+    --bg: #f3f0e8;
+    --paper: #fffdf8;
+    --ink: #1b1814;
+    --muted: #5b554c;
+    --line: #ddd4c3;
+    --go: #0f6e56;
+    --go-bg: #dcfce7;
+    --stop: #9f1239;
+    --stop-bg: #ffe4e6;
+    --warn: #92400e;
+    --warn-bg: #fef3c7;
+    --info: #1d4e89;
+    --info-bg: #e0ecf8;
+    --sidebar: #161310;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+  nav {
+    background: var(--sidebar); color: #efe7d8; padding: 26px 18px 48px;
+    position: sticky; top: 0; height: 100vh; overflow: auto;
+  }
+  nav h1 { font-size: 15px; margin: 0 0 6px; color: #fff; }
+  nav .meta { font-size: 12px; color: #b8aea0; margin-bottom: 18px; }
+  nav a { display: block; color: #d7cdc0; text-decoration: none; font-size: 13px; padding: 6px 8px; border-radius: 6px; }
+  nav a:hover { background: #2a241e; color: #fff; }
+  nav .sec { margin-top: 14px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8a7f72; padding: 0 8px; }
+  main { padding: 36px 48px 80px; max-width: 1180px; }
+  .hero {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+  }
+  .hero h1 { margin: 8px 0 8px; font-size: 28px; letter-spacing: -.02em; }
+  .verdict {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 10px; margin-top: 18px;
+  }
+  .vcard { border-radius: 12px; padding: 14px 14px 12px; }
+  .vcard b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .vcard span { font-size: 13px; }
+  .go { background: var(--go-bg); color: #14532d; }
+  .no { background: var(--stop-bg); color: var(--stop); }
+  .mid { background: var(--warn-bg); color: var(--warn); }
+  .info { background: var(--info-bg); color: var(--info); }
+  h2 { margin: 40px 0 12px; font-size: 22px; border-bottom: 2px solid var(--go); padding-bottom: 6px; }
+  h3 { margin: 26px 0 10px; font-size: 17px; color: var(--info); }
+  h4 { margin: 16px 0 8px; }
+  p { margin: 8px 0 12px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--paper); border: 1px solid var(--line); }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #efe8da; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; background: #efe8da; padding: 1px 5px; border-radius: 4px; }
+  pre {
+    background: #1f2933; color: #e8eef4; padding: 14px 16px; border-radius: 10px;
+    overflow: auto; font-size: 12.4px; line-height: 1.5;
+  }
+  .chip { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; }
+  .chip.go { background: var(--go-bg); color: #14532d; }
+  .chip.no { background: var(--stop-bg); color: var(--stop); }
+  .chip.mid { background: var(--warn-bg); color: var(--warn); }
+  .note { background: var(--warn-bg); color: var(--warn); border-left: 4px solid #d97706; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .danger { background: var(--stop-bg); color: var(--stop); border-left: 4px solid #e11d48; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .ok { background: var(--go-bg); color: #14532d; border-left: 4px solid #16a34a; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mermaid { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; white-space: pre-wrap; overflow: auto; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 48px; }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: relative; height: auto; }
+    main { padding: 20px; }
+    .verdict, .two { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>if (window.mermaid) mermaid.initialize({startOnLoad:true, theme:"neutral", flowchart:{curve:"basis"}});</script>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h1>三流程可行性</h1>
+  <div class="meta">Sarek + rnaseq + QTLight<br>T. urticae 历史流程评估<br>2026-09-02</div>
+  <div class="sec">结论</div>
+  <a href="#answer">1. 适配结论</a>
+  <a href="#why">2. 实验设计与接口</a>
+  <a href="#map">3. 覆盖对照表</a>
+  <div class="sec">怎么改</div>
+  <a href="#arch">4. 推荐架构</a>
+  <a href="#sarek">5. Sarek 怎么改</a>
+  <a href="#rnaseq">6. rnaseq 怎么改</a>
+  <a href="#glue">7. 必须自写的中间层</a>
+  <a href="#qtlight">8. QTLight 怎么改</a>
+  <a href="#plot">9. 本地 R 作图</a>
+  <a href="#cmd">10. 命令与文件清单</a>
+  <a href="#risk">11. 方法学注意事项</a>
+</nav>
+<main>
+
+<header class="hero">
+  <span class="chip mid">结论：分阶段适配</span>
+  <span class="chip no">需补充 RNA 基因型 / block</span>
+  <span class="chip go">Sarek / rnaseq 可复用</span>
+  <h1>Sarek、rnaseq 与 QTLight 的 F3 eQTL 分析适配评估</h1>
+  <p>
+    本报告评估标准流程与二斑叶螨 F3 eQTL 分析的衔接方式。
+    对照对象为历史归档 <code>qtl_data/</code> 下的 <code>copy-20250701/analysis/</code>：
+    两个亲本 DNA-seq 找固定差异 SNP，458 个 F3 家系只有 RNA-seq，
+    从 RNA BAM 上做基因型并压成重组 bin，再用 MatrixEQTL + R/qtl 去 LD，最后画 cis/trans 图。
+  </p>
+  <p>
+    评估日期为 2026-09-02，统计与方案对应 458 家系历史队列；后续生产分析采用 496 个样本。
+    文中命令及参数为当时的适配草稿，实施时需根据选定软件版本核对参数、输入接口和小规模验证结果。
+  </p>
+  <div class="verdict">
+    <div class="vcard mid"><b>总体：分段衔接</b><span>采用“标准流程 + 数据衔接层 + R 作图”，补充 RNA 基因型和重组区间推断。</span></div>
+    <div class="vcard go"><b>Sarek：亲本 WGS</b><span>覆盖亲本 DNA 比对和 GATK 联合分型。本方案跳过 BQSR，随后筛选两亲本固定差异 SNP。</span></div>
+    <div class="vcard go"><b>rnaseq：RNA 处理</b><span>覆盖 F3 的 STAR 比对和表达定量。下游需保留基因组 BAM，并评估定量工具差异。</span></div>
+    <div class="vcard no"><b>QTLight：关联候选</b><span>输入需包含 458 个家系的匹配基因型；群体质控与协变量设置需按杂交设计校准。</span></div>
+  </div>
+</header>
+
+<section id="answer">
+<h2>1. 适配结论</h2>
+
+<div class="danger">
+<b>流程衔接的核心是补齐 F3 基因型与重组 block。</b>
+Sarek 提供 2 个亲本的 VCF；关联分析需要与 458 个表达样本对应的基因型。
+rnaseq 提供表达矩阵和 RNA BAM，后者可用于亲本差异位点的等位基因计数。
+fig1b/fig1c 还需要重组 block 与 bin 数据。
+</div>
+
+<div class="ok">
+<b>建议按以下三部分组织流程：</b>
+<ol>
+  <li>Sarek 只负责亲本 DNA SNP，rnaseq 只负责 F3 RNA 的 BAM 和表达量；</li>
+  <li>从 <code>eQTL-10cc872</code> 迁移并适配 <b>RNA 等位计数 → 0/1 基因型 → 重组 block → bin → 458 样本 VCF/PLINK</b> 的数据衔接层；</li>
+  <li>将 QTLight / TensorQTL 作为候选关联引擎，校准 HWE 过滤、协变量和统计阈值；R 作图继续使用关联表与 block 数据。</li>
+</ol>
+</div>
+
+<p>若目标是<b>复现原论文的统计设计</b>（block/bin + R/qtl 连锁群去 LD），建议采用 Sarek + rnaseq + 原 Python/R eQTL 脚本。</p>
+<p>若目标是<b>将关联引擎改为 TensorQTL</b>，可评估 QTLight，并先完成 RNA 基因型推断、样本匹配及模型校准。</p>
+</section>
+
+<section id="why">
+<h2>2. 实验设计与输入接口</h2>
+<p>
+Sarek 处理 DNA 测序，rnaseq 处理 RNA 测序，QTLight 接收匹配的基因型和表达数据进行关联分析。
+本实验设计为：<b>两个近交亲本有 DNA，458 个 F3 全同胞家系有 RNA</b>。
+F3 基因型需通过 RNA 在亲本 SNP 上的等位计数推断，并按原分析设计压缩为重组 bin。
+</p>
+
+<div class="mermaid">
+flowchart LR
+  subgraph orig["现有流程"]
+    P1["2 个亲本 DNA"] --> SNP["固定差异 SNP"]
+    F3["458 F3 RNA"] --> BAM["STAR BAM"]
+    BAM --> EXP["htseq + DESeq + 逆正态"]
+    SNP --> RNAGT["RNA 等位计数"]
+    BAM --> RNAGT
+    RNAGT --> BLK["genotype block / bin"]
+    BLK --> MQ["MatrixEQTL"]
+    EXP --> MQ
+    MQ --> PARSE["R/qtl 去 LD"]
+  end
+</div>
+<p></p>
+<div class="mermaid">
+flowchart LR
+  subgraph naive["若只跑三套官方流程"]
+    S["Sarek<br/>2 个亲本 VCF"] -.->|样本数对不上| Q["QTLight<br/>要 458 个基因型"]
+    R["rnaseq<br/>458 表达矩阵"] --> Q
+    Q --> PLOT["本地 R 图"]
+  end
+</div>
+
+<div class="card">
+<h4>QTLight 的输入与功能</h4>
+<p>据评估时查阅的 <a href="https://github.com/wtsi-hgi/QTLight">wtsi-hgi/QTLight</a> 文档，输入为 <b>VCF / PGEN / BED</b> 基因型及表达矩阵，主要步骤包括：</p>
+<ol>
+  <li>bcftools / PLINK 过滤基因型</li>
+  <li>算 kinship、基因型 PC、表型 PC</li>
+  <li>DESeq/TMM + 可选逆正态</li>
+  <li>TensorQTL / LIMIX / SAIGE-QTL / JaxQTL / quasar 做 cis（可选 trans）扫描</li>
+</ol>
+<p>RNA 等位基因计数、重组 block 构建和 R/qtl 连锁分析由数据衔接层完成。</p>
+</div>
+</section>
+
+<section id="map">
+<h2>3. 现有步骤 vs 三套流程：覆盖对照</h2>
+<table>
+  <thead>
+    <tr><th>现有步骤</th><th>Sarek</th><th>rnaseq</th><th>QTLight</th><th>本地 R</th><th>判定</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>亲本 BWA + MarkDuplicates</td>
+      <td>有（BWA-MEM / BWA-MEM2 + GATK MarkDuplicates）</td>
+      <td>不涉及</td><td>不涉及</td><td>不涉及</td>
+      <td><span class="chip go">可替换</span></td>
+    </tr>
+    <tr>
+      <td>GATK BQSR</td>
+      <td>需配置适用的 known sites</td>
+      <td>不涉及</td><td>不涉及</td><td>不涉及</td>
+      <td><span class="chip mid">本方案跳过 BQSR</span></td>
+    </tr>
+    <tr>
+      <td>HaplotypeCaller GVCF + 联合分型</td>
+      <td><code>--tools haplotypecaller --joint_germline</code></td>
+      <td>不涉及</td><td>不涉及</td><td>不涉及</td>
+      <td><span class="chip go">可替换</span></td>
+    </tr>
+    <tr>
+      <td>只留 SNP；MQ≥40, SOR≤3, QD≥2；两亲本纯合且不同</td>
+      <td>通用变异过滤后需接亲本固定差异筛选</td>
+      <td>不涉及</td><td>不涉及</td><td>不涉及</td>
+      <td><span class="chip no">必须自写</span></td>
+    </tr>
+    <tr>
+      <td>F3 STAR 两遍比对，intronMax 30000</td>
+      <td>不涉及</td>
+      <td>STAR 有；参数用 <code>extra_star_align_args</code> 补</td>
+      <td>不涉及</td><td>不涉及</td>
+      <td><span class="chip go">可替换</span></td>
+    </tr>
+    <tr>
+      <td>保存基因组 BAM 供基因型用</td>
+      <td>不涉及</td>
+      <td>默认不长期保留，需 <code>--save_align_intermeds</code></td>
+      <td>不涉及</td><td>不涉及</td>
+      <td><span class="chip mid">必须打开</span></td>
+    </tr>
+    <tr>
+      <td>htseq-count -s reverse -t exon</td>
+      <td>不涉及</td>
+      <td>候选模式采用 STAR→Salmon</td>
+      <td>接收符合接口要求的 count 矩阵</td>
+      <td>不涉及</td>
+      <td><span class="chip mid">可换 Salmon，数值会与原文不同</span></td>
+    </tr>
+    <tr>
+      <td>DESeq size factor + 基因级逆正态</td>
+      <td>不涉及</td>
+      <td>DESeq2 只做 QC PCA</td>
+      <td><code>norm_method=DESEQ</code> + <code>inverse_normal_transform</code></td>
+      <td>不涉及</td>
+      <td><span class="chip go">QTLight 比 rnaseq 更接近</span></td>
+    </tr>
+    <tr>
+      <td>RNA BAM 上 SNP 等位计数</td>
+      <td>不做 RNA 基因型</td>
+      <td>不做</td>
+      <td>不做</td>
+      <td>不涉及</td>
+      <td><span class="chip no">必须自写</span></td>
+    </tr>
+    <tr>
+      <td>allele2genotype + genotype_block + block2bin</td>
+      <td>不涉及</td><td>不涉及</td><td>不涉及</td><td>不涉及</td>
+      <td><span class="chip no">必须自写</span></td>
+    </tr>
+    <tr>
+      <td>MatrixEQTL 全基因组 LINEAR</td>
+      <td>不涉及</td><td>不涉及</td>
+      <td>TensorQTL 为候选关联引擎，需配置 cis/trans 扫描</td>
+      <td>不涉及</td>
+      <td><span class="chip mid">需适配模型与输入</span></td>
+    </tr>
+    <tr>
+      <td>R/qtl 连锁群，每 LG 留最显著标记</td>
+      <td>不涉及</td><td>不涉及</td>
+      <td>无</td>
+      <td>可补</td>
+      <td><span class="chip no">需补充连锁标记去冗余</span></td>
+    </tr>
+    <tr>
+      <td>cis/trans 800 kb 散点图、重组直方图</td>
+      <td>不涉及</td><td>不涉及</td>
+      <td>只有关联表</td>
+      <td>可以，但 fig1 需要 block</td>
+      <td><span class="chip mid">需准备作图中间表</span></td>
+    </tr>
+    <tr>
+      <td>基因 CNV（CDS 深度）</td>
+      <td>有 CNVkit 等，算法不同</td>
+      <td>不涉及</td><td>不涉及</td>
+      <td>不涉及</td>
+      <td><span class="chip mid">需单独评估 CNV 方法差异</span></td>
+    </tr>
+  </tbody>
+</table>
+</section>
+
+<section id="arch">
+<h2>4. 推荐架构</h2>
+<p>按功能分段运行，通过标准文件接口衔接：</p>
+<div class="mermaid">
+flowchart TB
+  subgraph A["A. nf-core/sarek"]
+    DNA["R/S DNA FASTQ"] --> VCF["联合分型 VCF"]
+  end
+  subgraph G["G. 数据衔接层"]
+    VCF --> FILT["vcf_filter_2sample 同类过滤"]
+    FILT --> ALLELE["variant_RS.allele.txt"]
+  end
+  subgraph B["B. nf-core/rnaseq"]
+    RNA["458 F3 FASTQ"] --> STAR["STAR BAM + 表达矩阵"]
+  end
+  subgraph G2["G. 数据衔接层"]
+    ALLELE --> GT["SNP_allele_count + allele2genotype"]
+    STAR --> GT
+    GT --> BIN["genotype_block + block2bin"]
+    BIN --> PLINK["bin 基因型 → VCF/PLINK<br/>458 个样本"]
+    STAR --> CNT["gene × sample counts"]
+  end
+  subgraph C["C. QTLight 可选"]
+    PLINK --> TQ["TensorQTL cis + trans"]
+    CNT --> TQ
+  end
+  subgraph D["D. 本地 R"]
+    TQ --> FIG2["fig2 cis/trans"]
+    BIN --> FIG1["fig1b/1c 重组与密度"]
+  end
+</div>
+<p>三段官方流程独立运行；数据衔接层可用 Snakemake 或 Nextflow 组织任务与依赖。</p>
+<div class="note">
+优先复现方案为：<b>A + B + 原 eQTL-10cc872 脚本 + R 作图</b>。
+原关联流程已产出结果，其 bin、bc 回交编码和逐基因连锁群去冗余步骤可作为复现基线。
+QTLight 的适配需进一步验证家系群体的过滤阈值、协变量和检验策略。
+</div>
+</section>
+
+<section id="sarek">
+<h2>5. Sarek 要怎么改</h2>
+<p>
+Sarek 可以处理非人基因组（文档写明 any species with a reference genome）。
+亲本只有两个 WGS 样本，正好走 germline + joint calling。
+</p>
+
+<h3>5.1 必须改的参数</h3>
+<table>
+  <thead><tr><th>点</th><th>原因</th><th>做法</th></tr></thead>
+  <tbody>
+    <tr><td>自定义参考</td><td>使用 London 株参考基因组</td><td><code>--igenomes_ignore --fasta Turticae.fa</code>；构建配套 fai/dict/BWA 索引</td></tr>
+    <tr><td>跳过 BQSR</td><td>本方案尚缺适用的已知变异资源</td><td>草稿采用 <code>--skip_tools baserecalibrator</code>，按目标版本核对</td></tr>
+    <tr><td>联合分型</td><td>原文是 CombineGVCFs / GenomicsDB + GenotypeGVCFs</td><td><code>--tools haplotypecaller --joint_germline</code></td></tr>
+    <tr><td>功能注释</td><td>本方案重点为亲本差异位点筛选</td><td>采用基础变异检测；如需 SnpEff/VEP，另行准备适配的注释资源</td></tr>
+    <tr><td>样本类型</td><td>R/S 为两个近交亲本</td><td>按胚系流程组织 samplesheet，示例使用 <code>status=0</code> 及独立 <code>patient</code></td></tr>
+    <tr><td>比对器</td><td>原文 BWA-MEM 0.7.17</td><td>复现时固定比对器和版本；采用 BWA-MEM2 时比较差异 SNP 集合</td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 samplesheet 示例</h3>
+<pre>patient,status,sample,lane,fastq_1,fastq_2
+R_strain,0,R,L1,data/parents/R_1.fastq.gz,data/parents/R_2.fastq.gz
+S_strain,0,S,L1,data/parents/S_1.fastq.gz,data/parents/S_2.fastq.gz</pre>
+
+<h3>5.3 历史命令草稿</h3>
+<pre>nextflow run nf-core/sarek -r 3.5.0 \
+  -profile singularity \
+  --input samplesheets/sarek_parents.csv \
+  --outdir results/sarek \
+  --fasta data/ref/Turticae.fa \
+  --igenomes_ignore \
+  --tools haplotypecaller \
+  --joint_germline \
+  --skip_tools baserecalibrator \
+  --save_mapped true</pre>
+
+<h3>5.4 Sarek 之后仍要本地过滤</h3>
+<p>
+联合分型 VCF 需继续筛选两亲本间固定差异的高质量 SNP：
+</p>
+<ol>
+  <li><code>gatk SelectVariants -select-type-to-include SNP</code></li>
+  <li>继续用 <code>vcf_filter_2sample.py</code>（MQ≥40, SOR≤3, QD≥2，两样本纯合且等位不同）</li>
+  <li><code>variant_retrieve.py</code> → <code>variant_RS.allele.txt</code></li>
+</ol>
+<p>亲本固定差异筛选需作为独立步骤，明确记录过滤条件和输出位点集合。</p>
+</section>
+
+<section id="rnaseq">
+<h2>6. nf-core/rnaseq 要怎么改</h2>
+<p>
+rnaseq 可使用自定义 FASTA/GTF 处理 458 个 F3 双端 RNA-seq，
+生成 STAR BAM、基因定量和 MultiQC。RNA 基因型推断接在 BAM 之后。
+</p>
+
+<h3>6.1 必须改的参数</h3>
+<table>
+  <thead><tr><th>点</th><th>原因</th><th>做法</th></tr></thead>
+  <tbody>
+    <tr><td>参考</td><td>自定义基因组</td><td><code>--fasta Turticae.fa --gtf Turticae.gtf</code></td></tr>
+    <tr><td>链特异</td><td>原文 htseq <code>-s reverse</code></td><td>核对文库类型后设置 samplesheet <code>strandedness=reverse</code></td></tr>
+    <tr><td>STAR 参数</td><td>原文 <code>--twopassMode Basic --alignIntronMax 30000 --sjdbOverhang 99</code></td><td><code>--extra_star_align_args '--twopassMode Basic --alignIntronMax 30000'</code>（overhang 由 read 长推断，100 bp 对应 99）</td></tr>
+    <tr><td>保存 BAM</td><td>下游等位计数必须要基因组 BAM</td><td><code>--save_align_intermeds</code></td></tr>
+    <tr><td>比对器</td><td>要用 extra STAR 参数</td><td><code>--aligner star_salmon</code>（<code>star_rsem</code> 不支持 extra_star_align_args）</td></tr>
+    <tr><td>定量</td><td>原文是 htseq exon/gene_id</td><td>复现采用 htseq；候选方案采用 Salmon 时比较基因计数和下游关联差异</td></tr>
+    <tr><td>修剪</td><td>原文没做 Trim Galore</td><td>要严格复现就 <code>--skip_trimming</code>；作为新流程建议保留 trimming</td></tr>
+    <tr><td>rRNA/污染过滤</td><td>原文未采用</td><td>根据污染评估和适用的参考资源确定 BBSplit/SortMeRNA 设置</td></tr>
+  </tbody>
+</table>
+
+<h3>6.2 samplesheet 示例</h3>
+<pre>sample,fastq_1,fastq_2,strandedness
+F3_1,data/rna/F3_1_1.fastq.gz,data/rna/F3_1_2.fastq.gz,reverse
+F3_2,data/rna/F3_2_1.fastq.gz,data/rna/F3_2_2.fastq.gz,reverse</pre>
+<p>458 行。同一家系多 lane 用同一个 <code>sample</code> 名，pipeline 会先 cat。</p>
+
+<h3>6.3 历史命令草稿</h3>
+<pre>nextflow run nf-core/rnaseq -r 3.18.0 \
+  -profile singularity \
+  --input samplesheets/rnaseq_f3.csv \
+  --outdir results/rnaseq \
+  --fasta data/ref/Turticae.fa \
+  --gtf data/ref/Turticae.gtf \
+  --aligner star_salmon \
+  --extra_star_align_args '--twopassMode Basic --alignIntronMax 30000' \
+  --save_align_intermeds \
+  --skip_bbsplit \
+  --deseq2_vst</pre>
+
+<div class="note">
+历史归档已有 458 个 STAR BAM（808 G），可先校验完整性、参考序列和比对参数，
+再由<b>数据衔接层使用已有 BAM 做等位计数和 htseq</b>。
+若使用 rnaseq 的 BAM 入口，需核对目标版本对 BAM、RG、转录组比对和定量文件的配套要求。
+重新比对的范围由复现目标和质控结果确定。
+</div>
+</section>
+
+<section id="glue">
+<h2>7. RNA 基因型与数据衔接层</h2>
+<p>建议迁移 <code>eQTL-10cc872</code> 的以下步骤，并核对亲本编码、样本顺序和坐标：</p>
+<table>
+  <thead><tr><th>顺序</th><th>脚本</th><th>输入</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>vcf_filter_2sample.py</code> + <code>variant_retrieve.py</code></td><td>Sarek 联合 VCF</td><td><code>variant_RS.allele.txt</code></td></tr>
+    <tr><td>2</td><td><code>SNP_allele_count.py</code></td><td>等位表 + 每个 F3 的 STAR BAM</td><td>458 个 allele count</td></tr>
+    <tr><td>3</td><td>本地 <code>allele2genotype.py</code>（用 count1 那一版）</td><td>allele count</td><td>0/1 基因型</td></tr>
+    <tr><td>4</td><td><code>genotype_block.py -dilute -dilute_step 100</code></td><td>每样本 geno + chrlen</td><td>458 个 block</td></tr>
+    <tr><td>5</td><td><code>block2bin.R</code> + <code>bin_genotype.py</code></td><td>合并 block</td><td>~1900 标记 × 458 样本</td></tr>
+    <tr><td>6</td><td>新写一个转换器</td><td>bin 矩阵</td><td>VCF 或 PLINK bed/bim/fam，样本 ID 与表达矩阵一致</td></tr>
+  </tbody>
+</table>
+<div class="danger">
+QTLight 的基因型输入需与表达矩阵中的 F3 样本逐一对应。
+亲本 VCF 用于定义差异位点，F3 RNA 数据用于推断各家系基因型。
+为对齐原分析，采用 block/bin 标记，并保留连锁标记去冗余步骤。
+若改用 SNP 级检验，需另行评估强连锁下的检验校准与结果汇总策略。
+</div>
+<p>VCF 转换约定（与现有 0/1、R/qtl <code>crosstype=bc</code> 一致）：</p>
+<ul>
+  <li>0 → 0/0（S 纯合样，AA）</li>
+  <li>1 → 0/1（含 R 的杂合，AB）</li>
+  <li>缺失（block 未覆盖）→ ./.</li>
+  <li>每个 bin 用中点坐标当 POS，ID 用 <code>pseudochromosome_1_1</code> 这种标记名</li>
+  <li>bin 是区间标记。转换时优先保留清楚的标记编码；若采用人工 REF/ALT，需在文件说明中记录映射，仅用于接受该编码的关联工具；涉及参考碱基校验或变异注释时需另行构建真实变异表示。</li>
+</ul>
+</section>
+
+<section id="qtlight">
+<h2>8. QTLight 的候选适配设置</h2>
+<p>QTLight 文档：<a href="https://github.com/wtsi-hgi/QTLight">github.com/wtsi-hgi/QTLight</a>。bulk 模式接收表达 TSV 和匹配的基因型 VCF/PLINK。</p>
+
+<h3>8.1 杂交作图群体的过滤与模型设置</h3>
+<table>
+  <thead><tr><th>参数</th><th>评估时的候选值或示例</th><th>适配建议</th><th>原因</th></tr></thead>
+  <tbody>
+    <tr><td><code>method</code></td><td>single_cell 示例多</td><td><code>bulk</code></td><td>F3 是 bulk RNA-seq</td></tr>
+    <tr><td><code>hwe</code></td><td>1e-6</td><td>采用符合杂交设计的分离检查；核对关闭 HWE 过滤的参数语义</td><td>该群体的基因型比例由杂交与家系设计决定</td></tr>
+    <tr><td><code>maf</code></td><td>0.01</td><td>检查 F3 标记频率与缺失率后确定阈值</td><td>亲本固定差异与 F3 标记频率属于不同层面的质控</td></tr>
+    <tr><td><code>covariates.nr_genotype_pcs</code></td><td>示例常设 2 至 10</td><td>先以 <b>0</b> 对照原模型，再做敏感性分析</td><td>基因型 PC 可能与待测连锁效应重叠</td></tr>
+    <tr><td><code>covariates.nr_phenotype_pcs</code></td><td>扫描 0 至 20</td><td>先 0，再试 2 至 5</td><td>原文 MatrixEQTL 采用无表达 PC 的模型</td></tr>
+    <tr><td>kinship / LIMIX</td><td>可选 LMM</td><td>以原线性模型为基线，另行验证亲缘模型</td><td>需兼顾家系相关性、连锁效应与检验校准</td></tr>
+    <tr><td><code>windowSize</code></td><td>500 kb 至 1 Mb cis</td><td>核对软件距离定义；全基因组扫描后按原规则分类</td><td>原流程用同染色体且距基因起点或终点任一位置 &lt; 800 kb 判 cis</td></tr>
+    <tr><td><code>norm_method</code></td><td>NONE/DESEQ/TMM</td><td><code>DESEQ</code></td><td>对齐原文 size factor</td></tr>
+    <tr><td><code>inverse_normal_transform</code></td><td>FALSE</td><td><code>TRUE</code></td><td>对齐原文 <code>qnorm(rank/(n+1))</code></td></tr>
+    <tr><td><code>use_gt_dosage</code></td><td>true</td><td>核对目标版本中硬基因型的读取方式</td><td>输入为 0/1 block 调用，需明确 GT 与剂量的映射</td></tr>
+    <tr><td>其他关联引擎</td><td>可选</td><td>优先验证与原线性模型的对照</td><td>新增模型需评估其分布假设与计算需求</td></tr>
+  </tbody>
+</table>
+
+<h3>8.2 历史 bulk 配置草稿</h3>
+<p>以下记录当时拟测试的配置。<code>hwe = 0</code>、剂量读取和协变量参数的具体语义需在目标版本中核对；<code>position = 'Mid'</code> 的窗口定义需与原分类规则比较。</p>
+<pre>params {
+  method = 'bulk'
+  phenotype_file = 'results/glue/expression.counts.tsv'
+  genotype_phenotype_mapping_file = 'samplesheets/geno_pheno_map.tsv'
+  annotation_file = 'data/ref/Turticae.gtf'
+  input_vcf = 'results/glue/bin_genotype.vcf.gz'
+  norm_method = 'DESEQ'
+  inverse_normal_transform = 'TRUE'
+  windowSize = 800000
+  position = 'Mid'
+  maf = 0.01
+  hwe = 0
+  percent_of_population_expressed = 0.05
+  TensorQTL.run = true
+  genotypes.use_gt_dosage = false
+  covariates.nr_phenotype_pcs = '0,2,4'
+  covariates.nr_genotype_pcs = 0
+}</pre>
+<p>映射文件三列，家系名两边相同即可：</p>
+<pre>Genotype_ID	Phenotype_ID	Sample_Category
+F3_1	F3_1	default
+F3_2	F3_2	default</pre>
+
+<div class="note">
+TensorQTL 的 cis 置换检验可作为候选统计策略，与原 MatrixEQTL 的名义 p 值及 FDR 采用不同的检验与汇总口径。
+两者需通过统一输入和验证数据比较。逐基因连锁标记去冗余仍需单独实现；
+复现时应保留原 R/qtl 连锁群规则。
+</div>
+</section>
+
+<section id="plot">
+<h2>9. R 作图的接口适配</h2>
+<p>各图分别依赖重组、bin 或关联数据，需按下表准备标准输入：</p>
+<table>
+  <thead><tr><th>图</th><th>现脚本</th><th>依赖</th><th>接法</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>fig1b 每染色体重组次数</td>
+      <td><code>his.R</code></td>
+      <td>458 个 <code>*_genotype_block.txt</code></td>
+      <td>保留数据衔接层生成的 block，作为重组统计输入。</td>
+    </tr>
+    <tr>
+      <td>fig1c bin 密度 + 杂合比例</td>
+      <td><code>preBLOCKdata.pl</code> / <code>preRSdata.pl</code> / <code>area.R</code></td>
+      <td><code>bin_genotype.txt</code></td>
+      <td>使用数据衔接层的 bin 基因型矩阵。</td>
+    </tr>
+    <tr>
+      <td>fig2 cis/trans 散点</td>
+      <td><code>facet_grid.R</code></td>
+      <td>eQTL 表 + 基因坐标；cis = 同染色体且 &lt; 800 kb</td>
+      <td>可把 TensorQTL cis+trans 表改成 <code>eQTL_gene.out</code> 再画。列名要对：CHR_qtl, pos_qtl, CHR_gene, start_gene, geneID, type。</td>
+    </tr>
+  </tbody>
+</table>
+<p>建议让 <code>07.plot</code> 读取规范中间表，将数据路径作为参数传入，统一 MatrixEQTL 和 TensorQTL 的作图接口。</p>
+</section>
+
+<section id="cmd">
+<h2>10. 落地时的文件与顺序</h2>
+<ol>
+  <li>从历史归档中确定一套经校验的输入：
+    <ul>
+      <li>参考：<code>copy-20250701/analysis/00.ref/Turticae.fa</code> + <code>Turticae.gtf</code></li>
+      <li>亲本 FASTQ：<code>04_DNAseq/{R,S}_{1,2}.fastq.gz</code></li>
+      <li>F3 FASTQ：<code>02_eQTL_rnaSeq/data/F3_*_{1,2}.fastq.gz</code></li>
+      <li>样本表：<code>01.RNA_STAR/shell/sample.list</code></li>
+    </ul>
+  </li>
+  <li>跑 Sarek → 得到亲本联合 VCF。</li>
+  <li>本地过滤 → <code>variant_RS.allele.txt</code>。用现有 724,333 行表做行数/位点对照。</li>
+  <li>决定是否重跑 rnaseq。若沿用现有 BAM，跳过 458 次 STAR。</li>
+  <li>数据衔接层：等位计数 → 基因型 → block → bin → VCF。</li>
+  <li>（可选）QTLight TensorQTL；或直接跑原来的 <code>eQTL_identify.R</code>。</li>
+  <li>把关联表转成 <code>eQTL_gene.out</code>，跑本地 R。</li>
+</ol>
+
+<div class="card">
+<h4>工作量估计</h4>
+<ul>
+  <li>Sarek 参数化 + samplesheet：小。</li>
+  <li>rnaseq 参数化 + 458 行 samplesheet：小；若全量重跑 STAR：计算量很大（现有 BAM 已有 808 G）。</li>
+  <li>两亲本差异 SNP 过滤：现成脚本，改路径即可。</li>
+  <li>RNA 基因型 / block / bin：已有脚本，重点验证亲本编码、断点与样本对应关系。</li>
+  <li>bin → VCF：新写，大约一个转换脚本。</li>
+  <li>QTLight 参数与杂交群体假设：中等，容易设错（PC、HWE）。</li>
+  <li>作图适配：fig2 需转换关联表；fig1 可复用 block 数据。</li>
+</ul>
+</div>
+</section>
+
+<section id="risk">
+<h2>11. 方法学注意事项</h2>
+<ol>
+  <li><b>样本匹配。</b> eQTL 分析需使用与表达矩阵对应的 F3 基因型；亲本 VCF 负责定义差异位点。</li>
+  <li><b>RNA 比对。</b> 使用支持剪接的 RNA 比对流程生成 F3 BAM，再进行等位计数。</li>
+  <li><b>连锁与检验口径。</b> 原流程采用 block/bin 和连锁群去冗余。SNP 级方案需评估强连锁对检验校准和结果汇总的影响。</li>
+  <li><b>PC 与亲缘校正。</b> 以原模型为基线，通过敏感性分析和检验校准评估协变量及亲缘模型的作用。</li>
+  <li><b>分离比例。</b> 采用与家系设计一致的标记质控，明确 HWE 参数及预期基因型比例。</li>
+  <li><b>CNV 方法。</b> CNVkit 与原 <code>gene_CNV.py</code> 的统计单元和标准化方式不同，需根据科学问题分别验证。</li>
+  <li><b>已有 BAM 的复用。</b> 先校验参考版本、比对参数和文件完整性，再确定下游复用及重新比对的范围。</li>
+</ol>
+
+<div class="ok">
+<b>实施建议：</b>
+以 Sarek 和 rnaseq 标准化亲本 DNA 变异检测与 F3 RNA 比对、定量，
+用数据衔接层生成 F3 基因型和重组 bin，并以原 MatrixEQTL + R/qtl 流程作为复现基线。
+若评估 TensorQTL 或 QTLight，采用统一输入开展模型与阈值比较。
+R 作图沿用标准化关联表，fig1 保留 block 产物。
+</div>
+</section>
+
+<footer>
+  原始评估日期：2026-09-02；分享版整理日期：2026-10-28。历史流程见
+  <a href="qtl_data_eqtl_pipeline_report.html">qtl_data eQTL 分析流程盘点报告</a>。
+  软件文档来源：
+  <a href="https://nf-co.re/sarek">nf-core/sarek</a>、
+  <a href="https://nf-co.re/rnaseq">nf-core/rnaseq</a>、
+  <a href="https://github.com/wtsi-hgi/QTLight">wtsi-hgi/QTLight</a>。
+</footer>
+</main>
+</div>
+</body>
+</html>

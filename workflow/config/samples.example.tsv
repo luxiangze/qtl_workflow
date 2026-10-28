@@ -1,0 +1,7 @@
+# Tab-separated sample sheet. role is one of: parent_R, parent_S, f3
+# Replace paths with your FASTQ files. One parent_R, one parent_S, N f3 rows.
+sample	role	fq1	fq2
+R	parent_R	path/to/R_1.fastq.gz	path/to/R_2.fastq.gz
+S	parent_S	path/to/S_1.fastq.gz	path/to/S_2.fastq.gz
+F3_1	f3	path/to/F3_1_1.fastq.gz	path/to/F3_1_2.fastq.gz
+F3_2	f3	path/to/F3_2_1.fastq.gz	path/to/F3_2_2.fastq.gz
