@@ -11,10 +11,12 @@ PYTHON_INTERPRETER = python
 #################################################################################
 
 
-## Install Python dependencies
+## Install the pixi environments (default + r) and restore renv R packages
 .PHONY: requirements
 requirements:
 	pixi install
+	pixi install -e r
+	pixi run -e r r-restore
 
 
 
@@ -29,21 +31,36 @@ clean:
 ## Lint using ruff (use `make format` to do formatting)
 .PHONY: lint
 lint:
-	ruff format --check
-	ruff check
+	pixi run lint
 
 ## Format source code with ruff
 .PHONY: format
 format:
-	ruff check --fix
-	ruff format
+	pixi run ruff check --fix
+	pixi run ruff format
 
 
+
+## Restore R packages from renv.lock
+.PHONY: r-restore
+r-restore:
+	pixi run -e r r-restore
+
+## Check R renv status
+.PHONY: r-status
+r-status:
+	pixi run -e r r-status
 
 ## Run tests
 .PHONY: test
 test:
-	python -m pytest tests
+	pixi run test
+
+## Dry-run the eQTL Snakemake DAG on miniature FASTQ
+.PHONY: workflow-dryrun
+workflow-dryrun:
+	pixi run python workflow/eQTL-workflow/test/make_tiny_data.py -o /tmp/eqtl_tiny
+	pixi run snakemake -s workflow/eQTL-workflow/Snakefile --configfile /tmp/eqtl_tiny/config.yaml --directory /tmp/eqtl_tiny -n
 
 
 ## Set up Python interpreter environment

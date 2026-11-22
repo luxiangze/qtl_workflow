@@ -1,0 +1,10 @@
+# Rule-level R scripts run in Snakemake conda envs (workflow/eQTL-workflow/envs/r.yaml + pin file), not renv.
+# Figure scripts under scripts/figures/ stay visible to renv.
+/workflow/*/scripts/*.R
+# Large data, shared conda cache, and run directories
+/data/
+/workflow/.conda/
+/workflow/*/work/
+/workflow/*/results/
+/.pixi/
+/.devin/

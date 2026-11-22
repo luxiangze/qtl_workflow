@@ -1,0 +1,31 @@
+# Shared Slurm workflow profile template.
+# Copy to config/profiles/slurm/config.yaml and adjust cluster budgets and paths.
+executor: slurm
+jobs: 40
+use-conda: true
+conda-prefix: /path/to/qtl_workflow/workflow/.conda
+latency-wait: 60
+retries: 4
+rerun-incomplete: true
+printshellcmds: true
+scheduler: greedy
+resources:
+  cpu_node2: 112
+  cpu_node3: 78
+  cpu_node4: 78
+  mem_node2: 116000
+  mem_node3: 84000
+  mem_node4: 84000
+  rustfs_io: 4
+set-resource-scopes:
+  cpu_node2: global
+  cpu_node3: global
+  cpu_node4: global
+  mem_node2: global
+  mem_node3: global
+  mem_node4: global
+  rustfs_io: global
+# Pass --slurm-logdir <instance>/work/slurm on the Snakemake CLI per analysis instance.
+slurm-keep-successful-logs: true
+slurm-delete-logfiles-older-than: 0
+max-status-checks-per-second: 2

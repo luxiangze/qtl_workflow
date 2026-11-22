@@ -20,8 +20,9 @@ requires-python = "~=3.11.0"
 
 [tool.ruff]
 line-length = 99
-src = ["qtl_workflow"]
-include = ["pyproject.toml", "qtl_workflow/**/*.py"]
+src = ["qtl_workflow", "workflow", "tests"]
+include = ["pyproject.toml", "qtl_workflow/**/*.py", "workflow/**/*.py", "tests/**/*.py"]
+exclude = ["workflow/*/work/**", "workflow/*/results/**", "workflow/.conda/**"]
 
 [tool.ruff.lint]
 extend-select = ["I"]  # Add import sorting

@@ -1,27 +1,55 @@
-[project]
+[workspace]
 name = "qtl_workflow"
-description = "Reproducible eQTL analysis workflow"
+description = "Reproducible QTL analysis project (Cookiecutter Data Science layout)"
 version = "0.1.0"
-channels = ['conda-forge']
-platforms = ['linux-64', 'osx-64', 'osx-arm64', 'win-64']
+channels = ["conda-forge"]
+platforms = ["linux-64"]
 
+# default: project Python, Snakemake controller, tests and Python plotting.
+# Versions follow the controller environment used for the 2026-10 production run.
 [dependencies]
-python = "~=3.11.0"
+python = "3.11.*"
+pandas = "2.3.3.*"
+numpy = "2.4.*"
+pyyaml = "6.0.*"
+pytest = "8.4.*"
+ruff = "0.13.*"
+packaging = "25.0.*"
+matplotlib = "*"
+scipy = "*"
 ipython = "*"
 jupyterlab = "*"
-loguru = "*"
-matplotlib = "*"
 notebook = "*"
-numpy = "*"
-pandas = "*"
-pytest = "*"
-ruff = "*"
-scikit-learn = "*"
+loguru = "*"
 tqdm = "*"
 typer = "*"
 pip = "*"
 
 [pypi-dependencies]
+snakemake = "==9.27.0"
+snakemake-executor-plugin-slurm = "==2.8.0"
+pysam = "==0.22.1"
 mkdocs = "*"
 python-dotenv = "*"
 qtl_workflow = { path = ".", editable = true }
+
+[tasks]
+test = "python -m pytest tests -q"
+lint = "ruff format --check && ruff check"
+
+# r: isolated R runtime for figure rendering (pixi + pak + renv).
+[feature.r.dependencies]
+r-base = "==4.5.3"
+r-renv = "==1.2.3"
+r-pak = "==0.11.1"
+compilers = "==2.0.0"
+make = "==4.4.1"
+pkg-config = "==0.29.2"
+
+[feature.r.tasks]
+r-bootstrap = "Rscript --vanilla -e 'renv::activate(project = \".\")'"
+r-restore = "RENV_CONFIG_AUTOLOADER_ENABLED=FALSE RENV_CONFIG_PAK_ENABLED=TRUE Rscript --vanilla -e 'renv::load(project = \".\"); renv::restore(project = \".\", prompt = FALSE)'"
+r-status = "Rscript --vanilla -e 'renv::load(project = \".\"); renv::status(project = \".\")'"
+
+[environments]
+r = { features = ["r"], no-default-feature = true }
