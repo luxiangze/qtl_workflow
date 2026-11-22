@@ -1,0 +1,14 @@
+name: eqtl-r
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.3
+  - r-argparse
+  - r-dplyr
+  - r-plyr
+  - r-reshape2
+  - r-stringr=1.5.1
+  - r-qtl
+  - r-matrixeqtl
+  - bioconductor-deseq2

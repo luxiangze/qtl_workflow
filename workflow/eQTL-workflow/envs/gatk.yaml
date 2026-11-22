@@ -1,0 +1,8 @@
+name: eqtl-gatk
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - gatk4=4.5.0.0
+  - samtools=1.21
+  - bcftools=1.21

@@ -1,0 +1,11 @@
+name: eqtl-align
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - star=2.7.11b
+  - bwa=0.7.18
+  - samtools=1.21
+  - bcftools=1.21
+  - gffread=0.12.7
+  - python=3.11

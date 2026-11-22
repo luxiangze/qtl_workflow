@@ -1,0 +1,724 @@
+gene	family	name	chromosome	start	end	gene_description
+tetur01g00580	ABC	ABCA-01	Chr. 2	12172198	12177803	ABC-transporter; class A
+tetur01g03530	ABC	ABCH-01	Chr. 2	13404413	13406896	ABC-transporter; class H
+tetur01g05940	ABC	ABCH-02	Chr. 2	14612587	14617341	ABC-transporter; class H
+tetur01g05970	ABC	ABCH-03	Chr. 2	14616647	14625217	ABC-transporter; class H
+tetur01g07880	ABC	ABCC-01	Chr. 2	15488685	15494321	ABC-transporter; class C;
+tetur01g10390	ABC	ABCC-02	Chr. 1	2209396	2215065	ABC-transporter; class C;
+tetur01g15090	ABC	ABCA-02	Chr. 1	4352910	4358237	ABC-transporter; class A;
+tetur01g15310	ABC	ABCC-03	Chr. 1	4475496	4481325	ABC-transporter; class C;
+tetur01g15320	ABC	NA	Chr. 1	4488668	4490436	ABC-transporter; class C; incomplete;
+tetur01g15330	ABC	ABCC-04	Chr. 1	4492566	4498544	ABC-transporter; class C;
+tetur01g15340	ABC	ABCC-05	Chr. 1	4500499	4507025	ABC-transporter; class C;
+tetur01g16280	ABC	ABCG-01	Chr. 1	5121320	5135327	P-loop containing nucleoside triphosphate hydrolase
+tetur01g16290	ABC	ABCG-02	Chr. 1	5145546	5150599	ABC-transporter; class G
+tetur02g11270	ABC	ABCG-03	Chr. 3	4712255	4717831	ABC-transporter; class G
+tetur02g11400	ABC	ABCG-04	Chr. 3	4651576	4654791	ABC-transporter; class G
+tetur02g13710	ABC	ABCG-05	Chr. 3	3426107	3429361	ABC-transporter; class G
+tetur02g15297	ABC	NA	Chr. 3	5831219	5831401	hypothetical protein
+tetur02g15307	ABC	NA	Chr. 3	5511085	5511243	Small hypothetical protein
+tetur03g02240	ABC	ABCC-06	Chr. 1	20278788	20282307	ABC-transporter; class C;
+tetur03g03080	ABC	ABCH-04	Chr. 1	19777238	19780697	ABC-transporter; class H
+tetur03g04350	ABC	ABCG-06	Chr. 1	19074041	19076160	ABC-transporter; class G
+tetur03g05300	ABC	ABCH-05	Chr. 1	18494845	18497229	ABC-transporter; class H
+tetur03g07460	ABC	ABCC-07	Chr. 1	17044578	17049874	ABC-transporter; class C;
+tetur03g07490	ABC	ABCC-08	Chr. 1	17016134	17021436	ABC-transporter; class C;
+tetur03g07560	ABC	NA	Chr. 1	16957472	16958724	ABC-transporter; putative;
+tetur03g07840	ABC	ABCC-09	Chr. 1	16830307	16834963	ABC-transporter; class C;
+tetur03g09520	ABC	NA	Chr. 1	16098588	16099320	ABC-transporter; class C; incomplete;
+tetur03g09800	ABC	ABCC-10	Chr. 1	15991209	15996632	ABC-transporter; class C;
+tetur03g09880	ABC	ABCC-11	Chr. 1	15953133	15958558	ABC-transporter; class C;
+tetur03g10123	ABC	NA	Chr. 1	19473668	19474029	hypothetical protein
+tetur04g04360	ABC	ABCC-12	Chr. 2	9687388	9693826	ABC-transporter; class C;
+tetur04g04550	ABC	ABCG-07	Chr. 2	9754011	9756888	ABC-transporter; class G
+tetur04g05510	ABC	NA	Chr. 2	10177735	10178205	ABC-transporter; putative
+tetur04g05540	ABC	ABCC-13	Chr. 2	10182231	10190457	ABC-transporter; class C
+tetur04g05600	ABC	NA	Chr. 2	10203036	10203307	hypothetical protein TcasGA2_TC012253
+tetur04g05620	ABC	NA	Chr. 2	10206922	10208051	ABC-transporter; class C; incomplete;
+tetur04g06390	ABC	ABCH-06	Chr. 2	10463963	10466086	ABC-transporter; class H
+tetur04g06420	ABC	NA	Chr. 2	10470110	10470680	Hypothetical protein
+tetur04g07860	ABC	ABCC-14	Chr. 2	11099686	11105119	ABC-transporter; class C
+tetur04g07910	ABC	ABCC-15	Chr. 2	11116456	11122660	ABC-transporter; class C;
+tetur04g09607	ABC	NA	Chr. 2	10196032	10196266	hypothetical protein
+tetur04g09617	ABC	NA	Chr. 2	10531419	10531574	hypothetical protein
+tetur05g01110	ABC	ABCC-16	Chr. 2	24590719	24598346	ABC-transporter; class C;
+tetur05g04300	ABC	ABCC-17	Chr. 2	25978776	25988249	ABC-transporter; class C;
+tetur05g05000	ABC	ABCH-07	Chr. 2	26239711	26241852	ABC-transporter; class H
+tetur05g05040	ABC	NA	Chr. 2	26248860	26249541	ABC-transporter; putative
+tetur05g05440	ABC	ABCG-08	Chr. 2	26390999	26393573	ABC-transporter; class G
+tetur05g06640	ABC	ABCD-01	Chr. 2	26855967	26861198	ABC-transporter; class D;
+tetur05g09355	ABC	NA	Chr. 2	26245306	26245643	hypothetical protein
+tetur05g09365	ABC	NA	Chr. 2	26253872	26254147	hypothetical protein
+tetur06g00220	ABC	NA	Chr. 1	10249489	10250247	ABC-transporter; class C; incomplete;
+tetur06g00280	ABC	NA	Chr. 1	10274270	10278244	ABC-transporter; incomplete
+tetur06g00360	ABC	ABCC-18	Chr. 1	10339835	10346431	ABC-transporter; class C;
+tetur06g03510	ABC	ABCC-19	Chr. 1	12105659	12111355	ABC-transporter; class C;
+tetur06g03560	ABC	ABCC-20	Chr. 1	12124081	12132470	ABC-transporter; class C
+tetur06g05430	ABC	ABCG-09	Chr. 1	13307080	13311972	ABC-transporter; class G
+tetur07g04290	ABC	ABCC-21	Chr. 1	30647859	30652286	ABC-transporter; class C;
+tetur07g04410	ABC	ABCC-22	Chr. 1	30601933	30606358	ABC-transporter; class C;
+tetur07g05200	ABC	ABCH-08	Chr. 1	30117005	30121882	P-loop containing nucleoside triphosphate hydrolase
+tetur09g00580	ABC	ABCC-23	Chr. 3	19382987	19388647	ABC-transporter; class C;
+tetur09g00590	ABC	ABCC-24	Chr. 3	19374612	19381181	ABC-transporter; class C;
+tetur09g01930	ABC	ABCG-10	Chr. 3	18514653	18515793	ABC-transporter; class G
+tetur09g01950	ABC	ABCG-11	Chr. 3	18505327	18508195	ABC-transporter; class G
+tetur09g01960	ABC	ABCG-12	Chr. 3	18498509	18501948	ABC-transporter; class G
+tetur09g01970	ABC	ABCG-13	Chr. 3	18491097	18493873	ABC-transporter; class G
+tetur09g01980	ABC	ABCG-14	Chr. 3	18484111	18486974	ABC-transporter; class G
+tetur09g01990	ABC	ABCG-15	Chr. 3	18480836	18483734	ABC-transporter; class G
+tetur09g02000	ABC	ABCG-16	Chr. 3	18475242	18479240	ABC-transporter; class G
+tetur09g04610	ABC	ABCC-25	Chr. 3	17041374	17047664	ABC-transporter; class C;
+tetur09g04620	ABC	ABCC-26	Chr. 3	17027832	17035811	ABC-transporter; class C;
+tetur11g00520	ABC	ABCG-17	Chr. 3	13519710	13522376	ABC-transporter; class G
+tetur11g01800	ABC	ABCG-18	Chr. 3	14018210	14020870	ABC-transporter; class G
+tetur11g02060	ABC	ABCC-27	Chr. 3	14118568	14124199	ABC-transporter; class C;
+tetur11g02120	ABC	ABCC-28	Chr. 3	14145166	14152044	ABC-transporter; class C;
+tetur11g02160	ABC	NA	Chr. 3	14158532	14160292	ABC-transporter; putative;
+tetur11g04030	ABC	ABCB-01	Chr. 3	14955115	14958849	ABC-transporter; class B; similar to mdr49
+tetur11g04040	ABC	ABCB-02	Chr. 3	14959749	14964935	ABC-transporter; class B; similar to mdr49
+tetur11g05030	ABC	ABCA-03	Chr. 3	15331864	15337298	ABC-transporter; class A;
+tetur11g05040	ABC	ABCA-04	Chr. 3	15340373	15346113	ABC-transporter; class A;
+tetur11g05200	ABC	ABCA-05	Chr. 3	15423101	15428833	ABC-transporter; class A;
+tetur11g05990	ABC	ABCC-29	Chr. 3	15756767	15775795	ABC-transporter; class C
+tetur12g03340	ABC	ABCH-09	Chr. 1	26701566	26703800	ABC-transporter; class H
+tetur12g03910	ABC	ABCH-10	Chr. 1	27138843	27140984	ABC-transporter; class H
+tetur13g02010	ABC	ABCH-11	Chr. 3	20429456	20431567	ABC-transporter; class H
+tetur13g02060	ABC	ABCH-12	Chr. 3	20441698	20443869	ABC-transporter; class H
+tetur14g02290	ABC	ABCC-30	Chr. 3	22923510	22929100	ABC-transporter; class C;
+tetur14g02300	ABC	ABCC-31	Chr. 3	22930776	22936183	ABC-transporter; class C
+tetur14g02310	ABC	ABCC-32	Chr. 3	22936918	22942203	ABC-transporter; class C
+tetur14g02320	ABC	ABCC-33	Chr. 3	22942731	22948009	ABC-transporter; class C
+tetur14g02330	ABC	ABCC-34	Chr. 3	22948719	22953904	ABC-transporter; class C
+tetur15g01990	ABC	ABCA-06	Chr. 1	8371398	8376828	ABC-transporter; class A;
+tetur16g03390	ABC	NA	Chr. 3	2718080	2718705	ABC-transporter; putative;
+tetur16g03480	ABC	ABCC-35	Chr. 3	2757597	2763000	ABC-transporter; class C
+tetur17g00050	ABC	NA	Chr. 2	7622026	7622342	hypothetical protein PGUG_02215
+tetur17g02000	ABC	ABCB-03	Chr. 2	6721645	6724386	ABC-transporter; class B
+tetur17g02510	ABC	ABCG-19	Chr. 2	6438328	6443415	ABC-transporter; class G
+tetur17g03970	ABC	ABCG-20	Chr. 2	6153513	6156850	P-loop containing nucleoside triphosphate hydrolase
+tetur186g00040	ABC	NA	scaffold_186	11002	12654	multidrug resistance protein 1
+tetur18g00230	ABC	ABCH-13	Chr. 2	4173115	4176552	ABC-transporter; class H
+tetur19g01160	ABC	ABCG-21	Chr. 2	17335616	17337943	ABC-transporter; class G
+tetur19g01690	ABC	NA	Chr. 2	17524370	17525082	ABC-transporter; putative
+tetur19g01710	ABC	NA	Chr. 2	17528557	17529656	ABC-transporter; putative
+tetur19g01730	ABC	NA	Chr. 2	17533355	17534008	ABC-transporter; putative
+tetur19g01780	ABC	ABCH-14	Chr. 2	17548367	17550445	ABC-transporter; class H
+tetur19g03421	ABC	NA	Chr. 2	17525452	17525619	hypothetical protein
+tetur19g03431	ABC	NA	Chr. 2	17544050	17544481	hypothetical protein
+tetur20g02610	ABC	ABCF-01	Chr. 3	7101180	7104281	ABC-transporter; class F;
+tetur21g00940	ABC	ABCH-15	Chr. 1	7016040	7027081	P-loop containing nucleoside triphosphate hydrolase
+tetur22g03023	ABC	NA	Chr. 2	23343817	23344020	hypothetical protein
+tetur23g02452	ABC	ABCC-36	Chr. 1	14883327	14888436	P-loop containing nucleoside triphosphate hydrolase
+tetur24g02767	ABC	NA	Chr. 2	7778879	7779260	hypothetical protein
+tetur25g01640	ABC	ABCA-07	Chr. 2	29016532	29026945	ABC-transporter; class A;
+tetur25g01780	ABC	ABCC-37	Chr. 2	29057216	29062965	ABC-transporter; class C
+tetur25g02132	ABC	NA	Chr. 2	29064495	29064754	hypothetical protein
+tetur26g02620	ABC	ABCH-16	Chr. 1	2032227	2037658	ABC-transporter; class H
+tetur26g02853	ABC	NA	Chr. 1	1637910	1638008	hypothetical protein
+tetur27g01890	ABC	ABCA-08	Chr. 1	24832208	24839943	ABC-transporter; class A;
+tetur28g00780	ABC	ABCH-17	Chr. 2	269600	271780	ABC-transporter; class H
+tetur28g00870	ABC	ABCH-18	Chr. 2	345181	347850	ABC-transporter; class H
+tetur28g01950	ABC	ABCC-38	Chr. 2	791680	797430	ABC-transporter; class C
+tetur28g02631	ABC	NA	Chr. 2	601316	601474	hypothetical protein
+tetur28g02641	ABC	NA	Chr. 2	732607	734692	hypothetical protein
+tetur29g00620	ABC	ABCF-02	Chr. 2	22344554	22346750	ABC-transporter; class F;
+tetur30g00890	ABC	ABCH-19	Chr. 3	432822	435827	ABC-transporter; class H
+tetur30g01400	ABC	ABCE-01	Chr. 3	651540	653985	ABC-transporter; class E; similar to pixie;
+tetur30g01960	ABC	ABCA-09	Chr. 3	840788	846239	ABC-transporter; class A;
+tetur31g00460	ABC	NA	Chr. 3	9152292	9152979	ABC-transporter; putative;
+tetur32g00490	ABC	ABCF-03	Chr. 3	11330865	11333653	ABC-transporter; class F;
+tetur32g01330	ABC	ABCB-04	Chr. 3	11046202	11048942	ABC-transporter; class B
+tetur32g01710	ABC	ABCH-20	Chr. 3	10808499	10810913	ABC-transporter; class H
+tetur33g01719	ABC	ABCG-22	Chr. 3	10086949	10089231	P-loop containing nucleoside triphosphate hydrolase
+tetur35g01360	ABC	ABCD-02	Chr. 1	28090167	28095374	ABC-transporter; class D;
+tetur36g00240	ABC	ABCH-21	Chr. 1	423902	426284	ABC-transporter; class H
+tetur36g00630	ABC	ABCH-22	Chr. 1	656101	658215	ABC-transporter; class H
+tetur37g01090	ABC	ABCG-23	Chr. 1	10005620	10007959	P-loop containing nucleoside triphosphate hydrolase
+tetur40g00010	ABC	ABCC-39	Chr. 1	15900763	15906141	ABC-transporter; class C
+tetur441g00040	ABC	NA	scaffold_441	415	552	Peptidase S1, PA clan
+tetur467g00010	ABC	NA	scaffold_467	186	972	multidrug resistance-associated protein 1
+tetur55g00020	ABC	NA	scaffold_55	8332	8914	ABC-transporter; putative;
+tetur77g00040	ABC	NA	scaffold_77	2578	6161	Hypothetical protein
+tetur01g03150	CCE	NA	Chr. 2	13293031	13293561	Carboxyl/cholinesterase; incomplete
+tetur01g08680	CCE	CCE01	Chr. 2	15878519	15879779	Carboxyl/cholinesterase
+tetur01g10310	CCE	NA	Chr. 1	2178062	2178784	Carboxyl/cholinesterase; incomplete
+tetur01g10740	CCE	CCE03	Chr. 1	2383885	2385615	Carboxyl/cholinesterase
+tetur01g10750	CCE	CCE04	Chr. 1	2386601	2388245	Carboxyl/cholinesterase
+tetur01g10760	CCE	CCE05	Chr. 1	2383885	2389765	Carboxyl/cholinesterase
+tetur01g10800	CCE	CCE06	Chr. 1	2405180	2407132	Carboxyl/cholinesterase
+tetur01g10810	CCE	CCE07	Chr. 1	2408554	2410230	Carboxyl/cholinesterase
+tetur01g10820	CCE	CCE08	Chr. 1	2410891	2412630	Carboxyl/cholinesterase
+tetur01g10830	CCE	CCE09	Chr. 1	2413470	2415158	Carboxylesterase type B, active site
+tetur01g14090	CCE	CCE10	Chr. 1	3802248	3837263	Carboxyl/cholinesterase
+tetur01g14170	CCE	CCE11	Chr. 1	3843773	3845593	Carboxyl/cholinesterase
+tetur01g14180	CCE	CCE12	Chr. 1	3857780	3859479	Carboxyl/cholinesterase
+tetur01g16180	CCE	CCE13	Chr. 1	5101468	5103549	Carboxyl/cholinesterase
+tetur01g16371	CCE	CCE02	Chr. 1	2379436	2381901	Carboxylesterase type B, conserved site
+tetur02g04030	CCE	CCE14	Chr. 2	19579927	19583269	Carboxyl/cholinesterase; similar to neuroligin
+tetur02g06930	CCE	CCE15	Chr. 3	6550629	6554882	Carboxyl/cholinesterase
+tetur02g08440	CCE	CCE16	Chr. 3	6033642	6038329	Carboxyl/cholinesterase
+tetur02g09310	CCE	NA	Chr. 3	5679800	5680741	Carboxyl/cholinesterase; incomplete
+tetur02g09870	CCE	CCE17	Chr. 3	5419505	5421285	Carboxyl/cholinesterase
+tetur02g10640	CCE	CCE19	Chr. 3	4922504	4924261	Carboxyl/cholinesterase
+tetur02g14551	CCE	CCE18	Chr. 3	5005825	5007532	Carboxylesterase type B, active site
+tetur03g00310	CCE	CCE20	Chr. 1	21053467	21055492	Carboxyl/cholinesterase
+tetur03g02700	CCE	CCE21	Chr. 1	19927652	19929588	Carboxyl/cholinesterase
+tetur03g02810	CCE	NA	Chr. 1	19877878	19879581	Carboxyl/cholinesterase; incomplete
+tetur04g02550	CCE	CCE22	Chr. 2	8933100	8944583	Carboxyl/cholinesterase; similar to neuroligin
+tetur04g02770	CCE	CCE23	Chr. 2	9070287	9072049	Carboxyl/cholinesterase
+tetur04g06380	CCE	CCE24	Chr. 2	10456188	10460416	Carboxyl/cholinesterase
+tetur04g06770	CCE	CCE25	Chr. 2	10600129	10601819	Carboxyl/cholinesterase
+tetur04g08480	CCE	CCE26	Chr. 2	11375223	11428161	Carboxyl/cholinesterase; similar to neuroligin
+tetur06g03330	CCE	CCE27	Chr. 1	12056572	12057408	Carboxyl/cholinesterase
+tetur10g05290	CCE	CCE28	Chr. 2	3780076	3781984	Carboxyl/cholinesterase
+tetur11g01500	CCE	CCE30	Chr. 3	13916529	13918474	Carboxyl/cholinesterase
+tetur11g01560	CCE	CCE31	Chr. 3	13932755	13934552	Carboxyl/cholinesterase
+tetur11g01570	CCE	CCE32	Chr. 3	13937349	13939037	Carboxyl/cholinesterase
+tetur11g01710	CCE	NA	Chr. 3	13996328	13997672	Carboxyl/cholinesterase; incomplete
+tetur11g03760	CCE	CCE33	Chr. 3	14810163	14812144	Carboxyl/cholinesterase
+tetur11g05760	CCE	CCE34	Chr. 3	15603505	15605177	Carboxyl/cholinesterase
+tetur11g05770	CCE	CCE35	Chr. 3	15607789	15608868	Carboxyl/cholinesterase
+tetur12g03000	CCE	CCE36	Chr. 1	26537236	26599785	Carboxylesterase type B, conserved site
+tetur12g04600	CCE	CCE37	Chr. 1	27508921	27510540	Carboxyl/cholinesterase
+tetur12g04610	CCE	CCE38	Chr. 1	27513929	27515548	Carboxyl/cholinesterase
+tetur12g04630	CCE	NA	Chr. 1	27519672	27519869	Carboxyl/cholinesterase; incomplete
+tetur13g03700	CCE	CCE39	Chr. 3	21371176	21372921	Carboxyl/cholinesterase
+tetur16g02380	CCE	CCE40	Chr. 3	2060506	2062178	Carboxyl/cholinesterase
+tetur16g02390	CCE	CCE41	Chr. 3	2063682	2064824	Carboxyl/cholinesterase
+tetur16g02410	CCE	CCE42	Chr. 3	2067477	2068872	Carboxyl/cholinesterase
+tetur16g02420	CCE	CCE43	Chr. 3	2069665	2071302	Carboxyl/cholinesterase
+tetur17g00080	CCE	CCE44	Chr. 2	7590259	7592165	Carboxyl/cholinesterase
+tetur17g00090	CCE	NA	Chr. 2	7578842	7579940	Carboxyl/cholinesterase; incomplete
+tetur17g00300	CCE	CCE45	Chr. 2	7469659	7471764	Carboxyl/cholinesterase
+tetur17g00350	CCE	CCE46	Chr. 2	7429780	7435400	Carboxyl/cholinesterase
+tetur17g00360	CCE	NA	Chr. 2	7420246	7421070	Carboxyl/cholinesterase; incomplete
+tetur17g00410	CCE	CCE47	Chr. 2	7394663	7396539	Carboxyl/cholinesterase
+tetur17g00750	CCE	CCE48	Chr. 2	7249412	7251082	Carboxyl/cholinesterase
+tetur19g00850	CCE	CCE49	Chr. 2	17178662	17186916	Acetyl-cholinesterase
+tetur207g00010	CCE	CCE70	scaffold_207	3269	4979	Carboxyl/cholinesterase
+tetur207g00020	CCE	NA	scaffold_207	7255	7676	Carboxyl/cholinesterase; incomplete
+tetur20g03250	CCE	CCE50	Chr. 3	6728065	6730263	Carboxyl/cholinesterase
+tetur23g00910	CCE	CCE51	Chr. 1	15040743	15058578	Carboxyl/cholinesterase
+tetur24g00060	CCE	NA	Chr. 2	8860203	8861651	Carboxyl/cholinesterase; incomplete
+tetur24g01310	CCE	CCE44	Chr. 2	8384970	8387215	Carboxyl/cholinesterase
+tetur24g02580	CCE	NA	Chr. 2	7767703	7769476	Carboxyl/cholinesterase; incomplete
+tetur25g00710	CCE	CCE53	Chr. 2	28459207	28463756	Carboxyl/cholinesterase
+tetur25g01850	CCE	CCE54	Chr. 2	29098101	29100716	Carboxyl/cholinesterase
+tetur26g01130	CCE	CCE55	Chr. 1	1456041	1458031	Carboxyl/cholinesterase
+tetur26g02780	CCE	CCE56	Chr. 1	2103175	2128299	Carboxyl/cholinesterase
+tetur29g00820	CCE	CCE57	Chr. 2	22230704	22232836	Carboxyl/cholinesterase
+tetur29g00930	CCE	CCE58	Chr. 2	22205551	22207464	Carboxyl/cholinesterase
+tetur29g00940	CCE	CCE50	Chr. 2	22202489	22204605	Carboxyl/cholinesterase
+tetur29g00950	CCE	NA	Chr. 2	22200078	22201356	Carboxyl/cholinesterase; incomplete
+tetur29g00970	CCE	CCE60	Chr. 2	22195890	22197936	Carboxyl/cholinesterase
+tetur29g00990	CCE	NA	Chr. 2	22171030	22171437	Carboxyl/cholinesterase; incomplete
+tetur309g00020	CCE	CCE71	scaffold_309	2107	4270	Carboxylesterase type B, active site
+tetur30g01290	CCE	CCE61	Chr. 3	618857	621333	Carboxyl/cholinesterase
+tetur30g01560	CCE	CCE62	Chr. 3	718905	724992	Carboxyl/cholinesterase; similar to gliotactin
+tetur31g00250	CCE	CCE63	Chr. 3	9057556	9059242	Carboxyl/cholinesterase
+tetur31g01560	CCE	CCE64	Chr. 3	9553085	9621546	Carboxyl/cholinesterase; similar to neuroligin
+tetur35g00180	CCE	NA	Chr. 1	27639594	27640145	Carboxyl/cholinesterase; incomplete
+tetur35g00190	CCE	NA	Chr. 1	27643181	27644232	Carboxyl/cholinesterase; incomplete
+tetur35g00200	CCE	CCE65	Chr. 1	27646796	27648577	Carboxyl/cholinesterase
+tetur35g00210	CCE	CCE66	Chr. 1	27649030	27650077	Carboxyl/cholinesterase
+tetur37g00330	CCE	CCE67	Chr. 1	9677653	9679775	Carboxyl/cholinesterase
+tetur37g00340	CCE	CCE68	Chr. 1	9680351	9682423	Carboxyl/cholinesterase
+tetur37g00590	CCE	CCE69	Chr. 1	9839559	9841409	Carboxyl/cholinesterase
+tetur39g00570	CCE	NA	Chr. 3	8591277	8593572	Carboxyl/cholinesterase; incomplete
+tetur530g00010	CCE	NA	scaffold_530	114	2182	Carboxyl/cholinesterase; incomplete
+tetur01g00650	CYP	CYP4CL1	Chr. 2	12190801	12192996	cytochrome P450 - CYP4CL1
+tetur01g04440	CYP	CYP406A1	Chr. 2	13924447	13926402	Cytochrome P450 - CYP406A1
+tetur01g04450	CYP	CYP406A1P(.CYP406A2)	Chr. 2	13929034	13932703	Cytochrome P450 - CYPp probable pseudogene
+tetur01g06120	CYP	CYP387A2	Chr. 2	14697208	14699283	Cytochrome P450 - CYP387A2
+tetur01g13730	CYP	CYP3211A1	Chr. 1	3573658	3577048	Cytochrome P450 -
+tetur02g06640	CYP	NA	Chr. 3	6656368	6657827	Cytochrome P450 - CYP probable pseudogene
+tetur02g06650	CYP	CYP392B2	Chr. 3	6653919	6655571	Cytochrome P450 - CYP392B2
+tetur02g14020	CYP	CYP392A8	Chr. 3	3260655	3262209	Cytochrome P450 - CYP392A8
+tetur02g14330	CYP	CYP392A9v2	Chr. 3	3031905	3033729	Cytochrome P450 - CYP392A9v2
+tetur02g14400	CYP	CYP392A10v2	Chr. 3	3004785	3006359	Cytochrome P450 - CYP392A10v2
+tetur02g14510	CYP	NA	Chr. 3	2962462	2963101	Cytochrome P450 - probable pseudogene
+tetur03g00010	CYP	NA	Chr. 1	21137138	21138060	Cytochrome P450 - probable pseudogene
+tetur03g00020	CYP	CYP392A13v2	Chr. 1	21130458	21131963	Cytochrome P450 - CYP392A13v2
+tetur03g00140	CYP	NA	Chr. 1	21096773	21097544	Cytochrome P450 - fragment
+tetur03g00800	CYP	NA	Chr. 1	20905084	20906597	Cytochrome P450 - probable pseudogene
+tetur03g00810	CYP	NA	Chr. 1	20903092	20903776	Cytochrome P450 - probable pseudogene
+tetur03g00830	CYP	CYP392A12	Chr. 1	20899130	20900641	Cytochrome P450 - CYP392A12
+tetur03g00850	CYP	NA	Chr. 1	20893783	20898144	Cytochrome P450 - probable pseudogene
+tetur03g00890	CYP	NA	Chr. 1	20890623	20890827	cytochrome P450 fragment
+tetur03g00910	CYP	CYP390A1	Chr. 1	20882407	20887833	Cytochrome P450 - CYP390A1
+tetur03g00930	CYP	NA	Chr. 1	20879030	20880417	Cytochrome P450 - probable pseudogene
+tetur03g00960	CYP	NA	Chr. 1	20874321	20875413	Cytochrome P450 - fragment
+tetur03g00970	CYP	CYP392A11	Chr. 1	20871680	20873203	Cytochrome P450 - CYP392A11
+tetur03g01560	CYP	CYP382A1	Chr. 1	20707412	20712105	Cytochrome P450 - CYP382A1
+tetur03g03020	CYP	CYP314A1	Chr. 1	19806931	19808687	Cytochrome P450 - CYP314A1
+tetur03g03950	CYP	CYP392C1	Chr. 1	19268578	19270346	Cytochrome P450 - CYP392C1
+tetur03g04990	CYP	CYP392D2	Chr. 1	18652277	18653956	Cytochrome P450 - CYP392D2
+tetur03g05000	CYP	CYP392D3	Chr. 1	18648933	18650442	Cytochrome P450 - CYP392D3
+tetur03g05010	CYP	CYP392D4	Chr. 1	18646670	18648297	Cytochrome P450 - CYP392D4
+tetur03g05020	CYP	CYP392D5p	Chr. 1	18642368	18644551	Cytochrome P450 - CYP392D5p probable pseudogene
+tetur03g05030	CYP	CYP392D6	Chr. 1	18638833	18640320	Cytochrome P450 - CYP392D6
+tetur03g05060	CYP	NA	Chr. 1	18627766	18629326	Cytochrome P450 - probable pseudogene
+tetur03g05070	CYP	CYP392D8	Chr. 1	18624495	18626017	Cytochrome P450 - CYP392D8
+tetur03g05080	CYP	NA	Chr. 1	18623393	18623896	Cytochrome P450 - fragment
+tetur03g05100	CYP	.CYP392D9P	Chr. 1	18620978	18622478	Cytochrome P450, conserved site
+tetur03g05110	CYP	CYP392D10p	Chr. 1	18619090	18619776	Cytochrome P450 - CYP392D10p probable pseudogene
+tetur03g05190	CYP	CYP388A1	Chr. 1	18542877	18545183	Cytochrome P450 - CYP388A1
+tetur03g05540	CYP	CYP392E1	Chr. 1	18316692	18318203	Cytochrome P450 - CYP392E1
+tetur03g09941	CYP	CYP392A15	Chr. 1	21101785	21103418	Cytochrome P450, conserved site
+tetur03g09961	CYP	CYP392D7	Chr. 1	18636606	18638105	Cytochrome P450, conserved site
+tetur05g02550	CYP	CYP302A1	Chr. 2	25129385	25131427	Cytochrome P450 - CYP302A1
+tetur05g02670	CYP	CYP302A1	Chr. 2	25154507	25155765	Cytochrome P450 - CYP302A1
+tetur05g02950	CYP	CYP389C2	Chr. 2	25258608	25260396	Cytochrome P450 - CYP389C2
+tetur05g02960	CYP	CYP389C3	Chr. 2	25262903	25264261	Cytochrome P450 - CYP389C3
+tetur05g02970	CYP	CYP389C4	Chr. 2	25266930	25268740	Cytochrome P450 - CYP389C4
+tetur05g04000	CYP	CYP385B1	Chr. 2	25871064	25875343	Cytochrome P450 - CYP385B1
+tetur05g06560	CYP	CYP389C12	Chr. 2	26830556	26832403	Cytochrome P450 - CYP389C12
+tetur05g06570	CYP	CYP389C11	Chr. 2	26833313	26835502	Cytochrome P450 - CYP389C11
+tetur05g06580	CYP	CYP389C10	Chr. 2	26835884	26837987	Cytochrome P450 - CYP389C10
+tetur05g06590	CYP	NA	Chr. 2	26838537	26840686	Cytochrome P450 - CYP pseudogene
+tetur05g06600	CYP	CYP389C9	Chr. 2	26840840	26843890	Cytochrome P450 - CYP389C9
+tetur05g06610	CYP	CYP389C8	Chr. 2	26844846	26846590	Cytochrome P450 - CYP389C8
+tetur05g06620	CYP	CYP389C7	Chr. 2	26848083	26850164	Cytochrome P450 - CYP389C7
+tetur05g06630	CYP	CYP389C6	Chr. 2	26851598	26853693	Cytochrome P450 - CYP389C6
+tetur05g08390	CYP	CYP389C5	Chr. 2	27654118	27658146	Cytochrome P450 - CYP389C5
+tetur05g92840	CYP	NA	Chr. 2	25158934	25159827	Cytochrome P450
+tetur06g02400	CYP	CYP392E2	Chr. 1	11622344	11623846	Cytochrome P450 - CYP392E2
+tetur06g02420	CYP	CYP385Cnp(.CYP385C13)	Chr. 1	11627554	11629143	Cytochrome P450 - CYP385Cp probable pseudogene
+tetur06g02620	CYP	NA	Chr. 1	11707643	11707912	Cytochrome P450
+tetur06g02650	CYP	NA	Chr. 1	11714084	11715015	Cytochrome P450; E-class; group I
+tetur06g02820	CYP	CYP392E3	Chr. 1	11848276	11849775	Cytochrome P450 - CYP392E3
+tetur06g04520	CYP	CYP392A16	Chr. 1	12622105	12623636	Cytochrome P450 - CYP392A16
+tetur06g05620	CYP	CYP315A1	Chr. 1	13391568	13404572	Cytochrome P450 - CYP315A1
+tetur07g05500	CYP	CYP385A1	Chr. 1	30026775	30028561	Cytochrome P450 - CYP385A1
+tetur07g06410	CYP	CYP392A1	Chr. 1	29634033	29635514	Cytochrome P450 - CYP392A1
+tetur07g06440	CYP	.CYP392A2	Chr. 1	29624554	29626037	Cytochrome P450 - CYP392A2p probable pseudogene
+tetur07g06460	CYP	CYP392A3	Chr. 1	29619109	29620572	Cytochrome P450 - CYP392A3
+tetur07g06480	CYP	CYP392A4	Chr. 1	29612826	29614313	Cytochrome P450 - CYP392A4
+tetur07g08209	CYP	CYP390B1	Chr. 1	29390066	29392523	Cytochrome P450, E-class, group IV
+tetur08g06160	CYP	NA	Chr. 1	21913424	21915427	Cytochrome P450 - CYP387A1-p1 pseudogene
+tetur08g06170	CYP	CYP387A1	Chr. 1	21906110	21910180	Cytochrome P450 - CYP387A1
+tetur08g07930	CYP	392A14P(.CYP392A28)	Chr. 1	21215700	21217158	Cytochrome P450 pseudogene
+tetur08g07950	CYP	CYP392A14	Chr. 1	21207544	21209100	Cytochrome P450 - CYP392A14
+tetur08g08050	CYP	CYP392A13v1	Chr. 1	21149593	21151098	Cytochrome P450 - CYP392A13v1
+tetur09g03800	CYP	CYP4CF2	Chr. 3	17481919	17486075	Cytochrome P450 - CYP4CF2
+tetur10g03900	CYP	CYP307A1	Chr. 2	3216421	3219795	Cytochrome P450 - CYP307A1
+tetur11g00530	CYP	CYP392A6	Chr. 3	13525338	13526858	Cytochrome P450 - CYP392A6
+tetur11g04390	CYP	CYP392A5	Chr. 3	15091959	15093496	Cytochrome P450 - CYP392A5
+tetur11g05000	CYP	CYP385C2	Chr. 3	15318820	15320423	Cytochrome P450 - CYP385C2
+tetur11g05520	CYP	CYP385C4	Chr. 3	15536035	15537943	Cytochrome P450 - CYP385C4
+tetur11g05540	CYP	CYP385C3	Chr. 3	15546518	15548189	Cytochrome P450 - CYP385C3
+tetur11g06070	CYP	CYP386A1	Chr. 3	15795433	15797217	Cytochrome P450 - CYP386A1
+tetur13g02840	CYP	CYP381A2	Chr. 3	20782239	20783807	Cytochrome P450 - CYP381A2
+tetur13g02850	CYP	CYP381A1	Chr. 3	20784632	20786354	Cytochrome P450 - CYP381A1
+tetur14g01340	CYP	CYP383A1	Chr. 3	22445821	22448175	Cytochrome P450
+tetur16g03500	CYP	CYP392A7	Chr. 3	2771190	2772778	Cytochrome P450 - CYP392A7
+tetur16g03790	CYP	CYP392A10	Chr. 3	2906545	2908408	Cytochrome P450 - CYP392A10
+tetur20g00290	CYP	CYP392B3	Chr. 3	8156944	8158642	Cytochrome P450 - CYP392B3
+tetur20g00830	CYP	CYP407A1	Chr. 3	7956111	7957895	Cytochrome P450 - CYP407A1
+tetur20g03200	CYP	CYP392B1	Chr. 3	6742259	6743794	Cytochrome P450 - CYP392B1
+tetur20g03260	CYP	.CYP392B9P	Chr. 3	6726122	6727665	Cytochrome P450 - probable pseudogene
+tetur21g00560	CYP	NA	Chr. 1	7251212	7252676	Cytochrome P450 - probable pseudogene
+tetur23g00260	CYP	CYP392D1	Chr. 1	15398155	15399892	Cytochrome P450 - CYP392D1
+tetur25g02050	CYP	CYP389A1	Chr. 2	29203445	29205367	Cytochrome P450 - CYP389A1
+tetur25g02060	CYP	CYP389B1	Chr. 2	29206722	29209122	Cytochrome P450 - CYP389B1
+tetur26g01470	CYP	CYP385C1	Chr. 1	1577413	1579422	Cytochrome P450 - CYP385C1
+tetur278g00020	CYP	NA	scaffold_278	3352	4445	Cytochrome P450 - fragment
+tetur27g00220	CYP	CYP392E11(.CYP392EnP)	Chr. 1	24090404	24091908	Cytochrome P450 probable pseudogene
+tetur27g00230	CYP	.CYP392E5	Chr. 1	24095913	24097606	Cytochrome P450 - CYP392E5p probable pseudogene
+tetur27g00240	CYP	NA	Chr. 1	24097624	24098606	cytochrome P450; fragment
+tetur27g00330	CYP	CYP392E6	Chr. 1	24121388	24122917	Cytochrome P450 - CYP392E6
+tetur27g00340	CYP	CYP392E7	Chr. 1	24125823	24127587	Cytochrome P450 - CYP392E7
+tetur27g00350	CYP	CYP392E8	Chr. 1	24129499	24131069	Cytochrome P450 - CYP392E8
+tetur27g01020	CYP	CYP392E9	Chr. 1	24443311	24444810	Cytochrome P450 - CYP392E9
+tetur27g01030	CYP	CYP392E10	Chr. 1	24446174	24447700	Cytochrome P450 - CYP392E10
+tetur27g02598	CYP	CYP392E4	Chr. 1	24093184	24094686	Cytochrome P450, E-class, group I
+tetur34g00510	CYP	CYP389C1	Chr. 1	28692687	28694978	Cytochrome P450 - CYP389C1
+tetur36g00920	CYP	CYP391A1	Chr. 1	801659	804028	Cytochrome P450 - CYP391A1
+tetur38g00650	CYP	CYP384A1	Chr. 1	14276930	14279673	Cytochrome P450 - CYP384A1
+tetur46g00150	CYP	CYP385C4v2	scaffold_46	65954	67862	Cytochrome P450 - CYP385C4v2
+tetur46g00170	CYP	CYP385C3v2	scaffold_46	73813	75593	Cytochrome P450 - CYP385C3v2
+tetur47g00090	CYP	CYP392A9	scaffold_47	31002	32556	Cytochrome P450 - CYP392A9
+tetur47g00150	CYP	NA	scaffold_47	44553	45166	CYP fragment
+tetur602g00010	CYP	CYP385B1	scaffold_602	1020	3638	Cytochrome P450 - CYP385B1-p pseudogene
+tetur01g00490	DOG	DOG1	Chr. 2	12148063	12148827	intradiol ring-cleavage dioxygenase
+tetur04g00150	DOG	DOG2	Chr. 3	11830929	11832360	intradiol ring-cleavage dioxygenase
+tetur04g08620	DOG	DOG3	Chr. 2	11490038	11490890	intradiol ring-cleavage dioxygenase
+tetur06g00450	DOG	DOG4	Chr. 1	10382801	10383574	intradiol ring-cleavage dioxygenase
+tetur06g00460	DOG	DOG5	Chr. 1	10388730	10389503	intradiol ring-cleavage dioxygenase
+tetur07g02040	DOG	DOG6	Chr. 1	31717710	31718663	intradiol ring-cleavage dioxygenase
+tetur07g05930	DOG	DOG7	Chr. 1	29797078	29797875	intradiol ring-cleavage dioxygenase
+tetur07g05940	DOG	DOG8	Chr. 1	29794709	29795750	intradiol ring-cleavage dioxygenase
+tetur07g06560	DOG	DOG9	Chr. 1	29585256	29586043	Intradiol ring-cleavage dioxygenase, core
+tetur12g04671	DOG	DOG10	Chr. 1	25509948	25510736	Intradiol ring-cleavage dioxygenase, C-terminal
+tetur13g04550	DOG	DOG11	Chr. 3	21434814	21435713	Intradiol ring-cleavage dioxygenase, core
+tetur19g02300	DOG	DOG13	Chr. 2	17832974	17833867	intradiol ring-cleavage dioxygenase
+tetur19g03360	DOG	DOG12	Chr. 2	17807868	17808842	Intradiol ring-cleavage dioxygenase, core
+tetur20g01160	DOG	DOG14	Chr. 3	7849136	7849981	intradiol ring-cleavage dioxygenase
+tetur20g01790	DOG	DOG15	Chr. 3	7547002	7548189	intradiol ring-cleavage dioxygenase
+tetur28g01250	DOG	DOG16	Chr. 2	537045	537949	intradiol ring-cleavage dioxygenase
+tetur44g00140	DOG	DOG17	Chr. 3	11565431	11566354	intradiol ring-cleavage dioxygenase
+tetur01g02230	GST	GSTd01	Chr. 2	12943721	12944631	Glutathione S-transferase; class delta
+tetur01g02320	GST	GSTo01	Chr. 2	12963089	12964221	Glutathione S-transferase; class omega
+tetur01g02470	GST	GSTd02	Chr. 2	13057216	13059661	Glutathione S-transferase, C-terminal
+tetur01g02480	GST	GSTd03	Chr. 2	13060985	13062650	Glutathione S-transferase; class delta
+tetur01g02490	GST	NA	Chr. 2	13063607	13063953	Glutathione S-transferase; incomplete
+tetur01g02500	GST	GSTd04	Chr. 2	13064816	13066881	Glutathione S-transferase; class delta
+tetur01g02510	GST	GSTd05	Chr. 2	13068202	13070273	Glutathione S-transferase; class delta
+tetur01g16361	GST	NA	Chr. 2	13059996	13060393	Glutathione S-transferase; incomplete
+tetur03g07880	GST	NA	Chr. 1	16817838	16818406	Glutathione-S-transferase; incomplete;
+tetur03g07920	GST	GSTd06	Chr. 1	16805863	16806930	Glutathione S-transferase; delta class
+tetur03g09230	GST	GSTm01	Chr. 1	16178906	16180702	Glutathione S-transferase; class mu
+tetur05g04120	GST	NA	Chr. 2	25905165	25905735	Glutathione-S-transferase; incomplete
+tetur05g05180	GST	GSTm02	Chr. 2	26306976	26307943	Glutathione S-transferase, C-terminal
+tetur05g05190	GST	GSTm03	Chr. 2	26308848	26309633	Glutathione S-transferase; class mu
+tetur05g05200	GST	GSTm04	Chr. 2	26311682	26313398	Glutathione S-transferase; class mu
+tetur05g05210	GST	GSTm05	Chr. 2	26314662	26315925	Glutathione S-transferase; class mu
+tetur05g05220	GST	GSTm06	Chr. 2	26316178	26317577	Glutathione S-transferase; class mu
+tetur05g05240	GST	GSTm07	Chr. 2	26323597	26324908	Glutathione S-transferase; class mu
+tetur05g05250	GST	GSTm08	Chr. 2	26327155	26328582	Glutathione S-transferase; class mu
+tetur05g05260	GST	GSTm09	Chr. 2	26329495	26330727	Glutathione S-transferase; class mu
+tetur05g05270	GST	GSTm10	Chr. 2	26331543	26332438	Glutathione S-transferase; class mu
+tetur05g05290	GST	GSTm11	Chr. 2	26333509	26334852	Glutathione S-transferase; class mu
+tetur05g05300	GST	GSTm12	Chr. 2	26335085	26336945	Glutathione S-transferase; class mu
+tetur07g02560	GST	GSTz01	Chr. 1	31429218	31430198	Glutathione S-transferase; class zeta
+tetur12g03900	GST	GSTo02	Chr. 1	27133799	27134786	Glutathione S-transferase; class omega
+tetur22g02300	GST	GSTk01	Chr. 2	22971267	22972306	Glutathione S-transferase; class kappa
+tetur26g01450	GST	GSTd07	Chr. 1	1574036	1574994	Glutathione S-transferase; class delta
+tetur26g01460	GST	GSTd08	Chr. 1	1575562	1576605	Glutathione S-transferase; class delta
+tetur26g01490	GST	GSTd11	Chr. 1	1587018	1587955	Glutathione S-transferase; class delta
+tetur26g01500	GST	GSTd12	Chr. 1	1588668	1589798	Glutathione S-transferase; class delta
+tetur26g01510	GST	GSTd13	Chr. 1	1590425	1591236	Glutathione S-transferase; class delta
+tetur26g01520	GST	NA	Chr. 1	1594298	1596212	Glutathione S-transferase; incomplete
+tetur26g01530	GST	NA	Chr. 1	1602428	1602940	Glutathione S-transferase; incomplete;
+tetur26g02801	GST	GSTd09	Chr. 1	1583512	1584310	Glutathione S-transferase, C-terminal
+tetur26g02802	GST	GSTd10	Chr. 1	1585297	1586086	Glutathione S-transferase, C-terminal
+tetur26g02812	GST	NA	Chr. 1	1592030	1592943	hypothetical protein
+tetur26g02822	GST	NA	Chr. 1	1596679	1599171	hypothetical protein
+tetur29g00220	GST	GSTd14	Chr. 2	22495314	22496646	Glutathione S-transferase; class delta
+tetur31g01330	GST	GSTd15	Chr. 3	9460409	9461260	Glutathione S-transferase; class delta
+tetur31g01390	GST	GSTd16	Chr. 3	9477522	9478737	Glutathione S-transferase; class delta
+tetur396g00010	GST	NA	scaffold_396	894	2157	glutathione S-transferase D1
+tetur01g01500	lipocalins	NA	Chr. 2	12549803	12550694	Apolipoprotein D precursor; putative
+tetur01g01510	lipocalins	NA	Chr. 2	12551187	12551999	Apolipoprotein D precursor; putative
+tetur01g01520	lipocalins	NA	Chr. 2	12553351	12554159	Apolipoprotein D precursor; putative
+tetur01g05730	lipocalins	NA	Chr. 2	14477229	14478278	Apolipoprotein D precursor
+tetur01g05740	lipocalins	NA	Chr. 2	14480201	14481186	Apolipoprotein D precursor
+tetur01g05750	lipocalins	NA	Chr. 2	14483432	14484228	Apolipoprotein D precursor
+tetur01g05770	lipocalins	NA	Chr. 2	14487393	14488189	Apolipoprotein D precursor
+tetur01g16584	lipocalins	NA	Chr. 2	12559990	12560818	Lipocalin, ApoD type
+tetur02g11960	lipocalins	NA	Chr. 3	4441049	4443071	apolipoprotein D; putative
+tetur04g05970	lipocalins	NA	Chr. 2	10326318	10327364	Apolipoprotein D precursor
+tetur04g05980	lipocalins	NA	Chr. 2	10329682	10330752	Apolipoprotein D precursor
+tetur04g06000	lipocalins	NA	Chr. 2	10333822	10334983	Apolipoprotein D precursor
+tetur04g06010	lipocalins	NA	Chr. 2	10336125	10337179	Apolipoprotein D precursor
+tetur05g07070	lipocalins	NA	Chr. 2	27042824	27045093	lipoprotein Blc
+tetur06g01610	lipocalins	NA	Chr. 1	11144953	11145812	Calycin-like
+tetur06g01640	lipocalins	NA	Chr. 1	11153491	11154577	outer membrane lipoprotein Blc
+tetur06g02130	lipocalins	NA	Chr. 1	11524843	11525920	Apolipoprotein D
+tetur06g02140	lipocalins	NA	Chr. 1	11527740	11528750	apolipoprotein D
+tetur06g02670	lipocalins	NA	Chr. 1	11717770	11718656	Calycin-like
+tetur06g02940	lipocalins	NA	Chr. 1	11921683	11922503	Calycin-like
+tetur06g03020	lipocalins	NA	Chr. 1	11940802	11944897	Lipocalin family conserved site
+tetur06g03030	lipocalins	NA	Chr. 1	11946355	11947178	Calycin-like
+tetur06g03070	lipocalins	NA	Chr. 1	11963410	11964253	Calycin-like
+tetur06g03090	lipocalins	NA	Chr. 1	11968896	11969748	Apolipoprotein D related protein
+tetur06g03100	lipocalins	NA	Chr. 1	11970966	11972060	Apolipoprotein D
+tetur06g03340	lipocalins	NA	Chr. 1	12059373	12060280	Apolipoprotein D precursor
+tetur06g03350	lipocalins	NA	Chr. 1	12061321	12062196	Apolipoprotein D
+tetur06g03360	lipocalins	NA	Chr. 1	12063856	12064790	Apolipoprotein D precursor
+tetur06g03370	lipocalins	NA	Chr. 1	12066201	12067084	Apolipoprotein D
+tetur06g03440	lipocalins	NA	Chr. 1	12088575	12089482	Apolipoprotein D
+tetur06g03530	lipocalins	NA	Chr. 1	12116080	12116926	Calycin-like
+tetur06g03550	lipocalins	NA	Chr. 1	12120804	12121598	Apolipoprotein D precursor
+tetur06g03860	lipocalins	NA	Chr. 1	12234185	12236622	Lipocalin family protein
+tetur06g06691	lipocalins	NA	Chr. 1	12124075	12124917	Calycin-like
+tetur07g03960	lipocalins	NA	Chr. 1	30812065	30813352	apolipoprotein D
+tetur07g03970	lipocalins	NA	Chr. 1	30810590	30811619	apolipoprotein D
+tetur09g04720	lipocalins	NA	Chr. 3	16983422	16984448	Apolipoprotein D precursor
+tetur09g04730	lipocalins	NA	Chr. 3	16981386	16982208	Apolipoprotein D precursor
+tetur09g04920	lipocalins	NA	Chr. 3	16863075	16863901	apolipoprotein D precursor
+tetur11g05210	lipocalins	NA	Chr. 3	15431701	15432607	Apolipoprotein D
+tetur11g05230	lipocalins	NA	Chr. 3	15437928	15438834	Apolipoprotein D
+tetur16g03410	lipocalins	NA	Chr. 3	2727736	2728644	Apolipoprotein D precursor
+tetur16g03450	lipocalins	NA	Chr. 3	2743635	2744542	Apolipoprotein D precursor
+tetur16g03460	lipocalins	NA	Chr. 3	2749936	2750843	Apolipoprotein D precursor
+tetur18g00900	lipocalins	NA	Chr. 2	4525549	4526489	Lipocalin family conserved site
+tetur21g03160	lipocalins	NA	Chr. 1	6047576	6048417	Calycin-like
+tetur21g03190	lipocalins	NA	Chr. 1	6026124	6027010	Calycin-like
+tetur21g03340	lipocalins	NA	Chr. 1	6029246	6030145	Calycin-like
+tetur24g01030	lipocalins	NA	Chr. 2	8519866	8521126	apolipoprotein D
+tetur30g01430	lipocalins	NA	Chr. 3	662041	663151	apolipoprotein D precursor
+tetur31g00680	lipocalins	NA	Chr. 3	9258341	9259408	Apolipoprotein D precursor
+tetur31g00780	lipocalins	NA	Chr. 3	9292071	9292842	apolipoprotein D precursor
+tetur31g00880	lipocalins	NA	Chr. 3	9327160	9328008	Invertebrate colouration protein
+tetur31g00900	lipocalins	NA	Chr. 3	9338697	9339782	Apolipoprotein D precursor
+tetur31g00920	lipocalins	NA	Chr. 3	9344801	9345647	Apolipoprotein D precursor
+tetur174g00050	lipocalins	NA	scaffold_174	8126	9155	apolipoprotein D
+tetur282g00020	lipocalins	NA	scaffold_282	3849	4877	outer membrane lipoprotein Blc
+tetur37g00940	lipocalins	NA	Chr. 1	9970883	9972011	PREDICTED: apolipoprotein D-like
+tetur02g07750	MFS	NA	Chr. 3	6285213	6286818	Major facilitator superfamily domain
+tetur02g07760	MFS	NA	Chr. 3	6280503	6282070	Major facilitator superfamily domain, pseudogene
+tetur02g07790	MFS	NA	Chr. 3	6271895	6273478	Major facilitator superfamily domain
+tetur02g07920	MFS	NA	Chr. 3	6225771	6227502	adenylate cyclase; putative
+tetur02g10410	MFS	NA	Chr. 3	5016522	5020238	GA15776
+tetur03g00780	MFS	NA	Chr. 1	20910188	20912582	PREDICTED: similar to adenylate cyclase
+tetur03g02680	MFS	NA	Chr. 1	19940454	19942143	PREDICTED: similar to adenylate cyclase
+tetur03g02740	MFS	NA	Chr. 1	19916889	19918683	PREDICTED: similar to adenylate cyclase
+tetur03g02770	MFS	NA	Chr. 1	19889834	19890853	Major facilitator superfamily; general substrate transporter
+tetur03g02780	MFS	NA	Chr. 1	19887621	19889272	PREDICTED: similar to adenylate cyclase
+tetur03g02800	MFS	NA	Chr. 1	19879644	19881857	PREDICTED: similar to adenylate cyclase
+tetur03g02820	MFS	NA	Chr. 1	19869716	19871739	PREDICTED: similar to adenylate cyclase
+tetur03g02880	MFS	NA	Chr. 1	19852303	19854023	PREDICTED: similar to adenylate cyclase
+tetur03g02890	MFS	NA	Chr. 1	19849916	19851630	PREDICTED: similar to adenylate cyclase
+tetur03g04360	MFS	NA	Chr. 1	19072473	19073057	Hypothetical protein
+tetur03g04370	MFS	NA	Chr. 1	19071076	19071843	GH15585
+tetur03g04410	MFS	NA	Chr. 1	19048456	19051627	adenylate cyclase
+tetur04g02440	MFS	NA	Chr. 3	13153586	13155456	MFS transporter
+tetur04g06740	MFS	NA	Chr. 2	10578651	10581762	adenylate cyclase; putative
+tetur06g05250	MFS	NA	Chr. 1	13252558	13254919	adenylate cyclase
+tetur08g00460	MFS	NA	Chr. 1	5809780	5811420	adenylate cyclase
+tetur08g00470	MFS	NA	Chr. 1	5802236	5804328	PREDICTED: similar to adenylate cyclase
+tetur08g00480	MFS	NA	Chr. 1	5797545	5799858	adenylate cyclase
+tetur08g02850	MFS	NA	Chr. 1	23490286	23493601	adenylate cyclase
+tetur08g04870	MFS	NA	Chr. 1	22695984	22697742	PREDICTED: similar to adenylate cyclase
+tetur09g02400	MFS	NA	Chr. 3	18256453	18264800	GF11962
+tetur09g02410	MFS	NA	Chr. 3	18251415	18253568	GF11962
+tetur09g02420	MFS	NA	Chr. 3	18247905	18249995	GM12108
+tetur09g02430	MFS	NA	Chr. 3	18243166	18246253	adenylate cyclase; putative
+tetur11g00550	MFS	NA	Chr. 3	13531212	13533504	GG23423
+tetur11g05100	MFS	NA	Chr. 3	15391757	15393424	proton-coupled folate transporter-like
+tetur11g05110	MFS	NA	Chr. 3	15396277	15397922	adenylate cyclase
+tetur11g05410	MFS	NA	Chr. 3	15492160	15493827	PREDICTED: similar to adenylate cyclase
+tetur11g05550	MFS	NA	Chr. 3	15548842	15550871	PREDICTED: similar to ENSANGP00000027535
+tetur11g06110	MFS	NA	Chr. 3	15810895	15812707	adenylate cyclase
+tetur13g03400	MFS	NA	Chr. 3	21182867	21184529	MFS transporter
+tetur14g02020	MFS	NA	Chr. 3	22785342	22787183	Major facilitator superfamily domain
+tetur15g01050	MFS	NA	Chr. 1	8032360	8033971	adenylate cyclase
+tetur16g01660	MFS	NA	Chr. 3	1805335	1808399	adenylate cyclase; putative
+tetur16g03180	MFS	NA	Chr. 3	2644425	2646170	PREDICTED: similar to MGC80576 protein
+tetur16g03200	MFS	NA	Chr. 3	2651520	2653525	PREDICTED: similar to adenylate cyclase
+tetur16g03270	MFS	NA	Chr. 3	2675079	2676691	GF12948
+tetur17g00880	MFS	NA	Chr. 2	7197387	7200250	PREDICTED: similar to adenylate cyclase
+tetur17g00890	MFS	NA	Chr. 2	7195351	7197105	PREDICTED: similar to adenylate cyclase
+tetur17g03580	MFS	NA	Chr. 2	5990972	5995922	PREDICTED: similar to IP12271p
+tetur17g03650	MFS	NA	Chr. 2	5963900	5965257	Major facilitator superfamily domain
+tetur20g03210	MFS	NA	Chr. 3	6739449	6741104	PREDICTED: similar to adenylate cyclase
+tetur30g01490	MFS	NA	Chr. 3	680162	681773	adenylate cyclase
+tetur30g02070	MFS	NA	Chr. 3	889411	891497	adenylate cyclase
+tetur46g00180	MFS	NA	scaffold_46	76137	78057	Major facilitator superfamily; general substrate transporter
+tetur623g00010	MFS	NA	scaffold_623	115	1507	NA
+tetur02g03490	PLAT	NA	Chr. 2	19888857	19890075	PLAT single domain protein
+tetur02g12320	PLAT	NA	Chr. 3	4254381	4255942	Lipase/lipooxygenase; PLAT/LH2
+tetur02g15207	PLAT	NA	Chr. 3	4260319	4261139	PLAT/LH2 domain
+tetur06g03000	PLAT	NA	Chr. 1	11938041	11938266	Hypothetical protein
+tetur06g03010	PLAT	NA	Chr. 1	11938391	11939010	PLAT/LH2 domain
+tetur06g03050	PLAT	NA	Chr. 1	11952876	11953672	PLAT/LH2 domain
+tetur11g05440	PLAT	NA	Chr. 3	15499913	15500731	Lipase/lipooxygenase; PLAT/LH2
+tetur11g05720	PLAT	NA	Chr. 3	15589581	15590585	Lipase/lipooxygenase; PLAT/LH2
+tetur11g05730	PLAT	NA	Chr. 3	15593930	15594939	PLAT/LH2 domain
+tetur11g05740	PLAT	NA	Chr. 3	15598408	15599223	Lipase/lipooxygenase; PLAT/LH2
+tetur15g01400	PLAT	NA	Chr. 1	8159276	8160413	PLAT single domain protein
+tetur15g01410	PLAT	NA	Chr. 1	8160934	8161702	PLAT single domain protein
+tetur15g91258	PLAT	NA	Chr. 1	8163383	8163733	hypothetical protein
+tetur22g02110	PLAT	NA	Chr. 2	23027978	23028704	PLAT/LH2 domain
+tetur22g02120	PLAT	NA	Chr. 2	23026100	23026971	Lipase/lipooxygenase; PLAT/LH2
+tetur22g02130	PLAT	NA	Chr. 2	23024223	23025125	Lipase/lipooxygenase; PLAT/LH2
+tetur22g02150	PLAT	NA	Chr. 2	23020675	23021450	PLAT/LH2 domain
+tetur22g02170	PLAT	NA	Chr. 2	23014729	23015492	PLAT single domain protein
+tetur22g02180	PLAT	NA	Chr. 2	23010725	23011429	Lipase/lipooxygenase; PLAT/LH2
+tetur22g02200	PLAT	NA	Chr. 2	23005492	23006404	Lipase/lipooxygenase; PLAT/LH2
+tetur22g02530	PLAT	NA	Chr. 2	22838462	22839360	Lipase/lipooxygenase; PLAT/LH2
+tetur22g92582	PLAT	NA	Chr. 2	23086711	23086878	hypothetical protein
+tetur22g92583	PLAT	NA	Chr. 2	23091993	23092160	hypothetical protein
+tetur46g00010	PLAT	NA	scaffold_46	1995	2810	Lipase/lipooxygenase; PLAT/LH2
+tetur01g12660	SDR	NA	Chr. 1	3203890	3210246	peroxisomal multifunctional enzyme type 2
+tetur01g16030	SDR	NA	Chr. 1	5001880	5002824	estradiol 17-beta-dehydrogenase 11
+tetur02g01270	SDR	NA	Chr. 2	20924001	20924916	short-chain dehydrogenase/reductase SDR
+tetur02g01290	SDR	NA	Chr. 2	20920687	20922552	3-oxoacyl-acyl-carrier-protein reductase
+tetur02g01330	SDR	NA	Chr. 2	20914900	20915618	short-chain dehydrogenase/reductase SDR
+tetur02g01350	SDR	NA	Chr. 2	20903556	20904340	short-chain dehydrogenase/reductase SDR
+tetur02g03880	SDR	NA	Chr. 2	19706743	19708391	retinol dehydrogenase 13
+tetur02g14370	SDR	NA	Chr. 3	3010825	3015686	short chain dehydrogenase/reductase family 16C; member 5
+tetur02g14480	SDR	NA	Chr. 3	2969221	2969533	Short-chain dehydrogenase/reductase SDR
+tetur03g00300	SDR	NA	Chr. 1	21058486	21060175	Short-chain dehydrogenase/reductase SDR
+tetur03g05240	SDR	NA	Chr. 1	18528132	18529129	short-chain dehydrogenase
+tetur03g05320	SDR	NA	Chr. 1	18486754	18488086	dehydrogenase/reductase
+tetur04g00750	SDR	NA	Chr. 3	12114612	12116197	short chain dehydrogenase
+tetur04g05060	SDR	NA	Chr. 2	10000048	10001004	epidermal retinol dehydrogenase 2
+tetur04g05230	SDR	NA	Chr. 2	10070636	10072106	PREDICTED: similar to dehydrogenase/reductase
+tetur04g08530	SDR	NA	Chr. 2	11448673	11454712	3-beta hydroxysteroid dehydrogenase/isomerase
+tetur05g02630	SDR	NA	Chr. 2	25147707	25148242	Short-chain dehydrogenase/reductase SDR
+tetur05g03140	SDR	NA	Chr. 2	25370172	25371368	Short-chain dehydrogenase/reductase SDR
+tetur05g08890	SDR	NA	Chr. 2	27896991	27897828	3-hydroxyacyl-CoA dehydrogenase
+tetur06g02720	SDR	NA	Chr. 1	11755969	11757798	dehydrogenase/reductase SDR family member 7B
+tetur06g04880	SDR	NA	Chr. 1	12947493	12948348	short-chain dehydrogenase/reductase SDR
+tetur06g04890	SDR	NA	Chr. 1	12950009	12950879	3-oxoacyl-acyl-carrier-protein reductase
+tetur06g04900	SDR	NA	Chr. 1	12951415	12952626	3-oxoacyl-acyl-carrier-protein reductase
+tetur06g04910	SDR	NA	Chr. 1	12952987	12953409	3-oxoacyl-acyl-carrier-protein reductase
+tetur06g04920	SDR	NA	Chr. 1	12954983	12955520	3-oxoacyl-acyl-carrier-protein reductase
+tetur06g04940	SDR	SDR1	Chr. 1	12957535	12959387	3-oxoacyl-acyl-carrier-protein reductase
+tetur06g04960	SDR	NA	Chr. 1	12968212	12969066	short-chain dehydrogenase/reductase SDR
+tetur06g04970	SDR	SDR2	Chr. 1	12969425	12970698	3-oxoacyl-acyl-carrier-protein reductase
+tetur06g04980	SDR	SDR3	Chr. 1	12971326	12971804	short-chain dehydrogenase/reductase SDR
+tetur06g04990	SDR	NA	Chr. 1	12975962	12976605	short chain dehydrogenase
+tetur06g05060	SDR	NA	Chr. 1	12996501	12997343	short-chain dehydrogenase/reductase SDR
+tetur06g05070	SDR	NA	Chr. 1	12997505	12998470	short-chain dehydrogenase/reductase SDR
+tetur06g05080	SDR	NA	Chr. 1	12998769	12999829	short-chain dehydrogenase/reductase SDR
+tetur06g05090	SDR	NA	Chr. 1	13000728	13001920	short chain dehydrogenase
+tetur06g05100	SDR	NA	Chr. 1	13004177	13005006	3-oxoacyl-acyl-carrier-protein reductase
+tetur06g05110	SDR	NA	Chr. 1	13013418	13014516	3-oxoacyl-acyl-carrier-protein reductase
+tetur06g91406	SDR	NA	Chr. 1	12944724	12945259	hypothetical protein
+tetur06g92023	SDR	NA	Chr. 1	12957535	12958251	hypothetical protein
+tetur07g02490	SDR	NA	Chr. 1	31528780	31529589	Short-chain dehydrogenase/reductase SDR
+tetur07g03990	SDR	NA	Chr. 1	30805904	30807448	dehydrogenase/reductase SDR family member 7B
+tetur07g05970	SDR	NA	Chr. 1	29787074	29788165	Short-chain dehydrogenase/reductase SDR
+tetur07g07290	SDR	NA	Chr. 1	29291318	29292450	short-chain dehydrogenase/reductase SDR
+tetur07g07300	SDR	NA	Chr. 1	29287049	29287879	short-chain dehydrogenase/reductase SDR
+tetur07g07310	SDR	NA	Chr. 1	29285351	29286181	short-chain dehydrogenase/reductase SDR
+tetur08g00520	SDR	NA	Chr. 1	5787433	5788672	Putative Retinol Dehydrogenase
+tetur08g00550	SDR	NA	Chr. 1	5781711	5782820	Putative Retinol Dehydrogenase
+tetur08g01820	SDR	NA	Chr. 1	23959704	23961392	shroud
+tetur08g02060	SDR	NA	Chr. 1	23870376	23872294	3-oxoacyl-acyl-carrier-protein reductase
+tetur08g03530	SDR	NA	Chr. 1	23244727	23249152	retinol dehydrogenase; retinaldehyde reductase
+tetur08g03700	SDR	NA	Chr. 1	23192536	23194815	dehydrogenase/reductase SDR family member 7
+tetur08g04130	SDR	NA	Chr. 1	23044052	23045420	short chain dehydrogenase
+tetur08g06430	SDR	NA	Chr. 1	21829270	21830707	3-oxoacyl-
+tetur08g06980	SDR	NA	Chr. 1	21615044	21616862	dehydrogenase/reductase SDR family member 7
+tetur09g02510	SDR	NA	Chr. 3	18209216	18209878	UDP-N-acetylglucosamine 4;6-dehydratase
+tetur09g02530	SDR	NA	Chr. 3	18206332	18207905	3 hydroxysteroid dehydrogenase; putative
+tetur09g02870	SDR	NA	Chr. 3	18061354	18063136	short chain dehydrogenase/reductase family 16C; member 5
+tetur09g06130	SDR	NA	Chr. 3	16257652	16260008	Uncharacterized epimerase/dehydratase MW0508
+tetur106g00010	SDR	NA	scaffold_106	810	1640	short-chain dehydrogenase/reductase SDR
+tetur106g00040	SDR	NA	scaffold_106	13671	14501	NA
+tetur10g04160	SDR	NA	Chr. 2	3288200	3290050	short-chain dehydrogenase/reductase SDR
+tetur10g04420	SDR	NA	Chr. 2	3378570	3379964	sepiapterin reductase
+tetur11g00080	SDR	NA	Chr. 3	13329994	13331428	NAD dependent epimerase/dehydratase
+tetur11g02530	SDR	NA	Chr. 3	14334344	14336161	GDP-L-fucose synthetase
+tetur11g06160	SDR	NA	Chr. 3	15830026	15831601	steroid dehydrogenase
+tetur12g00120	SDR	NA	Chr. 1	25164755	25166765	C-factor
+tetur12g00550	SDR	NA	Chr. 1	25355069	25356165	C-factor
+tetur12g00560	SDR	NA	Chr. 1	25359884	25360778	putative oxidoreductase protein
+tetur12g00570	SDR	NA	Chr. 1	25361470	25362810	C-signal
+tetur12g00590	SDR	NA	Chr. 1	25366179	25367135	C-factor
+tetur12g00600	SDR	NA	Chr. 1	25370038	25370686	C-factor
+tetur12g00610	SDR	NA	Chr. 1	25372159	25373055	short-chain dehydrogenase/reductase SDR
+tetur12g00620	SDR	SDR4	Chr. 1	25374372	25374858	C-factor
+tetur12g91990	SDR	NA	Chr. 1	25576974	25577793	hypothetical protein
+tetur12g92000	SDR	NA	Chr. 1	26204035	26205047	hypothetical protein
+tetur13g03900	SDR	NA	Chr. 3	21439326	21440189	PREDICTED: similar to retinol dehydrogenase 11
+tetur13g04440	SDR	NA	Chr. 3	21690446	21691767	short-chain dehydrogenase/reductase SDR
+tetur13g04450	SDR	NA	Chr. 3	21691735	21693071	short-chain dehydrogenase/reductase SDR
+tetur13g04460	SDR	NA	Chr. 3	21694252	21695064	3-oxoacyl-acyl-carrier-protein reductase
+tetur15g01800	SDR	NA	Chr. 1	8313234	8315018	3-ketodihydrosphingosine reductase
+tetur16g01080	SDR	NA	Chr. 3	1511541	1512659	PREDICTED: similar to microsomal NAD+-dependent retinol dehydrogenase 4
+tetur16g01120	SDR	NA	Chr. 3	1527260	1528939	dehydrogenase/reductase SDR family member 4
+tetur16g01130	SDR	NA	Chr. 3	1530105	1530711	dehydrogenase/reductase SDR family member 4
+tetur16g01800	SDR	NA	Chr. 3	1859771	1861091	short-chain dehydrogenase/reductase SDR
+tetur16g03810	SDR	NA	Chr. 3	2915963	2917868	NAD(P):short chain dehydrogenase/reductase family 16C
+tetur17g02710	SDR	NA	Chr. 2	6353595	6355641	short-chain dehydrogenase
+tetur18g00760	SDR	NA	Chr. 2	4423932	4425584	retinol dehydrogenase; retinaldehyde reductase
+tetur20g00360	SDR	NA	Chr. 3	8130173	8131689	PREDICTED: 3-hydroxybutyrate dehydrogenase; type 1-like
+tetur20g00630	SDR	NA	Chr. 3	8011530	8013629	PREDICTED: 3-hydroxybutyrate dehydrogenase; type 1-like
+tetur21g02560	SDR	NA	Chr. 1	6307037	6309384	inactive hydroxysteroid dehydrogenase-like protein 1
+tetur22g00170	SDR	NA	Chr. 2	23960980	23962203	short-chain dehydrogenase/reductase SDR
+tetur23g00730	SDR	NA	Chr. 1	15136187	15138957	Short-chain dehydrogenase/reductase SDR
+tetur24g01980	SDR	NA	Chr. 2	8085583	8086894	short-chain dehydrogenase/reductase SDR
+tetur26g01060	SDR	NA	Chr. 1	1440271	1442219	Short-chain dehydrogenase/reductase SDR
+tetur26g01440	SDR	NA	Chr. 1	1571010	1572177	Short-chain dehydrogenase/reductase SDR
+tetur28g01070	SDR	NA	Chr. 2	435488	435787	short chain dehydrogenase
+tetur28g01080	SDR	NA	Chr. 2	436868	438189	short-chain dehydrogenase/reductase SDR
+tetur28g01130	SDR	NA	Chr. 2	456842	457650	short chain dehydrogenase
+tetur28g01140	SDR	NA	Chr. 2	457709	458848	3-oxoacyl-acyl-carrier-protein reductase
+tetur28g01150	SDR	NA	Chr. 2	460165	460489	short-chain dehydrogenase/reductase SDR
+tetur28g01710	SDR	NA	Chr. 2	719696	720593	3-oxoacyl-acyl-carrier-protein reductase
+tetur28g01720	SDR	NA	Chr. 2	721967	723065	short-chain dehydrogenase/reductase SDR
+tetur28g01730	SDR	NA	Chr. 2	724221	725502	3-oxoacyl-acyl-carrier-protein reductase
+tetur28g01740	SDR	NA	Chr. 2	728277	730538	3-oxoacyl-acyl-carrier-protein reductase
+tetur29g00610	SDR	NA	Chr. 2	22347842	22348890	Short-chain dehydrogenase/reductase SDR
+tetur29g00870	SDR	NA	Chr. 2	22222013	22223325	3-oxoacyl-acyl-carrier-protein reductase
+tetur30g02280	SDR	NA	Chr. 3	975128	976281	short-chain dehydrogenase/reductase SDR
+tetur32g01960	SDR	NA	Chr. 3	10715332	10716327	Carbonyl reductase [NADPH] 1
+tetur32g02180	SDR	NA	Chr. 3	10629548	10630218	Carbonyl reductase [NADPH] 1; pseudo gene
+tetur32g02327	SDR	NA	Chr. 3	10708391	10709404	Short-chain dehydrogenase/reductase, conserved site
+tetur36g01050	SDR	NA	Chr. 1	842841	844321	dihydropteridine reductase
+tetur511g00010	SDR	NA	scaffold_511	86	1358	Uncharacterized oxidoreductase yqjQ
+tetur97g00080	SDR	NA	scaffold_97	20983	21120	short chain dehydrogenase
+tetur01g03820	UGT	UGT201A1	Chr. 2	13589586	13591315	UDP-glycosyltransferase; teturUGT01
+tetur01g05690	UGT	UGT201B1	Chr. 2	14462965	14468182	UDP-glycosyltransferase; teturUGT02
+tetur01g05700	UGT	UGT201B2	Chr. 2	14466699	14468182	UDP-glycosyltransferase; teturUGT03
+tetur01g07060	UGT	UGT203A1	Chr. 2	15127476	15128852	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur01g11870	UGT	UGT201C1	Chr. 1	2886448	2887839	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur02g01310	UGT	UGT201F1	Chr. 2	20915941	20917505	UDP-glycosyltransferase; teturUGT06
+tetur02g02480	UGT	UGT201A2v2	Chr. 2	20316039	20316875	UDP-glycosyltransferase; teturUGT07
+tetur02g02770	UGT	UGT201A3p	Chr. 2	20229230	20230298	UDP-glycosyltransferase; teturUGT08p
+tetur02g03300	UGT	UGT204A1	Chr. 2	19995982	19997532	UDP-glycosyltransferase; teturUGT09
+tetur02g09830	UGT	UGT204B1	Chr. 3	5427943	5429352	UDP-glycosyltransferase; teturUGT10
+tetur02g09850	UGT	UGT204B2	Chr. 3	5423596	5425005	UDP-glycosyltransferase; teturUGT11
+tetur02g10390	UGT	UGT201G3	Chr. 3	5027785	5029101	UDP-glycosyltransferase; teturUGT12
+tetur04g02350	UGT	UGT203A2	Chr. 3	13105609	13107152	UDP-glycosyltransferase; teturUGT13
+tetur04g04300	UGT	UGT201D1	Chr. 2	9675510	9676439	UDP-glycosyltransferase; teturUGT14
+tetur04g04350	UGT	UGT201D2	Chr. 2	9683036	9685159	UDP-glycosyltransferase; teturUGT15
+tetur04g07630	UGT	UGT201B3	Chr. 2	11008727	11010174	UDP-glycosyltransferase; teturUGT16
+tetur04g07710	UGT	UGT201B4p	Chr. 2	11034001	11034785	UDP-glycosyltransferase; teturUGT17p
+tetur04g07770	UGT	UGT201B5	Chr. 2	11074212	11076203	UDP-glycosyltransferase, teturUGT18
+tetur04g07780	UGT	UGT201B6	Chr. 2	11078657	11078815	UDP-glycosyltransferase; teturUGT19
+tetur05g00060	UGT	UGT204A2	Chr. 2	24062687	24064146	UDP-glycosyltransferase; teturUGT20
+tetur05g00070	UGT	UGT204A3	Chr. 2	24065499	24067006	UDP-glycosyltransferase; teturUGT21
+tetur05g00080	UGT	UGT204A4	Chr. 2	24068341	24069775	UDP-glycosyltransferase; teturUGT22
+tetur05g00090	UGT	UGT204A5	Chr. 2	24071943	24073348	UDP-glycosyltransferase; teturUGT23
+tetur05g04680	UGT	UGT201C2	Chr. 2	26161181	26162968	UDP-glycosyltransferase; teturUGT24
+tetur05g04690	UGT	UGT201C3	Chr. 2	26164220	26165714	UDP-glycosyltransferase; teturUGT25
+tetur05g05020	UGT	UGT201B7	Chr. 2	26243408	26244998	UDP-glycosyltransferase; teturUGT26
+tetur05g05030	UGT	UGT201B8	Chr. 2	26246350	26247931	UDP-glycosyltransferase; teturUGT27
+tetur05g05050	UGT	UGT201B9	Chr. 2	26250821	26252300	UDP-glycosyltransferase; teturUGT28
+tetur05g05060	UGT	UGT201B10	Chr. 2	26255310	26256892	UDP-glycosyltransferase; teturUGT29
+tetur05g05090	UGT	UGT203C1	Chr. 2	26267214	26268915	UDP-glycosyltransferase; teturUGT30
+tetur05g05710	UGT	UGT201E1	Chr. 2	26487111	26488780	UDP-glycosyltransferase; teturUGT31
+tetur05g09325	UGT	UGT201A4	Chr. 2	24631438	24632876	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur06g02410	UGT	UGT201F2	Chr. 1	11625620	11626515	UDP-glycosyltransferase; teturUGT33
+tetur06g02430	UGT	UGT201F3	Chr. 1	11631325	11632101	UDP-glycosyltransferase; teturUGT34
+tetur06g06100	UGT	UGT203A3	Chr. 1	13662295	13663695	UDP-glycosyltransferase; teturUGT35
+tetur07g06390	UGT	UGT201B11	Chr. 1	29638964	29640802	UDP-glycosyltransferase; teturUGT36
+tetur07g06420	UGT	UGT201B12	Chr. 1	29631233	29632537	UDP-glycosyltransferase; teturUGT37
+tetur07g06430	UGT	UGT201B13	Chr. 1	29626998	29628973	UDP-glycosyltransferase; teturUGT38
+tetur07g06450	UGT	UGT201B14	Chr. 1	29616172	29622661	UDP-glycosyltransferase; teturUGT39
+tetur08g00190	UGT	UGT201A5	Chr. 1	5898643	5900085	UDP-glycosyltransferase; teturUGT40
+tetur08g02490	UGT	UGT207A1	Chr. 1	23670273	23672536	UDP-glycosyltransferase; teturUGT41
+tetur08g03000	UGT	UGT201H1	Chr. 1	23425091	23426538	UDP-glycosyltransferase; teturUGT42
+tetur08g05390	UGT	UGT206A1	Chr. 1	22399497	22401146	UDP-glycosyltransferase; teturUGT43
+tetur08g07460	UGT	UGT201G1	Chr. 1	21393508	21395089	UDP-glycosyltransferase; teturUGT44
+tetur09g00220	UGT	UGT203B1	Chr. 3	19493956	19496192	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur09g01650	UGT	UGT203B2	Chr. 3	18754060	18756190	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur09g01660	UGT	UGT203B3	Chr. 3	18748121	18749833	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur10g02090	UGT	UGT202B1	Chr. 2	2338308	2340232	UDP-glycosyltransferase; teturUGT48
+tetur10g05770	UGT	UGT203D1	Chr. 2	3404319	3405668	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur11g01230	UGT	UGT205A1	Chr. 3	13806179	13807662	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur11g01250	UGT	UGT205A2	Chr. 3	13807920	13809392	UDP-glycosyltransferase; teturUGT51
+tetur11g01830	UGT	UGT205C1	Chr. 3	14033546	14035631	UDP-glycosyltransferase; teturUGT52
+tetur11g06460	UGT	UGT204C1	Chr. 3	14112080	14113759	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur12g00360	UGT	UGT201G2	Chr. 1	25294903	25296275	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur139g00010	UGT	UGT202A14p	scaffold_139	1971	3769	UDP-glycosyltransferase; teturUGT79p
+tetur15g00340	UGT	UGT202A1	Chr. 1	7735721	7737103	UDP-glycosyltransferase; teturUGT55
+tetur16g02300	UGT	UGT203E1	Chr. 3	2036685	2038186	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur19g00440	UGT	UGT201A6	Chr. 2	17011341	17012801	UDP-glycosyltransferase; teturUGT57
+tetur21g01400	UGT	UGT201A7p	Chr. 1	6865930	6866479	UDP-glycosyltransferase; teturUGT58p
+tetur22g00270	UGT	UGT202A2	Chr. 2	23933991	23935363	UDP-glycosyltransferase; teturUGT59
+tetur22g00310	UGT	UGT202A3	Chr. 2	23907451	23917967	UDP-glycosyltransferase; teturUGT60
+tetur22g00330	UGT	UGT202A4	Chr. 2	23902287	23917968	UDP-glycosyltransferase; teturUGT61
+tetur22g00350	UGT	UGT202A5	Chr. 2	23902287	23903682	UDP-glycosyltransferase; teturUGT62
+tetur22g00360	UGT	UGT202A6	Chr. 2	23896879	23898237	UDP-glycosyltransferase; teturUGT63
+tetur22g00380	UGT	UGT202A7	Chr. 2	23892936	23894290	UDP-glycosyltransferase; teturUGT64
+tetur22g00420	UGT	UGT202A8	Chr. 2	23883974	23885342	UDP-glycosyltransferase; teturUGT65
+tetur22g00440	UGT	UGT202A15	Chr. 2	23881495	23882875	UDP-glycosyltransferase; teturUGT66
+tetur22g00460	UGT	UGT202A9	Chr. 2	23876486	23877874	UDP-glycosyltransferase; teturUGT67
+tetur22g00480	UGT	UGT202A10	Chr. 2	23868021	23869458	UDP-glycosyltransferase; teturUGT68
+tetur22g00510	UGT	UGT202A11	Chr. 2	23853154	23854531	UDP-glycosyltransferase; teturUGT69
+tetur22g00970	UGT	UGT202A16	Chr. 2	23600393	23601872	UDP-glycosyltransferase; teturUGT70
+tetur30g00390	UGT	UGT202A12	Chr. 3	150703	152754	UDP-glycosyltransferase; teturUGT71
+tetur30g02050	UGT	UGT202A13p	Chr. 3	885056	885759	UDP-glucuronosyl/UDP-glucosyltransferase
+tetur32g01230	UGT	UGT205B1	Chr. 3	11078729	11080212	UDP-glycosyltransferase; teturUGT73
+tetur32g01240	UGT	UGT205A3	Chr. 3	11075586	11077210	UDP-glycosyltransferase; teturUGT74
+tetur32g01250	UGT	UGT205B2	Chr. 3	11073207	11074777	UDP-glycosyltransferase; teturUGT75
+tetur36g00340	UGT	UGT203F1	Chr. 1	490814	492866	UDP-glycosyltransferase; teturUGT76
+tetur36g01060	UGT	UGT203G1	Chr. 1	845824	847242	UDP-glycosyltransferase; teturUGT77
+tetur60g00080	UGT	UGT201A2v1	scaffold_60	37696	39009	UDP-glycosyltransferase; teturUGT78p

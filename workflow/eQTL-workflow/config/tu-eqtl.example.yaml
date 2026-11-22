@@ -1,0 +1,63 @@
+# Production eQTL configuration template.
+# Copy into a new instance directory, e.g. workflow/eQTL-workflow_YYYYMMDD/config/tu-eqtl.yaml,
+# and fill in instance-specific paths and cohort settings.
+
+samples: /path/to/qtl_workflow/workflow/eQTL-workflow_YYYYMMDD/config/samples.tsv
+expected_f3: 500
+work_dir: /path/to/qtl_workflow/workflow/eQTL-workflow_YYYYMMDD/work/run
+results_dir: /path/to/qtl_workflow/workflow/eQTL-workflow_YYYYMMDD/results/run
+fasta: /path/to/qtl_workflow/workflow/eQTL-workflow_YYYYMMDD/work/run/ref/Turticae.fa
+gtf: /path/to/qtl_workflow/workflow/eQTL-workflow_YYYYMMDD/work/run/ref/Turticae.gtf
+reference_sources:
+  fasta_gz: /path/to/reference/Tetranychus_urticae.fasta.gz
+  gff3: /path/to/reference/Tetranychus_urticae.gff3
+rustfs:
+  remote: rustfs/tu-eqtl
+  rc: /path/to/rc
+parent_qc:
+  fastp: true
+pilot_samples: [F3_1, F3_2]
+star:
+  threads: 8
+  twopass: true
+  align_intron_max: 30000
+  sjdb_overhang: 149
+  genome_sa_index_nbases: 12
+bwa:
+  threads: 32
+gatk:
+  markdup_java_xmx: 8g
+  haplotypecaller_java_xmx: 12g
+  joint_java_xmx: 16g
+  scatter_primary: [pseudochromosome_1, pseudochromosome_2, pseudochromosome_3]
+htseq:
+  stranded: auto
+  feature_type: exon
+  idattr: gene_id
+  extra: --nonunique none
+vcf_filter:
+  mapping_quality: 40.0
+  qualdepth: 2.0
+  strandodds: 3.0
+genotype:
+  zero_allele: count1
+  dilute: true
+  dilute_step: 100
+  extension_snp: 10
+  extension_range: 250000
+  seed: 20261007
+pilot_qc:
+  low_unique_mapping_warnings: {}
+eqtl:
+  pending_review_samples: []
+  pvalue: 0.01
+  fdr: 0.01
+  max_rf: 0.4
+  min_lod: 3
+  cis_distance: 800000
+cluster:
+  account: root
+  nodes:
+    node2: {partition: compute, cpus: 112, mem_mb: 116000, weight: 1}
+    node3: {partition: gpu, cpus: 78, mem_mb: 84000, weight: 10}
+    node4: {partition: gpu, cpus: 78, mem_mb: 84000, weight: 100}

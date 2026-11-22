@@ -1,0 +1,8 @@
+name: eqtl-htseq
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - htseq=2.0.5
+  - perl
+  - samtools=1.21

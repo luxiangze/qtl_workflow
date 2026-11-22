@@ -1,0 +1,50 @@
+# Clark lab T. urticae eQTL pipeline (eQTL-10cc872) — Snakemake default config
+# Paths are relative to the working directory you pass to snakemake
+# (repo root if you run `snakemake -s workflow/eQTL-workflow/Snakefile`).
+
+samples: workflow/eQTL-workflow/config/samples.example.tsv
+fasta: data/raw/qtl_data/copy-20250701/analysis/00.ref/Turticae.fa
+gtf: data/raw/qtl_data/copy-20250701/analysis/00.ref/Turticae.gtf
+results_dir: results/eqtl
+
+star:
+  threads: 8
+  twopass: true
+  align_intron_max: 30000
+  sjdb_overhang: 99
+  # 12 was used for the ~91 Mb London assembly; "auto" derives it from FASTA length
+  genome_sa_index_nbases: 12
+
+bwa:
+  threads: 8
+
+gatk:
+  markdup_java_xmx: 8g
+  haplotypecaller_java_xmx: 16g
+  joint_java_xmx: 16g
+
+htseq:
+  stranded: reverse
+  feature_type: exon
+  idattr: gene_id
+  extra: "--nonunique none"
+
+vcf_filter:
+  mapping_quality: 40.0
+  qualdepth: 2.0
+  strandodds: 3.0
+
+genotype:
+  # Local re-run used count1 (R allele); upstream repo used count2 (S allele)
+  zero_allele: count1
+  dilute: true
+  dilute_step: 100
+  extension_snp: 10
+  extension_range: 250000
+
+eqtl:
+  pvalue: 0.01
+  fdr: 0.01
+  max_rf: 0.4
+  min_lod: 3
+  cis_distance: 800000

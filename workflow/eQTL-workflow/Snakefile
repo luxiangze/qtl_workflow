@@ -1,0 +1,43 @@
+"""Snakemake workflow reproducing the Clark lab T. urticae eQTL pipeline (eQTL-10cc872).
+
+Entry point is paired FASTQ. See workflow/eQTL-workflow/README.md and workflow/eQTL-workflow/config/config.yaml.
+"""
+
+from pathlib import Path
+
+from snakemake.utils import min_version
+
+min_version("9.27.0")
+
+# CLI --configfile wins; otherwise use the bundled default (run from repo root).
+if not workflow.configfiles:
+    configfile: str(Path(workflow.basedir) / "config" / "config.yaml")
+
+include: "rules/common.smk"
+include: "rules/reference.smk"
+include: "rules/fetch.smk"
+include: "rules/index.smk"
+include: "rules/parental_dna.smk"
+include: "rules/rna_star.smk"
+include: "rules/expression.smk"
+include: "rules/genotype.smk"
+include: "rules/eqtl.smk"
+include: "rules/plot.smk"
+
+
+rule all:
+    default_target: True
+    input:
+        all_targets()
+
+
+rule pilot:
+    input:
+        WORK / "snp" / "variant_RS.allele.txt",
+        expand(WORK / "genotype" / "block" / "{sample}_genotype_block.txt", sample=PILOT_SAMPLES),
+        strandedness_report(),
+
+
+include: "rules/publish.smk"
+include: "rules/figures.smk"
+include: "rules/resources.smk"
