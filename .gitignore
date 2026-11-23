@@ -4,21 +4,18 @@
 # Snakemake & workflow runtime artifacts
 .snakemake/
 results/
-workflow/.conda/
-workflow/*/test/data/
-workflow/*/work/
-workflow/*/results/
+/workflow/*
+!/workflow/README.md
+!/workflow/eQTL-workflow/
+workflow/eQTL-workflow/test/data/
+workflow/eQTL-workflow/work/
+workflow/eQTL-workflow/results/
 /tmp_eqtl_tiny/
 
-# Local automation and machine-specific workflow configs / sample sheets
+# Local automation and machine-specific configs
 /.paseo/
 /.devin/config.local.json
 /config/profiles/slurm/config.yaml
-/workflow/eQTL-workflow_*/config/tu-eqtl.yaml
-/workflow/eQTL-workflow_*/config/experiments/tu-eqtl_*.yaml
-/workflow/eQTL-workflow_*/config/archive/
-/workflow/eQTL-workflow_*/config/samples*.tsv
-!/workflow/eQTL-workflow_*/config/samples.excluded.tsv
 
 # R / renv library and session artifacts (keep renv/activate.R and renv/settings.json)
 renv/library/
