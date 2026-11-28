@@ -109,3 +109,164 @@ def test_figure_target_reuses_completed_inputs(tmp_path):
                           check=True, capture_output=True, text=True)
     assert "prepare_figure_tables" in proc.stdout + proc.stderr
     assert "render_figures" in proc.stdout + proc.stderr
+
+
+def test_prep_figure_tables_recomb_only(tmp_path):
+    (tmp_path / "chrlen").write_text(
+        "chromosome\tlength\n" + "".join(f"pseudochromosome_{i}\t250000\n" for i in (1, 2, 3))
+    )
+    blocks = tmp_path / "blocks"
+    blocks.mkdir()
+    for sample in ("Fam_1", "Fam_2"):
+        (blocks / f"{sample}_genotype_block.txt").write_text(
+            "chromosome\tgenotype\tstart\tend\tleft\tright\n"
+            "pseudochromosome_1\t0\t1\t120000\t110000\t130000\n"
+            "pseudochromosome_1\t1\t120001\t250000\t-\t-\n"
+            "pseudochromosome_2\t1\t1\t250000\t-\t-\n"
+            "pseudochromosome_3\t0\t1\t250000\t-\t-\n"
+        )
+    out = tmp_path / "out"
+    subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS / "prep_figure_tables.py"),
+            "--recomb-only",
+            "--blocks-dir",
+            str(blocks),
+            "--chrlen",
+            str(tmp_path / "chrlen"),
+            "--samples",
+            "Fam_1,Fam_2",
+            "--outdir",
+            str(out),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    hist = pd.read_table(out / "recombination_histogram.tsv")
+    dens = pd.read_table(out / "recombination_density.tsv")
+    ratio = pd.read_table(out / "genotype_ratio.tsv")
+    assert (out / "figure1_summary.json").is_file()
+    assert hist.loc[hist["Chromosome"] == "pseudochromosome_1", "Recombination_events"].tolist() == [1]
+    assert dens.loc[dens["Chromosome"] == "pseudochromosome_1", "Recombination_events"].max() == 2
+    assert set(ratio["chromosome"]) == {"pseudochromosome_1", "pseudochromosome_2", "pseudochromosome_3"}
+
+
+def test_figure1_target_dag_skips_eqtl(tmp_path):
+    pytest.importorskip("snakemake")
+    subprocess.run(
+        [sys.executable, str(WF / "test/make_tiny_data.py"), "-o", str(tmp_path)],
+        check=True,
+        capture_output=True,
+    )
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "snakemake",
+            "-s",
+            str(WF / "Snakefile"),
+            "--configfile",
+            str(tmp_path / "config.yaml"),
+            "--directory",
+            str(tmp_path),
+            "-n",
+            "figure1",
+            "--quiet",
+            "rules",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    output = proc.stdout + proc.stderr
+    assert "genotype_block" in output
+    assert "prepare_figure1_tables" in output
+    assert "render_figure1" in output
+    assert "htseq_count" not in output
+    assert "matrixeqtl" not in output
+    assert "prepare_figure_tables" not in output
+
+
+def test_prep_figure_tables_missing_args_has_no_side_effects(tmp_path):
+    (tmp_path / "chrlen").write_text(
+        "chromosome\tlength\n" + "".join(f"pseudochromosome_{i}\t100000\n" for i in (1, 2, 3))
+    )
+    blocks = tmp_path / "blocks"
+    blocks.mkdir()
+    (blocks / "Fam_1_genotype_block.txt").write_text(
+        "chromosome\tgenotype\tstart\tend\tleft\tright\n"
+        "pseudochromosome_1\t0\t1\t100000\t-\t-\n"
+    )
+    out = tmp_path / "out"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS / "prep_figure_tables.py"),
+            "--blocks-dir",
+            str(blocks),
+            "--chrlen",
+            str(tmp_path / "chrlen"),
+            "--outdir",
+            str(out),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode != 0
+    assert "missing required arguments" in proc.stderr
+    assert not out.exists()
+
+
+def test_prep_figure_tables_zero_breakpoints_and_nan_bh(tmp_path):
+    (tmp_path / "chrlen").write_text(
+        "chromosome\tlength\n" + "".join(f"pseudochromosome_{i}\t150000\n" for i in (1, 2, 3))
+    )
+    blocks = tmp_path / "blocks"
+    blocks.mkdir()
+    for sample in ("Fam_1", "Fam_2"):
+        (blocks / f"{sample}_genotype_block.txt").write_text(
+            "chromosome\tgenotype\tstart\tend\tleft\tright\n"
+            "pseudochromosome_1\t0\t1\t75000\t-\t-\n"
+            "pseudochromosome_2\t1\t1\t150000\t-\t-\n"
+            "pseudochromosome_3\t0\t1\t150000\t-\t-\n"
+        )
+    out = tmp_path / "out"
+    subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS / "prep_figure_tables.py"),
+            "--recomb-only",
+            "--blocks-dir",
+            str(blocks),
+            "--chrlen",
+            str(tmp_path / "chrlen"),
+            "--samples",
+            "Fam_1,Fam_2",
+            "--outdir",
+            str(out),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    ratio = pd.read_table(out / "genotype_ratio.tsv")
+    chr1 = ratio[ratio["chromosome"] == "pseudochromosome_1"].set_index("position")
+    assert pd.notna(chr1.loc[1, "padj_BH"])
+    assert pd.notna(chr1.loc[50001, "padj_BH"])
+    assert pd.isna(chr1.loc[100001, "p_value"])
+    assert pd.isna(chr1.loc[100001, "padj_BH"])
+
+    rscript = str(FIG_R) if FIG_R.exists() else shutil.which("Rscript")
+    if rscript:
+        env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
+        subprocess.run(
+            [rscript, str(SCRIPTS / "fig1_recombination.R"), "--tables", str(out), "--outdir", str(tmp_path / "figs")],
+            check=True,
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=ROOT,
+        )
+        assert (tmp_path / "figs/figure1_recombination.pdf").is_file()

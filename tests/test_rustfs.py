@@ -1,7 +1,10 @@
 import gzip
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -87,6 +90,8 @@ def test_local_fetch_checksum_preserves_sources(tmp_path, monkeypatch):
         module.fetch_read([str(sources[0])], ["0" * 32], output, "rc")
     assert gzip.decompress(output.read_bytes()) == b"firstsecond"
     assert [path.read_bytes() for path in sources] == original
+    receipt = module.fetch_read([str(sources[0])], [""], output, "rc", allow_empty_md5=True)
+    assert receipt[0]["md5"] == sums[0]
 
 
 def test_verify_local_batch_success_and_mismatch(tmp_path, monkeypatch):
@@ -265,3 +270,162 @@ def test_strandedness_consensus(tmp_path):
     paths[1].write_text("gene1\t100\t97\t3\n")
     with pytest.raises(ValueError, match="disagree"):
         module.infer(paths)
+
+
+def test_stage_local_fastqs_4col_and_local_resources(tmp_path: Path) -> None:
+    pytest.importorskip("snakemake")
+    yaml = pytest.importorskip("yaml")
+    wf = ROOT / "workflow/eQTL-workflow"
+    subprocess.check_call([sys.executable, str(wf / "test/make_tiny_data.py"), "-o", str(tmp_path)])
+    cfg_path = tmp_path / "config.yaml"
+    cfg = yaml.safe_load(cfg_path.read_text())
+    cfg["stage_local_fastqs"] = True
+    cfg["cluster"] = {
+        "account": "root",
+        "nodes": {"node3": {"partition": "gpu", "cpus": 78, "mem_mb": 84000}},
+    }
+    cfg_path.write_text(yaml.safe_dump(cfg))
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "snakemake",
+            "-s",
+            str(wf / "Snakefile"),
+            "--configfile",
+            str(cfg_path),
+            "--directory",
+            str(tmp_path),
+            "-n",
+            "-p",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    output = proc.stdout + proc.stderr
+    assert "rule fetch_fastq:" in output
+    assert "cpu_node3=" in output
+    fetch_block = output.split("rule fetch_fastq:", 1)[1].split("Shell command:", 1)[0]
+    assert "max_staged=24" in fetch_block
+    assert "cpu_node3" not in fetch_block
+    assert "mem_node3" not in fetch_block
+    assert "slurm_partition" not in fetch_block
+
+
+def test_fetch_rustfs_multilane_empty_md5_comments_receipt_and_timeout(tmp_path: Path, monkeypatch):
+    module = load("fetch_rustfs")
+    f1a = tmp_path / "a_1.fq.gz"
+    f1b = tmp_path / "b_1.fq.gz"
+    f2a = tmp_path / "a_2.fq.gz"
+    f2b = tmp_path / "b_2.fq.gz"
+    for path, content in [(f1a, b"1a"), (f1b, b"1b"), (f2a, b"2a"), (f2b, b"2b")]:
+        path.write_bytes(gzip.compress(content))
+
+    samples = tmp_path / "samples.tsv"
+    samples.write_text(
+        "# comment line\n"
+        "\n"
+        "sample\trole\tfq1\tfq2\tmd5_1\tmd5_2\n"
+        f"Fam_1\tf3\t{f1a};{f1b}\t{f2a};{f2b}\t\t\n"
+    )
+    out_dir = tmp_path / "staging"
+    r1_out = out_dir / "Fam_1_R1.fq.gz"
+    r2_out = out_dir / "Fam_1_R2.fq.gz"
+    receipt_path = tmp_path / "Fam_1.json"
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "fetch_rustfs.py",
+            "--samples",
+            str(samples),
+            "--sample",
+            "Fam_1",
+            "--rc",
+            "rc",
+            "--r1",
+            str(r1_out),
+            "--r2",
+            str(r2_out),
+            "--receipt",
+            str(receipt_path),
+            "--allow-empty-md5",
+            "--max-staged",
+            "2",
+            "--max-staged-wait",
+            "1",
+        ],
+    )
+    module.main()
+    assert gzip.decompress(r1_out.read_bytes()) == b"1a1b"
+    assert gzip.decompress(r2_out.read_bytes()) == b"2a2b"
+    receipt = json.loads(receipt_path.read_text())
+    assert all(entry["verified"] is False for entry in receipt["R1"] + receipt["R2"])
+
+    md5_1a = hashlib.md5(f1a.read_bytes()).hexdigest()
+    verified_receipt = module.fetch_read([str(f1a)], [md5_1a], tmp_path / "v.fq.gz", "rc")
+    assert verified_receipt[0]["verified"] is True
+
+    with pytest.raises(ValueError, match="partial MD5"):
+        module.fetch_read(
+            [str(f1a), str(f1b)],
+            [md5_1a, ""],
+            tmp_path / "p.fq.gz",
+            "rc",
+            allow_empty_md5=True,
+        )
+
+    samples.write_text(
+        "sample\trole\tfq1\tfq2\tmd5_1\tmd5_2\n"
+        f"Fam_1\tf3\t{f1a}\t{f2a}\t{md5_1a}\t\n"
+    )
+    with pytest.raises(ValueError, match="both mates"):
+        module.main()
+
+    (out_dir / "22i.trimmed_R1.fq.gz").write_bytes(b"parent")
+    module.wait_for_staging_slot(out_dir, max_staged=2, max_wait=0.05, poll=0.01)
+
+    (out_dir / "Fam_2_R1.fq.gz").write_bytes(b"f3")
+    with pytest.raises(TimeoutError, match="timed out"):
+        module.wait_for_staging_slot(out_dir, max_staged=2, max_wait=0.05, poll=0.01)
+
+
+def test_pilot_qc_external_parental_vcf(tmp_path: Path) -> None:
+    module = load("pilot_qc")
+    work = tmp_path / "work"
+    results = tmp_path / "results"
+    (work / "qc").mkdir(parents=True)
+    (work / "qc/strandedness.json").write_text('{"stranded": "reverse"}')
+    samples_path = tmp_path / "samples.tsv"
+    samples_path.write_text(
+        "sample\trole\tfq1\tfq2\n"
+        "MR-VPi\tparent_R\t\t\n"
+        "ROS-ITi\tparent_S\t\t\n"
+        "Fam_1\tf3\t/a_1.fq.gz\t/a_2.fq.gz\n"
+    )
+    (work / "snp").mkdir()
+    (work / "snp/variant_RS.allele.txt").write_text(
+        "CHROM\tPOS\tMR-VPi\tROS-ITi\n" + "chr1\t1\tA\tT\n" * 1001
+    )
+    (work / "star/Fam_1").mkdir(parents=True)
+    (work / "star/Fam_1/Fam_1Log.final.out").write_text("Uniquely mapped reads % | 85%\n")
+    (work / "genotype/block").mkdir(parents=True)
+    (work / "genotype/block/Fam_1_genotype_block.txt").write_text(
+        "chromosome\nchr1\nchr2\nchr3\n"
+    )
+    config = {
+        "samples": str(samples_path),
+        "parental_vcf": "/ext/parents.vcf.gz",
+        "work_dir": str(work),
+        "results_dir": str(results),
+        "expected_f3": 458,
+        "pilot_samples": ["Fam_1"],
+        "gatk": {"scatter_primary": ["chr1", "chr2", "chr3"]},
+    }
+    report = module.validate(config)
+    assert report["status"] == "passed"
+    assert report["parents"]["source"] == "external_vcf"
+    assert report["parents"]["parent_R"] == "MR-VPi"
+    assert report["parents"]["parent_S"] == "ROS-ITi"
