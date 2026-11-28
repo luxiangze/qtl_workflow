@@ -14,6 +14,14 @@ reference_sources:
 rustfs:
   remote: rustfs/tu-eqtl
   rc: /path/to/rc
+# Optional: bypass parental BWA/GATK using a pre-called parental VCF (must carry MQ/SOR/QD INFO tags)
+# parental_vcf: /path/to/parents.vcf.gz
+# parental_vcf_chrom_map: /path/to/chrom_map.txt
+# Optional: stage local absolute-path F3 FASTQs into work/staging/ with bounded disk cap
+# stage_local_fastqs: false
+# allow_empty_local_md5: false
+# max_staged_fastqs: 24
+# max_staged_wait_sec: 1800
 parent_qc:
   fastp: true
 pilot_samples: [F3_1, F3_2]
@@ -57,6 +65,7 @@ eqtl:
   cis_distance: 800000
 cluster:
   account: root
+  # default_node: node2
   nodes:
     node2: {partition: compute, cpus: 112, mem_mb: 116000, weight: 1}
     node3: {partition: gpu, cpus: 78, mem_mb: 84000, weight: 10}
