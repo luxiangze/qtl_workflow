@@ -20,6 +20,7 @@ rule star_align:
     shell:
         """
         exec > {log:q} 2>&1
+        rm -rf {params.prefix:q}_STARtmp
         STAR --genomeDir {params.genome:q} \
             --readFilesIn {input.r1:q} {input.r2:q} \
             {params.twopass} --alignIntronMax {params.intron} \

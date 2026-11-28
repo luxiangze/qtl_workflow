@@ -10,6 +10,7 @@ the Snakemake rule compresses and indexes the written VCF.
 from __future__ import annotations
 
 import argparse
+import re
 
 import pysam
 
@@ -38,32 +39,44 @@ def new_vcf(args: argparse.Namespace) -> None:
     sor_cut = args.strandodds
     qd_cut = args.qualdepth
     vcf_r = pysam.VariantFile(args.vcf, "r")
+    missing_info = sorted({"MQ", "SOR", "QD"} - set(vcf_r.header.info))
+    if missing_info:
+        vcf_r.close()
+        raise ValueError(
+            f"VCF missing required INFO fields {', '.join(missing_info)}: {args.vcf}"
+        )
     header = str(vcf_r.header)
+    vcf_r.close()
     out_vcf = args.output + ".vcf"
+    kept = 0
     with open(out_vcf, "w") as vcf_w:
         vcf_w.write(header)
-        vcf_handle = pysam.TabixFile(args.vcf, parser=pysam.asVCF())
-        for v in vcf_handle.fetch():
-            mq = _info_float(v.info, "MQ")
-            sor = _info_float(v.info, "SOR")
-            qd = _info_float(v.info, "QD")
-            if mq is None or sor is None or qd is None:
-                continue
-            if not (mq >= mq_cut and sor <= sor_cut and qd >= qd_cut):
-                continue
-            sample1_gt = v[0].split(":")[0]
-            sample2_gt = v[1].split(":")[0]
-            if "." in sample1_gt or "." in sample2_gt:
-                continue
-            if sample1_gt[0] != sample1_gt[-1]:
-                continue
-            if sample2_gt[0] != sample2_gt[-1]:
-                continue
-            if sample1_gt[0] == sample2_gt[0]:
-                continue
-            v.filter = "PASS"
-            vcf_w.write(str(v) + "\n")
-    vcf_r.close()
+        with pysam.TabixFile(args.vcf, parser=pysam.asVCF()) as vcf_handle:
+            for v in vcf_handle.fetch():
+                mq = _info_float(v.info, "MQ")
+                sor = _info_float(v.info, "SOR")
+                qd = _info_float(v.info, "QD")
+                if mq is None or sor is None or qd is None:
+                    continue
+                if not (mq >= mq_cut and sor <= sor_cut and qd >= qd_cut):
+                    continue
+                sample1_gt = v[0].split(":")[0]
+                sample2_gt = v[1].split(":")[0]
+                alleles1 = re.split(r"[/|]", sample1_gt)
+                alleles2 = re.split(r"[/|]", sample2_gt)
+                if len(alleles1) != 2 or len(alleles2) != 2:
+                    continue
+                if "." in alleles1 or "." in alleles2:
+                    continue
+                if alleles1[0] != alleles1[1] or alleles2[0] != alleles2[1]:
+                    continue
+                if alleles1[0] == alleles2[0]:
+                    continue
+                v.filter = "PASS"
+                vcf_w.write(str(v) + "\n")
+                kept += 1
+    if kept == 0:
+        raise ValueError(f"no informative parental SNPs passed filters in {args.vcf}")
 
 
 def main() -> None:

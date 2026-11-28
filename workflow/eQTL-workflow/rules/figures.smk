@@ -92,3 +92,81 @@ if WORK != RESULTS:
             files=FIGURE_FILES,
         shell:
             "pixi run --manifest-path {params.controller:q} python {params.script:q} --work {params.work:q} --results {params.results:q} --files {params.files:q} > {log:q} 2>&1"
+
+
+FIGURE1_PANELS = [
+    "fig1b_recombination_histogram",
+    "fig1c_recombination_genotype_ratio",
+    "figure1_recombination",
+]
+FIGURE1_TABLES = [
+    "recombination_histogram.tsv",
+    "recombination_density.tsv",
+    "genotype_ratio.tsv",
+    "figure1_summary.json",
+]
+FIGURE1_IMAGES = [panel + "." + ext for panel in FIGURE1_PANELS for ext in ("pdf", "png")]
+FIGURE1_FILES = FIGURE1_TABLES + ["out/" + name for name in FIGURE1_IMAGES]
+FIGURE1_WORK = WORK / "figures_fig1"
+FIGURE1_RESULTS = (RESULTS / "figures_fig1") if WORK != RESULTS else FIGURE1_WORK
+
+
+rule figure1:
+    input:
+        [FIGURE1_RESULTS / name for name in FIGURE1_FILES],
+
+
+rule prepare_figure1_tables:
+    input:
+        chrlen=WORK / "ref/chrlen.txt",
+        blocks=expand(WORK / "genotype/block/{sample}_genotype_block.txt", sample=F3_SAMPLES),
+        script=FIGURE_SCRIPTS / "prep_figure_tables.py",
+    output:
+        [FIGURE1_WORK / name for name in FIGURE1_TABLES],
+    params:
+        controller=str(PROJECT_MANIFEST),
+        block_dir=str(WORK / "genotype/block"),
+        outdir=str(FIGURE1_WORK),
+        samples=",".join(F3_SAMPLES),
+    shell:
+        """
+        pixi run --manifest-path {params.controller:q} python {input.script:q} \
+            --recomb-only --chrlen {input.chrlen:q} --blocks-dir {params.block_dir:q} \
+            --samples {params.samples:q} --outdir {params.outdir:q} > {log:q} 2>&1
+        """
+
+
+rule render_figure1:
+    input:
+        tables=[FIGURE1_WORK / name for name in FIGURE1_TABLES],
+        script=FIGURE_SCRIPTS / "fig1_recombination.R",
+        helper=FIGURE_SCRIPTS / "figure_helpers.R",
+    output:
+        [FIGURE1_WORK / "out" / name for name in FIGURE1_IMAGES],
+    params:
+        root=str(PROJECT_ROOT),
+        tables=str(FIGURE1_WORK),
+        outdir=str(FIGURE1_WORK / "out"),
+    shell:
+        """
+        tables=$(realpath -m {params.tables:q}); outdir=$(realpath -m {params.outdir:q})
+        logfile=$(realpath -m {log:q})
+        cd {params.root:q} && pixi run --manifest-path pixi.toml -e r Rscript {input.script:q} \
+            --tables "$tables" --outdir "$outdir" > "$logfile" 2>&1
+        """
+
+
+if WORK != RESULTS:
+    rule publish_figure1:
+        input:
+            [FIGURE1_WORK / name for name in FIGURE1_FILES],
+        output:
+            [FIGURE1_RESULTS / name for name in FIGURE1_FILES],
+        params:
+            script=str(FIGURE_SCRIPTS / "publish_figures.py"),
+            controller=str(PROJECT_MANIFEST),
+            work=str(FIGURE1_WORK),
+            results=str(FIGURE1_RESULTS),
+            files=FIGURE1_FILES,
+        shell:
+            "pixi run --manifest-path {params.controller:q} python {params.script:q} --work {params.work:q} --results {params.results:q} --files {params.files:q} > {log:q} 2>&1"

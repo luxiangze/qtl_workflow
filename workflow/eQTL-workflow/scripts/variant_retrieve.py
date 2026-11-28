@@ -6,6 +6,7 @@ Writes PREFIX.txt (VCF-like table) and PREFIX.allele.txt (CHROM POS sample allel
 from __future__ import annotations
 
 import argparse
+import re
 
 import pandas as pd
 import pysam
@@ -36,8 +37,10 @@ def all_vcf(vcf: str, output: str) -> None:
 
 def parse_geno(output: str, samples_list: list[str]) -> pd.DataFrame:
     genotype_tab = pd.read_table(output + ".txt", sep="\t", header=0)
+    if genotype_tab.empty:
+        return genotype_tab
     for sample in samples_list:
-        genotype_tab[sample] = genotype_tab[sample].str.split(":", expand=True)[0]
+        genotype_tab[sample] = genotype_tab[sample].astype(str).str.split(":", expand=True)[0]
     return genotype_tab
 
 
@@ -51,10 +54,9 @@ def parse_allele(parsed_genotype: pd.DataFrame, samples_list: list[str], output:
             fw.write(f"{row.CHROM}\t{row.POS}\t")
             sample_allele = []
             for i in col_index:
-                r0 = row[i][0]
-                r1 = row[i][-1]
-                if r0 == r1 and r0 != ".":
-                    i_index = int(r0)
+                alleles = re.split(r"[/|]", str(row[i]))
+                if len(alleles) == 2 and alleles[0] == alleles[1] and alleles[0] != ".":
+                    i_index = int(alleles[0])
                     i_allele = row.REF if i_index == 0 else ralt[i_index - 1]
                 else:
                     i_allele = "N"

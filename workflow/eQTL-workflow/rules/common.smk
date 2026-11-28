@@ -54,14 +54,34 @@ PILOT_SAMPLES = config.get("pilot_samples", F3_SAMPLES[:8])
 if not set(PILOT_SAMPLES).issubset(F3_SAMPLES):
     raise ValueError("unknown pilot sample")
 REMOTE_PREFIX = config.get("rustfs", {}).get("remote", "rustfs/tu-eqtl") + "/"
-NODES = config.get("cluster", {}).get("nodes", {})
+_CLUSTER = config.get("cluster") or {}
+NODES = _CLUSTER.get("nodes") or {}
 SAMPLE_NODES = assign_nodes(F3_SAMPLES, NODES) if NODES else {}
+_configured_default_node = _CLUSTER.get("default_node")
+if _configured_default_node is not None:
+    if NODES and _configured_default_node not in NODES:
+        raise ValueError(
+            f"cluster.default_node {_configured_default_node!r} not in cluster.nodes: {sorted(NODES)}"
+        )
+    DEFAULT_NODE = _configured_default_node
+elif NODES:
+    DEFAULT_NODE = "node2" if "node2" in NODES else next(iter(NODES))
+else:
+    DEFAULT_NODE = "node2"
 SHARDS = [*config.get("gatk", {}).get("scatter_primary", []), "other"]
 
 
 def fq(sample: str, read: int) -> str:
     source = str(_samples.loc[sample, f"fq{read}"])
-    if source.startswith(REMOTE_PREFIX) or (_samples.loc[sample].get(f"md5_{read}", "") and Path(source.split(";")[0]).is_absolute()):
+    if (
+        source.startswith(REMOTE_PREFIX)
+        or (_samples.loc[sample].get(f"md5_{read}", "") and Path(source.split(";")[0]).is_absolute())
+        or (
+            config.get("stage_local_fastqs", False)
+            and _samples.loc[sample, "role"] == "f3"
+            and Path(source.split(";")[0]).is_absolute()
+        )
+    ):
         return str(WORK / "staging" / f"{sample}_R{read}.fq.gz")
     if ";" in source:
         raise ValueError("multiple local FASTQ paths require explicit merging")
@@ -84,7 +104,7 @@ def parent_fq(parent: str, read: int) -> str:
 
 def job_node(wildcards):
     sample = getattr(wildcards, "sample", None)
-    return SAMPLE_NODES.get(sample, "node2")
+    return SAMPLE_NODES.get(sample, DEFAULT_NODE)
 
 
 def node_budget(wildcards, value, node):

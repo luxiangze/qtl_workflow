@@ -23,7 +23,7 @@ MEMORY = {
     "faidx": 1000, "dict": 4000, "chrlen": 1000, "bwa_index": 4000,
     "star_index": 16000, "star_align": 12000, "mark_duplicates": 24000,
     "scatter_intervals": 1000, "haplotypecaller": 20000, "gather_gvcf": 20000,
-    "joint_genotype": 24000, "filter_parental_snps": 16000,
+    "joint_genotype": 24000, "prepare_external_parental_vcf": 4000, "filter_parental_snps": 16000,
     "htseq_count": 9000, "merge_counts": 4000, "deseq_norm": 16000,
     "quantile_norm": 16000, "allele_count": 5000, "allele2genotype": 1000,
     "genotype_block": 1000, "merge_blocks": 8000, "block2bin": 2000,
@@ -32,6 +32,7 @@ MEMORY = {
     "classify_cis_trans": 2000, "block_recombination_stats": 4000,
     "infer_strandedness": 1000, "publish_results": 1000,
     "prepare_figure_tables": 4000, "render_figures": 4000, "publish_figures": 1000,
+    "prepare_figure1_tables": 4000, "render_figure1": 4000, "publish_figure1": 1000,
 }
 
 # The eQTL stage reservations above are the measured peak RSS of the rules
@@ -61,6 +62,11 @@ MEMORY = {
 #   allele_count       0.74 GB  1.45 GB  3.38 GB   5000 MB
 #   allele2genotype    0.22 GB  0.23 GB  0.23 GB   1000 MB
 #   genotype_block     0.20 GB  0.21 GB  0.22 GB   1000 MB
+#
+# Note: SNP_allele_count.py now uses a per-chromosome coordinate sweep-line
+# that flushes completed SNP sites as reference_start advances, keeping peak
+# anonymous heap well below the 5,000 MB reservation even for large SNP panels
+# and deep libraries.
 #
 # The cgroup limit (ConstrainRAMSpace=yes) is enforced on the *anon* part of
 # the memory only: the peak RSS above is dominated by reclaimable page cache

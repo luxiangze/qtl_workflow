@@ -24,13 +24,15 @@ hist_tab <- read_table(resolve_table(tables, "recombination_histogram.tsv"))
 hist_tab$Chromosome <- chrom_label(hist_tab$Chromosome)
 hist_tab$Chromosome <- as.character(hist_tab$Chromosome)
 
+x_breaks <- if (nrow(hist_tab) > 0) seq(0, max(hist_tab$Recombination_events, na.rm = TRUE), by = 2) else 0
+
 fig1b <- ggplot(hist_tab, aes(x = Recombination_events, y = Number_of_F3_families, fill = Chromosome)) +
     geom_col(position = position_dodge(width = 0.8), width = 0.6, colour = "black", linewidth = 0.3) +
     scale_fill_manual(
         values = c("Chr. 1" = "white", "Chr. 2" = "grey70", "Chr. 3" = "black"),
         labels = c("Chr. 1", "Chr. 2", "Chr. 3")
     ) +
-    scale_x_continuous(breaks = seq(0, max(hist_tab$Recombination_events), by = 2)) +
+    scale_x_continuous(breaks = x_breaks) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
     labs(
         x = "Recombination events",
@@ -54,7 +56,8 @@ ratio$RS_proportion <- ratio$heterozygous_RS_ / (ratio$homozygous_SS_ + ratio$he
 ## the recombination density is drawn on the same axis as the RS proportion; the
 ## factor keeps the areas inside the [0, 1] range of the right hand axis and
 ## turns the left hand axis back into real event counts.
-k <- 0.95 / max(dens$Recombination_events)
+max_events <- max(dens$Recombination_events, na.rm = TRUE)
+k <- if (is.finite(max_events) && max_events > 0) 0.95 / max_events else 1
 dens$y_scaled <- dens$Recombination_events * k
 
 fig1c <- ggplot() +

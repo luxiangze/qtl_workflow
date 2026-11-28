@@ -27,7 +27,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
 from pathlib import Path
 
 import numpy as np
@@ -127,7 +126,17 @@ def breakpoints_of(block_rows: pd.DataFrame) -> pd.DataFrame:
                     "next_block_start": int(starts[i + 1]),
                 }
             )
-    return pd.DataFrame(out)
+    return pd.DataFrame(
+        out,
+        columns=[
+            "sample",
+            "chromosome",
+            "breakpoint",
+            "left_genotype",
+            "right_genotype",
+            "next_block_start",
+        ],
+    )
 
 
 def genotype_at(blocks: pd.DataFrame, chrom: str, positions: np.ndarray) -> np.ndarray:
@@ -148,18 +157,140 @@ def genotype_at(blocks: pd.DataFrame, chrom: str, positions: np.ndarray) -> np.n
     return out
 
 
+def prepare_recombination_tables(
+    blocks_dir: Path,
+    chrlen_path: Path,
+    outdir: Path,
+    samples_arg: str,
+    recomb_window: int,
+    recomb_step: int,
+    genotype_step: int,
+) -> dict:
+    """Compute Fig. 1b and 1c tables from per-family genotype block files."""
+    samples = [s for s in samples_arg.split(",") if s] or None
+    if samples is None:
+        samples = sorted(
+            p.name[: -len("_genotype_block.txt")] for p in blocks_dir.glob("*_genotype_block.txt")
+        )
+    blocks = load_blocks(blocks_dir, samples)
+    bps = breakpoints_of(blocks)
+
+    per_family = (
+        blocks.groupby(["sample", "chromosome"]).size().reset_index(name="n_blocks")
+    )
+    per_family["recombination_events"] = per_family["n_blocks"] - 1
+    hist_rows = []
+    for chrom in CHROM_ORDER:
+        sub = per_family[per_family["chromosome"] == chrom]
+        for n, cnt in sub["recombination_events"].value_counts().sort_index().items():
+            hist_rows.append(
+                {
+                    "Chromosome": chrom,
+                    "Recombination_events": int(n),
+                    "Number_of_F3_families": int(cnt),
+                }
+            )
+    pd.DataFrame(
+        hist_rows,
+        columns=["Chromosome", "Recombination_events", "Number_of_F3_families"],
+    ).to_csv(outdir / "recombination_histogram.tsv", sep="\t", index=False)
+
+    chrlen = pd.read_table(chrlen_path, sep="\t", header=0)
+    lengths = dict(zip(chrlen["chromosome"], chrlen["length"]))
+
+    dens_rows = []
+    ratio_rows = []
+    for chrom in CHROM_ORDER:
+        length = int(lengths.get(chrom, 0))
+        sub_bps = bps[bps["chromosome"] == chrom]
+        # Fig 1c1: sliding windows of 200 kb with 100 kb step
+        for start in range(0, length, recomb_step):
+            end = min(start + recomb_window, length)
+            n = int(((sub_bps["breakpoint"] > start) & (sub_bps["breakpoint"] <= end)).sum())
+            dens_rows.append(
+                {"Chromosome": chrom, "Win_start": start, "Win_end": end, "Recombination_events": n}
+            )
+        # Fig 1c2: SS / RS family counts every 50 kb
+        positions = np.arange(1, length + 1, genotype_step)
+        geno = genotype_at(blocks, chrom, positions)
+        n_rs = np.nansum(geno == 1, axis=0)
+        n_ss = np.nansum(geno == 0, axis=0)
+        n_called = n_rs + n_ss
+        with np.errstate(invalid="ignore", divide="ignore"):
+            expected = n_called / 2.0
+            chi2 = np.where(
+                expected > 0,
+                (n_ss - expected) ** 2 / expected + (n_rs - expected) ** 2 / expected,
+                np.nan,
+            )
+        for pos, ss, rs, c2 in zip(positions, n_ss, n_rs, chi2):
+            ratio_rows.append(
+                {
+                    "chromosome": chrom,
+                    "position": int(pos),
+                    "homozygous_SS_": int(ss),
+                    "heterozygous_RS_": int(rs),
+                    "Chi-sqaured": float(c2),
+                }
+            )
+    dens = pd.DataFrame(
+        dens_rows,
+        columns=["Chromosome", "Win_start", "Win_end", "Recombination_events"],
+    )
+    dens.to_csv(outdir / "recombination_density.tsv", sep="\t", index=False)
+    ratio = pd.DataFrame(
+        ratio_rows,
+        columns=["chromosome", "position", "homozygous_SS_", "heterozygous_RS_", "Chi-sqaured"],
+    )
+    # goodness-of-fit test against an SS:RS = 1:1 expectation (chi-square, 1 df)
+    ratio["p_value"] = ratio["Chi-sqaured"].apply(chi2_sf_1df)
+    # Benjamini-Hochberg and Bonferroni adjustment, done within each chromosome
+    ratio["padj_BH"] = np.nan
+    ratio["padj_bonferroni"] = np.nan
+    for chrom, grp in ratio.groupby("chromosome"):
+        p = grp["p_value"].to_numpy(dtype=float)
+        valid = ~np.isnan(p)
+        m = int(valid.sum())
+        if m == 0:
+            continue
+        pv = p[valid]
+        order = np.argsort(pv)
+        ranked = pv[order] * m / (np.arange(m) + 1)
+        ranked = np.minimum.accumulate(ranked[::-1])[::-1]
+        adj = np.empty(m)
+        adj[order] = np.minimum(ranked, 1.0)
+        valid_idx = grp.index[valid]
+        ratio.loc[valid_idx, "padj_BH"] = adj
+        ratio.loc[valid_idx, "padj_bonferroni"] = np.minimum(pv * m, 1.0)
+    ratio.to_csv(outdir / "genotype_ratio.tsv", sep="\t", index=False)
+
+    medians = (
+        per_family.groupby("chromosome")["recombination_events"].median().to_dict()
+        if not per_family.empty
+        else {}
+    )
+    return {
+        "samples": samples,
+        "families": len(samples),
+        "total_recombination_events": int(len(bps)),
+        "median_recombination_per_chrom": {k: float(v) for k, v in medians.items()},
+        "lengths": lengths,
+    }
+
+
 # --------------------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--parsed", required=True, help="all.parsed.txt (MatrixEQTL + linkage peak resolution)")
-    ap.add_argument("--bins", required=True, help="genotype_bin.txt (block2bin.R output)")
-    ap.add_argument("--bin-info", required=True, help="bin_genotype.info (marker, position)")
-    ap.add_argument("--bin-genotype", required=True, help="bin_genotype.new.txt (marker x sample)")
+    ap.add_argument("--recomb-only", action="store_true", help="only compute Fig. 1b/1c tables from blocks and chrlen")
+    ap.add_argument("--parsed", default=None, help="all.parsed.txt (MatrixEQTL + linkage peak resolution)")
+    ap.add_argument("--bins", default=None, help="genotype_bin.txt (block2bin.R output)")
+    ap.add_argument("--bin-info", default=None, help="bin_genotype.info (marker, position)")
+    ap.add_argument("--bin-genotype", default=None, help="bin_genotype.new.txt (marker x sample)")
     ap.add_argument("--blocks-dir", required=True, help="directory with <sample>_genotype_block.txt")
-    ap.add_argument("--expression", required=True, help="all_normalizedbyDESeq.txt (genes x samples)")
-    ap.add_argument("--gtf", required=True)
+    ap.add_argument("--expression", default=None, help="all_normalizedbyDESeq.txt (genes x samples)")
+    ap.add_argument("--gtf", default=None)
     ap.add_argument("--chrlen", required=True)
-    ap.add_argument("--detox", required=True, help="detox_genes.tsv (paper Supplementary Data 5)")
+    ap.add_argument("--detox", default=None, help="detox_genes.tsv (paper Supplementary Data 5)")
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--cis-distance", type=int, default=CIGAP)
     ap.add_argument("--hotspot-min-trans", type=int, default=100)
@@ -181,8 +312,47 @@ def main() -> None:
     ap.add_argument("--samples", default="", help="optional comma separated subset of families")
     args = ap.parse_args()
 
+    if not args.recomb_only:
+        missing = [
+            flag
+            for flag, val in [
+                ("--parsed", args.parsed),
+                ("--bins", args.bins),
+                ("--bin-info", args.bin_info),
+                ("--bin-genotype", args.bin_genotype),
+                ("--expression", args.expression),
+                ("--gtf", args.gtf),
+                ("--detox", args.detox),
+            ]
+            if not val
+        ]
+        if missing:
+            ap.error(f"missing required arguments for full figure tables: {', '.join(missing)}")
+
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
+
+    recomb_summary = prepare_recombination_tables(
+        blocks_dir=Path(args.blocks_dir),
+        chrlen_path=Path(args.chrlen),
+        outdir=outdir,
+        samples_arg=args.samples,
+        recomb_window=args.recomb_window,
+        recomb_step=args.recomb_step,
+        genotype_step=args.genotype_step,
+    )
+    if args.recomb_only:
+        fig1_summary = {
+            "mode": "recomb_only",
+            "families": recomb_summary["families"],
+            "total_recombination_events": recomb_summary["total_recombination_events"],
+            "median_recombination_per_chrom": recomb_summary["median_recombination_per_chrom"],
+        }
+        (outdir / "figure1_summary.json").write_text(json.dumps(fig1_summary, indent=2))
+        print(json.dumps(fig1_summary, indent=2))
+        return
+
+    samples = recomb_summary["samples"]
 
     bins = load_bins(args.bins, args.bin_info)
     bins.to_csv(outdir / "bins.tsv", sep="\t", index=False)
@@ -242,89 +412,8 @@ def main() -> None:
     ]
     eqtl_out = eqtl[keep].sort_values(["gene_key", "SNP"])
     eqtl_out.to_csv(outdir / "eqtl_table.tsv", sep="\t", index=False)
-    # ------------------------------------------------------------------ recombination
-    samples = [s for s in args.samples.split(",") if s] or None
-    if samples is None:
-        samples = sorted(
-            p.name[: -len("_genotype_block.txt")] for p in Path(args.blocks_dir).glob("*_genotype_block.txt")
-        )
-    blocks = load_blocks(Path(args.blocks_dir), samples)
-    bps = breakpoints_of(blocks)
 
-    per_family = (
-        blocks.groupby(["sample", "chromosome"]).size().reset_index(name="n_blocks")
-    )
-    per_family["recombination_events"] = per_family["n_blocks"] - 1
-    hist_rows = []
-    for chrom in CHROM_ORDER:
-        sub = per_family[per_family["chromosome"] == chrom]
-        for n, cnt in sub["recombination_events"].value_counts().sort_index().items():
-            hist_rows.append(
-                {
-                    "Chromosome": chrom,
-                    "Recombination_events": int(n),
-                    "Number_of_F3_families": int(cnt),
-                }
-            )
-    pd.DataFrame(hist_rows).to_csv(outdir / "recombination_histogram.tsv", sep="\t", index=False)
-
-    chrlen = pd.read_table(args.chrlen, sep="\t", header=0)
-    lengths = dict(zip(chrlen["chromosome"], chrlen["length"]))
-
-    dens_rows = []
-    ratio_rows = []
-    for chrom in CHROM_ORDER:
-        length = int(lengths.get(chrom, 0))
-        sub_bps = bps[bps["chromosome"] == chrom]
-        # Fig 1c1: sliding windows of 200 kb with 100 kb step
-        for start in range(0, length, args.recomb_step):
-            end = min(start + args.recomb_window, length)
-            n = int(((sub_bps["breakpoint"] > start) & (sub_bps["breakpoint"] <= end)).sum())
-            dens_rows.append(
-                {"Chromosome": chrom, "Win_start": start, "Win_end": end, "Recombination_events": n}
-            )
-        # Fig 1c2: SS / RS family counts every 50 kb
-        positions = np.arange(1, length + 1, args.genotype_step)
-        geno = genotype_at(blocks, chrom, positions)
-        n_rs = np.nansum(geno == 1, axis=0)
-        n_ss = np.nansum(geno == 0, axis=0)
-        n_called = n_rs + n_ss
-        with np.errstate(invalid="ignore", divide="ignore"):
-            expected = n_called / 2.0
-            chi2 = np.where(
-                expected > 0,
-                (n_ss - expected) ** 2 / expected + (n_rs - expected) ** 2 / expected,
-                np.nan,
-            )
-        for pos, ss, rs, c2 in zip(positions, n_ss, n_rs, chi2):
-            ratio_rows.append(
-                {
-                    "chromosome": chrom,
-                    "position": int(pos),
-                    "homozygous_SS_": int(ss),
-                    "heterozygous_RS_": int(rs),
-                    "Chi-sqaured": float(c2),
-                }
-            )
-    dens = pd.DataFrame(dens_rows)
-    dens.to_csv(outdir / "recombination_density.tsv", sep="\t", index=False)
-    ratio = pd.DataFrame(ratio_rows)
-    # goodness-of-fit test against an SS:RS = 1:1 expectation (chi-square, 1 df)
-    ratio["p_value"] = ratio["Chi-sqaured"].apply(chi2_sf_1df)
-    # Benjamini-Hochberg and Bonferroni adjustment, done within each chromosome
-    ratio["padj_BH"] = np.nan
-    ratio["padj_bonferroni"] = np.nan
-    for chrom, grp in ratio.groupby("chromosome"):
-        p = grp["p_value"].to_numpy()
-        n = len(p)
-        order = np.argsort(p)
-        ranked = p[order] * n / (np.arange(n) + 1)
-        ranked = np.minimum.accumulate(ranked[::-1])[::-1]
-        adj = np.empty(n)
-        adj[order] = np.minimum(ranked, 1)
-        ratio.loc[grp.index, "padj_BH"] = adj
-        ratio.loc[grp.index, "padj_bonferroni"] = np.minimum(p * n, 1)
-    ratio.to_csv(outdir / "genotype_ratio.tsv", sep="\t", index=False)
+    lengths = recomb_summary["lengths"]
 
     # ------------------------------------------------------------------ Fig 2c hotspots
     trans = eqtl[eqtl["eQTL_label"] == "trans"].copy()
@@ -535,6 +624,8 @@ def main() -> None:
     summary = {
         "families": len(samples),
         "samples_with_expression": len(common),
+        "total_recombination_events": recomb_summary["total_recombination_events"],
+        "median_recombination_per_chrom": recomb_summary["median_recombination_per_chrom"],
         "bins": int(len(bins)),
         "eQTLs": int(len(eqtl_out)),
         "cis": int((eqtl_out["eQTL_label"] == "cis").sum()),

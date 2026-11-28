@@ -6,6 +6,25 @@ from pathlib import Path
 import yaml
 
 
+def _parent_names(config: dict) -> tuple[str, str]:
+    samples_path = config.get("samples")
+    if not samples_path or not Path(samples_path).is_file():
+        return "22i", "SSi"
+    parent_r = parent_s = None
+    with open(samples_path) as handle:
+        lines = (line for line in handle if line.strip() and not line.lstrip().startswith("#"))
+        for row in csv.DictReader(lines, delimiter="\t"):
+            role = (row.get("role") or "").strip()
+            sample = (row.get("sample") or "").strip()
+            if role == "parent_R":
+                parent_r = sample
+            elif role == "parent_S":
+                parent_s = sample
+    if not parent_r or not parent_s:
+        raise ValueError("samples table must define one parent_R and one parent_S")
+    return parent_r, parent_s
+
+
 def validate(config):
     work = Path(config["work_dir"])
     results = Path(config["results_dir"])
@@ -17,15 +36,24 @@ def validate(config):
     report = {"cohort_f3": config["expected_f3"], "parents": {}, "rna": {}, "checks": [], "warnings": [],
               "eqtl_pending_review_samples": config.get("eqtl", {}).get("pending_review_samples", [])}
     report["strandedness"] = json.loads((work / "qc/strandedness.json").read_text())
-    for parent in ["22i", "SSi"]:
-        qc = json.loads((work / "qc/fastp" / f"{parent}.json").read_text())
-        report["parents"][parent] = {"before": qc["summary"]["before_filtering"],
-                                      "after": qc["summary"]["after_filtering"],
-                                      "adapter_cutting": qc.get("adapter_cutting", {})}
+    parent_r, parent_s = _parent_names(config)
+    if config.get("parental_vcf"):
+        report["parents"] = {
+            "source": "external_vcf",
+            "vcf": str(config["parental_vcf"]),
+            "parent_R": parent_r,
+            "parent_S": parent_s,
+        }
+    else:
+        for parent in [parent_r, parent_s]:
+            qc = json.loads((work / "qc/fastp" / f"{parent}.json").read_text())
+            report["parents"][parent] = {"before": qc["summary"]["before_filtering"],
+                                          "after": qc["summary"]["after_filtering"],
+                                          "adapter_cutting": qc.get("adapter_cutting", {})}
     snps = work / "snp/variant_RS.allele.txt"
     with snps.open() as handle:
-        if handle.readline().strip().split("\t") != ["CHROM", "POS", "22i", "SSi"]:
-            raise ValueError("parental allele columns must be 22i(R), SSi(S)")
+        if handle.readline().strip().split("\t") != ["CHROM", "POS", parent_r, parent_s]:
+            raise ValueError(f"parental allele columns must be {parent_r}(R), {parent_s}(S)")
         report["parental_snps"] = sum(1 for _ in handle)
     if report["parental_snps"] < 1000:
         raise ValueError("fewer than 1000 informative parental SNPs; inspect parental calling")

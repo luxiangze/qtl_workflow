@@ -11,7 +11,7 @@ THREADS = {
 
 for job_rule in workflow.rules:
     name = job_rule.name
-    if name in {"all", "pilot", "figures"}:
+    if name in {"all", "pilot", "figures", "figure1"}:
         continue
     memory = MEMORY[name]
     if name in THREADS:
@@ -21,7 +21,10 @@ for job_rule in workflow.rules:
         "runtime": 1440 if name == "haplotypecaller" else 720,
         "tmpdir": str(WORK / "tmp"),
     })
-    if NODES:
+    is_local_rule = job_rule.group is None and (
+        name in workflow._localrules or job_rule.norun or job_rule.is_template_engine
+    )
+    if NODES and not is_local_rule:
         job_rule.resources.update({
             "slurm_account": config["cluster"]["account"],
             "slurm_partition": lambda w: NODES[job_node(w)]["partition"],
